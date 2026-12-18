@@ -1,0 +1,177 @@
+{
+  "id": "cca-f",
+  "title": "Claude Certified Architect – Foundations",
+  "code": "CCAR-F",
+  "guide": {
+    "version": "1.0",
+    "effective": "July 2026",
+    "url": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1783542750/Claude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+  },
+  "format": {
+    "items": 60,
+    "minutes": 120,
+    "passScaled": 720,
+    "scaleMin": 100,
+    "scaleMax": 1000
+  },
+  "bankOrder": [
+    "host-memos"
+  ],
+  "domains": [
+    {
+      "n": 1,
+      "name": "Agentic Architecture & Orchestration",
+      "weight": 27,
+      "groups": [
+        {
+          "id": "1.1",
+          "name": "Design and implement agentic loops for autonomous task execution"
+        },
+        {
+          "id": "1.2",
+          "name": "Orchestrate multi-agent systems with coordinator-subagent patterns"
+        },
+        {
+          "id": "1.3",
+          "name": "Configure subagent invocation, context passing, and spawning"
+        },
+        {
+          "id": "1.4",
+          "name": "Implement multi-step workflows with enforcement and handoff patterns"
+        },
+        {
+          "id": "1.5",
+          "name": "Apply Agent SDK hooks for tool call interception and data normalization"
+        },
+        {
+          "id": "1.6",
+          "name": "Design task decomposition strategies for complex workflows"
+        },
+        {
+          "id": "1.7",
+          "name": "Manage session state, resumption, and forking"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Tool Design & MCP Integration",
+      "weight": 18,
+      "groups": [
+        {
+          "id": "2.1",
+          "name": "Design effective tool interfaces with clear descriptions and boundaries"
+        },
+        {
+          "id": "2.2",
+          "name": "Implement structured error responses for MCP tools"
+        },
+        {
+          "id": "2.3",
+          "name": "Distribute tools appropriately across agents and configure tool choice"
+        },
+        {
+          "id": "2.4",
+          "name": "Integrate MCP servers into Claude Code and agent workflows"
+        },
+        {
+          "id": "2.5",
+          "name": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Claude Code Configuration & Workflows",
+      "weight": 20,
+      "groups": [
+        {
+          "id": "3.1",
+          "name": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization"
+        },
+        {
+          "id": "3.2",
+          "name": "Create and configure custom slash commands and skills"
+        },
+        {
+          "id": "3.3",
+          "name": "Apply path-specific rules for conditional convention loading"
+        },
+        {
+          "id": "3.4",
+          "name": "Determine when to use plan mode vs direct execution"
+        },
+        {
+          "id": "3.5",
+          "name": "Apply iterative refinement techniques for progressive improvement"
+        },
+        {
+          "id": "3.6",
+          "name": "Integrate Claude Code into CI/CD pipelines"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Prompt Engineering & Structured Output",
+      "weight": 20,
+      "groups": [
+        {
+          "id": "4.1",
+          "name": "Design prompts with explicit criteria to improve precision and reduce false positives"
+        },
+        {
+          "id": "4.2",
+          "name": "Apply few-shot prompting to improve output consistency and quality"
+        },
+        {
+          "id": "4.3",
+          "name": "Enforce structured output using tool use and JSON schemas"
+        },
+        {
+          "id": "4.4",
+          "name": "Implement validation, retry, and feedback loops for extraction quality"
+        },
+        {
+          "id": "4.5",
+          "name": "Design efficient batch processing strategies"
+        },
+        {
+          "id": "4.6",
+          "name": "Design multi-instance and multi-pass review architectures"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Context Management & Reliability",
+      "weight": 15,
+      "groups": [
+        {
+          "id": "5.1",
+          "name": "Manage conversation context to preserve critical information across long interactions"
+        },
+        {
+          "id": "5.2",
+          "name": "Design effective escalation and ambiguity resolution patterns"
+        },
+        {
+          "id": "5.3",
+          "name": "Implement error propagation strategies across multi-agent systems"
+        },
+        {
+          "id": "5.4",
+          "name": "Manage context effectively in large codebase exploration"
+        },
+        {
+          "id": "5.5",
+          "name": "Design human review workflows and confidence calibration"
+        },
+        {
+          "id": "5.6",
+          "name": "Preserve information provenance and handle uncertainty in multi-source synthesis"
+        }
+      ]
+    }
+  ]
+}

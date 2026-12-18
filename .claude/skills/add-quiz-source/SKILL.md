@@ -1,0 +1,134 @@
+---
+name: add-quiz-source
+description: Turn new practice-question material — a PDF, screenshots or photos, pasted text, a saved web page or claude.ai artifact — into a checked question bank in this repo's practice app, and keep every bank honest (keys checked against docs, no answer given away by option length or letter). Use whenever someone drops quiz or exam-prep material into a session here, asks to add, parse, import or convert questions, or asks to rework, fix or quality-check a bank, even if they never say "bank".
+---
+
+# Add a quiz source
+
+The page is the last and easiest step. What this repo is about is the path from raw
+material to questions worth practising on: someone preparing for an exam sees one
+question, answers it, and reads an explanation they can trust. A wrong key teaches the
+wrong fact; a key that is always the longest option teaches nothing at all. So every
+stage below ends in a command whose output says whether the stage is done, and the
+judgement goes only where no command can answer.
+
+## What comes out
+
+A bank file in the format of README "Bank format": each question with its options, a
+key, `why`, one `analysis` entry per wrong option, a `domain` and task `group` from the
+exam's blueprint, and a `keyStatus` that is `confirmed` (checked against a doc page,
+named in `keyNote`) or `unverified` (someone's judgement). It shows up in the page
+after `python3 tools/build.py`.
+
+## 1. Know the exam
+
+Find `banks/<exam>/exam.json`. If the exam is new, build it from the official exam
+guide only: format, domains with weights, task statements. Write down which guide
+version you read; a number seen on a third-party page is not the blueprint.
+
+Done when `python3 tools/build.py` lists the exam (with 0 questions if it has none yet).
+
+## 2. Get the text out
+
+Pick the route by what the material is, because the cost of an error differs:
+
+- **PDF with a text layer.** `pdftotext -layout file.pdf out.txt`. If the layout repeats
+  (numbered questions, lettered options, an answer line), write
+  `tools/parse_<source>.py` on the pattern of `tools/parse_purcell.py`, using
+  `tools/textkit.py`, writing to `local/raw/<id>.json`. Code, not reading by eye: a rerun
+  gives the same result, and a parsing bug is fixed once instead of hiding in some
+  questions.
+- **Screenshots, photos, a scanned PDF, pasted text.** There is nothing for a parser to
+  read, so transcribe it into bank JSON yourself. Then read each image or passage once
+  more against what you wrote (for pasted text a script can confirm every stem and
+  option appears word for word): a transcription slip produces a plausible wrong
+  question that nothing downstream will flag. Say "transcribed by hand" in
+  `source.changes`.
+- **A saved quiz page with its data embedded** (an artifact's `index.html`). Follow
+  `tools/import_memo.py`.
+
+## 3. Fill what the source lacks
+
+- **No answer key:** answer each question yourself and leave it `unverified` until
+  step 6 checks it.
+- **No explanations:** write `why` and one `analysis` entry per wrong option.
+- Change nothing else yet: step 6 measures what the source got wrong, and a silent fix
+  here hides it.
+
+## 4. Decide where the bank lives
+
+- `banks/<exam>/<id>.json` only when the source's licence allows sharing: this repo may
+  be public, and a shared bank goes wherever the repo goes.
+- `local/<id>.json` otherwise, including when no licence is stated. That keeps it out of
+  git only: the build still puts it in the page and in the owner's private artifact, so
+  an artifact that carries local sets is never shared.
+- `local/raw/` holds raw extractions; the build never loads it, so a reworked bank and
+  its raw source cannot both appear.
+
+Record `source.author` and `source.license` as the source states them ("none stated" is
+an answer). Credit is a licence condition for some sources (CC BY), and the licence
+decides what may go public.
+
+Add the bank's id to `bankOrder` in `exam.json`.
+
+## 5. Validate
+
+`python3 tools/build.py`. Done when it ends with the `site ->` and `local ->` lines.
+Otherwise it lists every problem by question id and builds nothing: fix them all.
+
+## 6. Measure, then check keys
+
+The build prints for each bank how its keys stand and how often the key is the longest
+option. Also count the key letters. A fair four-option set has the key longest in about
+a quarter of questions and each letter as the key about a quarter of the time.
+
+- Key longest in more than ~35%, or one letter as the key in more than ~40%: the set
+  can be passed by guessing, so rework it (step 7). Under about eight questions the
+  shares mean little; look at each question's options for a length tell instead.
+- Every key that rests on a product fact gets checked: an API fact against the
+  claude-api skill's reference files (where the session has that skill) or
+  platform.claude.com/docs, a Claude Code fact against code.claude.com/docs. Mark it `confirmed` with a `keyNote`
+  stating the fact and ending `Source: <URL>`. If the key is wrong, fix the question.
+  Keys that rest on judgement stay `unverified`; say so rather than pretending.
+
+## 7. Rework a set that fails the measures
+
+A set under about twenty questions is one part, reworked in this session without
+agents, against the same brief and checks.
+
+1. Split the questions into parts of about 17, keeping a scenario's questions together,
+   each part in its own `part-N.in.json` with any earlier verdicts copied in word for
+   word.
+2. Give one agent per part `references/rework-brief.md` with the measured flaws filled
+   in. The agents rewrite options to comparable length, fix explanations, check keys,
+   and never name an option by its letter. Each runs `tools/check_rework.py` on its
+   part until it prints `no problems` and no `length cue` line.
+3. Merge the parts into the bank, then run `python3 tools/shuffle_options.py <bank>
+   --seed <n>` to spread the keys over the letters. It moves options, key and
+   explanations together, which is safe only because no explanation names a letter.
+4. Rebuild. Done when the key is longest in roughly a quarter of questions, not near 0%
+   either (that is a cue too), and each letter holds roughly a quarter of the keys.
+
+## 8. Tag task groups
+
+Give each question its `domain` and `group` from `exam.json`, in the bank or in
+`banks/<exam>/review.json`. The build's coverage line then names the task groups with
+fewer than four questions: that line is the gap list for what to write or find next.
+
+## 9. Look at it
+
+Open `dist/local.html` (or serve `dist/` with `python3 -m http.server -d dist` where a
+browser tool refuses a file from disk), pick the exam at the top and the new set,
+answer one question, and check
+that the verdict, the explanation, each option's analysis and any key note all show.
+
+## 10. Update the artifact
+
+Follow README "Updating the artifact".
+
+## After practice: feedback
+
+Read `progress/<exam>` from the artifact's database, or ask for Results → "Copy
+summary for Claude". Name the weakest domains and task groups from what was actually
+answered, then write new questions for exactly those groups and take them through
+steps 3 to 9.

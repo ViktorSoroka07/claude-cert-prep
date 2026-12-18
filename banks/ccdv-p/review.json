@@ -1,0 +1,343 @@
+{
+  "pur-1.1": {
+    "group": "1.1",
+    "domain": 1,
+    "keyStatus": "confirmed",
+    "keyNote": "A non-fork subagent starts fresh, so the parent must pass the facts it needs in the Agent tool prompt. Nuance: SDK forks now inherit the parent conversation, so 'always fresh' is no longer universal. Source: https://code.claude.com/docs/en/agent-sdk/subagents"
+  },
+  "pur-1.2": {
+    "group": "1.3",
+    "domain": 1
+  },
+  "pur-1.3": {
+    "group": "1.2",
+    "domain": 1,
+    "keyStatus": "confirmed",
+    "keyNote": "Agent SDK session files are local to the machine that wrote them. Resuming elsewhere needs a session store or the moved file, which supports A. D is design judgement. Source: https://code.claude.com/docs/en/agent-sdk/sessions"
+  },
+  "pur-1.4": {
+    "group": "1.4",
+    "domain": 1,
+    "tagNote": "Tests programmatic tool calling to keep results out of context; focus line names only tool catalogs.",
+    "keyStatus": "confirmed",
+    "keyNote": "Results of programmatic tool calls stay in the code execution container; only the final code output enters Claude's context and counts as tokens. Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+  },
+  "pur-1.5": {
+    "group": "1.1",
+    "domain": 1
+  },
+  "pur-1.6": {
+    "group": "2.1",
+    "domain": 2,
+    "tagNote": "Streaming vs idle-timeout; straddles 2.1 and 6.2 (streaming).",
+    "keyStatus": "confirmed",
+    "keyNote": "Docs warn that networks may drop idle connections on long non-streaming requests, and recommend streaming (or Batches) for long requests. Source: https://platform.claude.com/docs/en/api/errors"
+  },
+  "pur-1.7": {
+    "group": "3.2",
+    "domain": 3
+  },
+  "pur-1.8": {
+    "group": "6.2",
+    "domain": 6,
+    "keyStatus": "confirmed",
+    "keyNote": "Docs list asking for shorter responses as a latency lever and warn that max_tokens cuts output mid-sentence. Batch is asynchronous, as analysis B says. Source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+  },
+  "pur-10.1": {
+    "group": "2.3",
+    "domain": 2,
+    "keyStatus": "confirmed",
+    "keyNote": "Platforms differ. Bedrock (mantle) and Google-managed Vertex lack the MCP connector, Batches and server tools; caching is supported there and context editing is in beta. Checking availability first is right. Source: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+  },
+  "pur-10.2": {
+    "group": "2.1",
+    "domain": 2
+  },
+  "pur-10.3": {
+    "group": "2.2",
+    "domain": 2,
+    "keyStatus": "confirmed",
+    "keyNote": "Quotas belong to the platform. Bedrock defaults to 2M input TPM with RPM set by AWS; Google Cloud sets its own. Claude API tiers do not carry over, and Bedrock mantle has no Batches API. Source: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+  },
+  "pur-10.4": {
+    "group": "7.1",
+    "domain": 7,
+    "tagNote": "Overrides domain 1: deterministic emergency escalation outside the agent; straddles 7.1 and 1.3."
+  },
+  "pur-10.5": {
+    "group": "6.1",
+    "domain": 6
+  },
+  "pur-2.1": {
+    "group": "1.1",
+    "domain": 1
+  },
+  "pur-2.2": {
+    "group": "1.1",
+    "domain": 1
+  },
+  "pur-2.3": {
+    "group": "1.2",
+    "domain": 1
+  },
+  "pur-2.4": {
+    "group": "1.1",
+    "domain": 1
+  },
+  "pur-2.5": {
+    "group": "2.1",
+    "domain": 2,
+    "tagNote": "Compensating actions for partial failure; straddles 2.1 and 1.2."
+  },
+  "pur-2.6": {
+    "group": "2.2",
+    "domain": 2,
+    "keyStatus": "confirmed",
+    "keyNote": "The anthropic-ratelimit-requests-remaining and -tokens-remaining headers report Claude API headroom, so the 429s come from the downstream system, as analysis D says. Source: https://platform.claude.com/docs/en/api/rate-limits"
+  },
+  "pur-2.7": {
+    "group": "4.1",
+    "domain": 4
+  },
+  "pur-2.8": {
+    "group": "7.3",
+    "domain": 7,
+    "tagNote": "Tool-side authorization enforcement; straddles 7.3 and 7.1."
+  },
+  "pur-3.1": {
+    "group": "2.4",
+    "domain": 2,
+    "tagNote": "Query rewriting for follow-ups is not in the focus line."
+  },
+  "pur-3.2": {
+    "group": "2.4",
+    "domain": 2
+  },
+  "pur-3.3": {
+    "group": "2.4",
+    "domain": 2
+  },
+  "pur-3.4": {
+    "group": "2.4",
+    "domain": 2,
+    "keyStatus": "confirmed-rationale-wrong",
+    "keyNote": "Citations return the passages behind each claim, which fits C and E. Analysis B assumes temperature zero gives repeatable answers, but Claude 4.7+ accept only default sampling and API 2026-10-21 rejects temperature. Source: https://platform.claude.com/docs/en/api/migration-2026-10-21"
+  },
+  "pur-3.5": {
+    "group": "2.4",
+    "domain": 2
+  },
+  "pur-3.6": {
+    "group": "2.3",
+    "domain": 2,
+    "tagNote": "Blue-green index release with rollback; straddles 2.3 and 2.4."
+  },
+  "pur-3.7": {
+    "group": "3.1",
+    "domain": 3,
+    "tagNote": "Logging retrieval scores then clustering; straddles 3.1 and 3.3."
+  },
+  "pur-3.8": {
+    "group": "4.1",
+    "domain": 4
+  },
+  "pur-4.1": {
+    "group": "8.1",
+    "domain": 8,
+    "tagNote": "Canary and waves for fleet changes; straddles 8.1 and 2.3 (progressive rollout)."
+  },
+  "pur-4.2": {
+    "group": "7.3",
+    "domain": 7,
+    "tagNote": "Overrides domain 8: tests agent identity and audit trail."
+  },
+  "pur-4.3": {
+    "group": "8.4",
+    "domain": 8,
+    "keyStatus": "confirmed",
+    "keyNote": "Managed settings outrank user, project and local settings. Managed-only allowedProviders refuses unlisted providers, a managed env block can pin variables such as the region, and managed availableModels restricts model choice. Source: https://code.claude.com/docs/en/settings-reference"
+  },
+  "pur-4.4": {
+    "group": "2.4",
+    "domain": 2,
+    "tagNote": "Overrides domain 8: grounding generation in source records; straddles 2.4 and 8.2."
+  },
+  "pur-4.5": {
+    "group": "8.2",
+    "domain": 8
+  },
+  "pur-4.6": {
+    "group": "8.4",
+    "domain": 8,
+    "tagNote": "Project instruction files as fleet standard; straddles 8.4 and 4.1.",
+    "keyStatus": "confirmed",
+    "keyNote": "CLAUDE.md is read at the start of every session, so verified build and test commands reach every fleet run. Source: https://code.claude.com/docs/en/memory"
+  },
+  "pur-4.7": {
+    "group": "8.2",
+    "domain": 8
+  },
+  "pur-4.8": {
+    "group": "7.3",
+    "domain": 7,
+    "tagNote": "Straddles 7.3 and 7.2 (untrusted input plus private data)."
+  },
+  "pur-4.9": {
+    "group": "7.1",
+    "domain": 7,
+    "keyStatus": "confirmed",
+    "keyNote": "A PreToolUse hook that returns permissionDecision 'deny' blocks the tool call before it runs, whatever the model intends. Source: https://code.claude.com/docs/en/hooks"
+  },
+  "pur-5.1": {
+    "group": "6.1",
+    "domain": 6,
+    "keyStatus": "confirmed",
+    "keyNote": "Caching is a prefix match with at most 4 breakpoints, and 1-hour writes cost 2x against 1.25x (analysis B). Caveat: the 4,000-token style guide is below the 4,096 minimum on Opus 4.5/4.6 and Haiku 4.5. Source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  "pur-5.2": {
+    "group": "6.1",
+    "domain": 6,
+    "keyStatus": "confirmed",
+    "keyNote": "Temperature cannot be adjusted on Claude 4.7+ and is rejected on API 2026-10-21, so option D is not even available on current models. The analysis stands. Source: https://platform.claude.com/docs/en/api/migration-2026-10-21"
+  },
+  "pur-5.3": {
+    "group": "6.2",
+    "domain": 6,
+    "keyStatus": "confirmed",
+    "keyNote": "Batch halves the price but runs asynchronously: most batches finish within an hour, and up to 24h is allowed, so analysis D holds. Source: https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  },
+  "pur-5.4": {
+    "group": "2.1",
+    "domain": 2,
+    "tagNote": "Structured output plus stop-reason retry; straddles 2.1 and 4.1.",
+    "keyStatus": "confirmed",
+    "keyNote": "Structured outputs guarantee the schema except on a refusal or a max_tokens cut-off, where output may be incomplete; docs say to retry with a higher max_tokens. Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  },
+  "pur-5.5": {
+    "group": "2.4",
+    "domain": 2,
+    "tagNote": "Contradictory source data flagged, not resolved; straddles 2.4 and 7.1."
+  },
+  "pur-5.6": {
+    "group": "1.3",
+    "domain": 1
+  },
+  "pur-5.7": {
+    "group": "3.1",
+    "domain": 3,
+    "tagNote": "Percentiles of tokens per conversation; straddles 3.1 and 3.3."
+  },
+  "pur-6.1": {
+    "group": "5.2",
+    "domain": 5
+  },
+  "pur-6.2": {
+    "group": "5.2",
+    "domain": 5
+  },
+  "pur-6.3": {
+    "group": "5.1",
+    "domain": 5,
+    "tagNote": "Run-to-run noise in eval scores; focus line lacks variance."
+  },
+  "pur-6.4": {
+    "group": "5.3",
+    "domain": 5
+  },
+  "pur-6.5": {
+    "group": "5.1",
+    "domain": 5
+  },
+  "pur-6.6": {
+    "group": "5.1",
+    "domain": 5
+  },
+  "pur-6.7": {
+    "group": "5.3",
+    "domain": 5,
+    "tagNote": "Overrides domain 6: judge-sampling on live traffic; straddles 5.3 and 6.1."
+  },
+  "pur-7.1": {
+    "group": "7.1",
+    "domain": 7
+  },
+  "pur-7.2": {
+    "group": "7.2",
+    "domain": 7
+  },
+  "pur-7.3": {
+    "group": "7.2",
+    "domain": 7
+  },
+  "pur-7.4": {
+    "group": "7.2",
+    "domain": 7
+  },
+  "pur-7.5": {
+    "group": "7.2",
+    "domain": 7
+  },
+  "pur-7.6": {
+    "group": "5.1",
+    "domain": 5,
+    "tagNote": "Repeat-trial attack success rate; straddles 5.1 and 7.2.",
+    "keyStatus": "confirmed",
+    "keyNote": "Sampling parameters cannot be lowered on Claude 4.7+ and are rejected on API 2026-10-21, so option C is not available on current models. The analysis stands. Source: https://platform.claude.com/docs/en/api/migration-2026-10-21"
+  },
+  "pur-8.1": {
+    "group": "3.2",
+    "domain": 3
+  },
+  "pur-8.2": {
+    "group": "3.2",
+    "domain": 3
+  },
+  "pur-8.3": {
+    "group": "3.3",
+    "domain": 3
+  },
+  "pur-8.4": {
+    "group": "3.1",
+    "domain": 3
+  },
+  "pur-8.5": {
+    "group": "1.4",
+    "domain": 1,
+    "tagNote": "Skills progressive disclosure; focus line mentions catalogs, not skills or knowledge guides.",
+    "keyStatus": "confirmed",
+    "keyNote": "Skills load their name and description (about 100 tokens) at startup and the body only when triggered: progressive disclosure. Source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+  },
+  "pur-8.6": {
+    "group": "3.1",
+    "domain": 3,
+    "tagNote": "Overrides domain 4: recording tool results for replay; straddles 3.1 and 4.1.",
+    "keyStatus": "confirmed-rationale-wrong",
+    "keyNote": "Analysis B assumes a lower temperature reduces sampling variation, but Claude 4.7+ accept only default sampling and API 2026-10-21 rejects temperature. Key A stands. Source: https://platform.claude.com/docs/en/api/migration-2026-10-21"
+  },
+  "pur-9.1": {
+    "group": "4.1",
+    "domain": 4
+  },
+  "pur-9.2": {
+    "group": "4.1",
+    "domain": 4
+  },
+  "pur-9.3": {
+    "group": "4.1",
+    "domain": 4,
+    "tagNote": "Fix is tool output clarity plus schema validation; straddles 4.1 and 2.3."
+  },
+  "pur-9.4": {
+    "group": "4.2",
+    "domain": 4
+  },
+  "pur-9.5": {
+    "group": "3.2",
+    "domain": 3
+  },
+  "pur-9.6": {
+    "group": "5.1",
+    "domain": 5,
+    "tagNote": "Counterfactual fairness testing fits no group well; straddles 5.1 and 7.2."
+  }
+}

@@ -1,0 +1,9 @@
+# Built pages: regenerate with tools/build.py
+dist/
+
+# Banks parsed from material without a licence that allows redistribution.
+# They stay on this machine; see README "Known limits of the sources".
+local/
+
+__pycache__/
+.DS_Store

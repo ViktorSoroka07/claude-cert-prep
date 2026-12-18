@@ -1,0 +1,203 @@
+# Claude cert practice
+
+Practice questions for Anthropic's Claude certification exams that you can trust,
+and the method that makes them trustworthy, written down as a Claude Code skill.
+
+![A practice question: the stem, each option with the reason it is right or wrong, and the set picker at the top](docs/app.jpg)
+
+## Practise
+
+```bash
+python3 tools/build.py
+```
+
+Then open `dist/local.html` in a browser. Nothing to install beyond Python 3.
+
+- **Exams:** a fresh copy practises CCDV-P (Claude Certified Developer – Professional).
+  The page handles CCAR-F (Claude Certified Architect – Foundations, formerly CCA-F) and
+  any other exam set up in `banks/`; once more than one has questions, pick it at the top.
+- **Practice:** answer a question, then see the verdict, why the answer is right, and
+  why each other option is wrong. A green "Key checked against docs" chip means the
+  answer was checked against Anthropic's documentation; without it, the answer is the
+  question writer's judgement.
+- **Exam:** a timed mock drawn by the exam guide's domain weights, with no answers
+  until the end.
+- **Results:** percent correct by domain and by task group, and a "Copy summary for
+  Claude" button.
+- Where a set has Ukrainian explanations, a switch shows English, Ukrainian or both.
+
+## Add a quiz you found
+
+Open Claude Code in this folder, give it the material (a PDF, screenshots, pasted
+text, a saved quiz page) and say "add these questions". The project skill
+[`add-quiz-source`](.claude/skills/add-quiz-source/SKILL.md) takes it from there,
+and the new set appears in the page after the build.
+
+To find out what to study next, ask Claude to read your results (Results → "Copy
+summary for Claude", or the artifact's saved progress) and write questions for your
+weakest task groups.
+
+## The approach
+
+The page is the easy part. The hard part is the path from raw material to questions
+worth practising on, because prep material found online often gives the answer away
+or teaches facts that are no longer true. Two examples measured in this repo:
+
+- In one community set, the correct option was the longest one in 65 of its 70
+  questions, and the answer was B in 49 of 70. Picking the longest option scored
+  about 90% without reading the question.
+- Of 35 answers checked against current documentation, one was wrong and nine were
+  right for an outdated reason (for example, a prompt-cache discount that is now
+  different per model).
+
+So every source goes through the same stages, and each stage ends in a command
+that says whether it is done:
+
+```mermaid
+flowchart LR
+  A["Source<br/>PDF, screenshots,<br/>text, a page"] --> B["Extract<br/>parser code, or<br/>careful transcription"]
+  B --> C["Validate<br/>build checks<br/>the format"]
+  C --> D["Measure<br/>answer length,<br/>letter spread"]
+  D --> E["Fix<br/>check answers vs docs,<br/>rework options"]
+  E --> F["Tag<br/>exam task<br/>statements"]
+  F --> G["Practise<br/>the page"]
+  G --> H["Feedback<br/>weak spots"]
+  H -->|new questions| B
+```
+
+*Each box is one stage of the `add-quiz-source` skill; the arrow from Feedback back
+to Extract is how weak spots turn into new questions.*
+
+What holds it together:
+
+1. **Code does what code can do exactly.** The build checks every question's format,
+   counts how often the answer is the longest option, and spreads answers evenly over
+   A–D (`tools/shuffle_options.py`). Claude does what needs judgement: reading
+   screenshots, writing explanations, checking a fact against the docs.
+2. **Every answer says how sure it is:** checked against a named doc page, or marked
+   as someone's judgement.
+3. **The measures apply to everything, including Claude's own drafts.** The first
+   draft of this repo's gap set had the answer as the longest option in 23 of 26
+   questions; the same measure caught it, and it shipped at 19%.
+4. **The licence decides where a set lives.** Sets that allow sharing are in git;
+   the rest stay in `local/`, which git ignores.
+5. **It is reusable.** Another exam needs its blueprint in `banks/<exam>/exam.json`
+   and some material; the skill does the rest.
+
+## Sets
+
+| Exam | Set | Questions | Source | In git |
+|---|---|---|---|---|
+| CCDV-P | Purcell practice set | 70 | Matthew Purcell, CC BY-NC 4.0 | yes |
+| CCDV-P | Gap set | 41 | Written for this project for the task groups the other sets cover thinly | yes |
+| CCDV-P | Community field guide, reworked | 70 | A LinkedIn field guide with no licence stated; options and explanations rewritten here | no |
+| CCAR-F | Quiz pages | 61 | Pages the author built to host live CCAR-F quizzes; where their questions first came from is not recorded. English and Ukrainian | no |
+
+## For maintainers
+
+### Where things are
+
+| Path | What |
+|---|---|
+| `banks/<exam>/exam.json` | The blueprint: format, domains, weights, task groups with a one-line focus where the guide gives one, and `bankOrder` |
+| `banks/<exam>/<bank>.json` | A question bank whose licence allows sharing |
+| `banks/<exam>/review.json` | The review overlay: task-group tags and answer-key verdicts, keyed by question id |
+| `local/` | Banks without a redistribution licence. Git-ignored |
+| `local/raw/` | Raw extractions; the build never loads them |
+| `tools/` | The build and validator, parsers, the importer, `shuffle_options.py`, `check_rework.py` |
+| `app/index.html` | The page template |
+| `.claude/skills/add-quiz-source/` | The skill, and the brief its rework agents get |
+| `dist/` | Build output, git-ignored |
+
+### Commands
+
+```bash
+python3 tools/build.py
+python3 tools/parse_purcell.py <purcell.pdf> banks/ccdv-p/purcell.json
+python3 tools/parse_field_guide.py <field-guide.pdf> local/raw/field-guide.json
+python3 tools/import_memo.py local/host-memos.json <saved CCA-F quiz pages>.html
+python3 tools/shuffle_options.py <bank.json> --seed 1
+python3 tools/check_rework.py <part.json>
+```
+
+The parsers need `pdftotext` (poppler). The build validates every bank, the local
+ones included, and stops on any problem. It writes `dist/site/` (`index.html` +
+`data.json`, for the artifact) and `dist/local.html` (the same page in one file).
+Both carry every bank it found, `local/` included.
+
+### Bank format
+
+```json
+{
+  "id": "purcell", "exam": "ccdv-p", "title": "…",
+  "source": {"author": "…", "license": "…", "url": "…"},
+  "scenarios": {"pur-s1": {"title": "…", "text": "…"}},
+  "questions": [{
+    "id": "pur-1.1", "scenario": "pur-s1", "domain": 1, "group": "1.1",
+    "select": 1, "text": "…",
+    "options": [{"label": "A", "text": "…"}],
+    "answer": "B",
+    "why": {"en": "…"},
+    "analysis": {"A": {"en": "why A is wrong"}},
+    "keyStatus": "unverified",
+    "keyNote": {"en": "…"}, "concept": {"en": "…"},
+    "situation": "…", "readingTip": {"en": "…"}, "aside": {"en": "…"}
+  }]
+}
+```
+
+- `situation` is a question's own context, shown above the stem; `readingTip`
+  and `aside` show as "Reading tip" and "Worth sharing". All three are optional.
+- Any explanation may carry `ua` beside `en`; the page then offers
+  EN + UA, English or Ukrainian.
+- `answer` is a letter, or a list of letters when `select` is more than 1.
+- `keyStatus`: `confirmed` (checked against docs), `unverified`, `corrected`,
+  `ambiguous` (shown as disputed), `confirmed-rationale-wrong`. The last three
+  need a `keyNote`.
+- `tools/bank.py` checks all of this. Run the build after any edit.
+
+### The review overlay
+
+`review.json` changes a question without touching its bank, so a re-parsed PDF
+keeps the review:
+
+```json
+{"pur-2.3": {"group": "2.1", "domain": 2, "keyStatus": "corrected", "answer": "A",
+             "keyNote": "Why, with the doc URL that settles it."}}
+```
+
+`corrected` with an `answer` swaps the key and keeps the source's key as
+`suppliedKey`, which the page shows. A reworked bank carries its verdicts itself,
+so its questions need no overlay entries.
+
+### Updating the artifact
+
+The author's copy runs as a private Claude artifact (slug
+`215a274f-7385-486a-8c77-2b38eac5f3eb`). After a build, ask Claude to republish
+`dist/site/index.html` and `data.json` to that slug. The page declares the `db`
+capability, so answers and exam results sync to one document per exam,
+`progress/<exam>`. The artifact carries the `local/` sets too, so keep it private.
+
+A bank can also be loaded into one browser without a rebuild: Results → Question
+banks → "Add a bank".
+
+### Known limits
+
+- **Answer keys** were checked against current docs only where they rest on a
+  product fact; the rest are each author's judgement, and the page says which.
+- **The CCAR-F quiz pages** record no source, their answer is the longest option in
+  about two of every three questions, their "checked" marks are carried over rather
+  than re-checked. Each is tagged to the exam guide's task statement, but 61
+  questions spread over 30 statements leave most with one to three, and 1.7, 3.3,
+  3.4 and 5.6 with none.
+- **The CCAR-F blueprint** follows exam guide v1.0 (July 2026).
+
+## Licence
+
+The code, the skill, the page and the gap set are under the [MIT licence](LICENSE):
+copy them, change them, build on them.
+
+The Purcell practice set is not. Its questions, in `banks/ccdv-p/purcell.json` and
+wherever the page shows them (the picture above included), are Matthew Purcell's under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): credit him, say what
+you changed, and do not use them commercially.

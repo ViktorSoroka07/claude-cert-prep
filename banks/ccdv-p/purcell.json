@@ -1,0 +1,2892 @@
+{
+ "id": "purcell",
+ "exam": "ccdv-p",
+ "title": "Purcell practice set",
+ "source": {
+  "author": "Matthew Purcell",
+  "url": "https://www.linkedin.com/in/purcellmatthew",
+  "license": "CC BY-NC 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "note": "Original practice questions written against Exam Guide v1.0, November 2026. Not exam content.",
+  "changes": "Converted from PDF to JSON; per-option rationales split from the 'Why not the others' paragraph. Task-group tags and checks of each key against current docs are added in review.json, never in the questions; two of those notes correct a rationale."
+ },
+ "scenarios": {
+  "pur-s1": {
+   "title": "Wattlebrook Water",
+   "text": "Wattlebrook Water supplies 600,000 households. Its customer copilot, built with the Claude Agent SDK, handles outage reports, billing questions and payment arrangements. A triage agent hands each conversation to one of three specialist subagents. When a water main bursts, contact volume rises tenfold within minutes, and most customers ask the same question. Hardship payment arrangements must be approved by a staff member, and conversations about them can pause for days while customers gather documents."
+  },
+  "pur-s2": {
+   "title": "Corella Airlines",
+   "text": "Corella Airlines carries 9 million passengers a year. When a flight is cancelled, its disruption copilot contacts the affected passengers by app and SMS, proposes new flights, and rebooks them through tools connected to the reservation system. One cancellation can affect 180 passengers at once, and seats on alternative flights are limited. Rebooking changes tickets and can cost the airline money. The copilot runs on the Claude API with a custom harness, and airline policy requires staff approval before any passenger is moved to a partner airline."
+  },
+  "pur-s3": {
+   "title": "Banksia Super",
+   "text": "Banksia Super is a retirement fund with 1.1 million members. Its member copilot answers questions about fees, insurance cover and withdrawal rules from a knowledge base of 2,300 documents, including product disclosure statements that are reissued every year for each of six products. The fund is licensed to give factual information only, so every answer must be grounded in a current document and must show its source. The retrieval system uses embeddings only, splits documents into 800-token chunks, and passes the top eight chunks to the model."
+  },
+  "pur-s4": {
+   "title": "Saltbush Software",
+   "text": "Saltbush Software builds mobile banking apps for 46 credit unions. Each client has its own repository, forked from a shared template, and 80 engineers maintain them. The platform team runs Claude Code headlessly in CI as an agent fleet to apply cross-repository changes, respond to dependency updates and draft release notes. Clients are regulated financial institutions, so every change must be traceable to an author and a reviewer, and model traffic must stay within the company’s approved cloud provider and region."
+  },
+  "pur-s5": {
+   "title": "Tallowwood Home",
+   "text": "Tallowwood Home is an online furniture retailer with 400,000 products. Each night it regenerates up to 30,000 product descriptions in five languages from supplier specification sheets. It also runs a shopping copilot on its website that answers about 2 million questions a month, 60% of which concern the 500 best-selling products. Every description request sends a 4,000-token style guide followed by a product specification of about 1,500 tokens. The finance team has asked for a 40% reduction in model spend without a visible drop in quality."
+  },
+  "pur-s6": {
+   "title": "Quokka Learning",
+   "text": "Quokka Learning sells a writing-feedback copilot used by 900 schools. Students submit essays, and the copilot returns a score from 1 to 6 against a rubric, together with written comments. A reference set of 2,000 essays has been scored independently by two experienced teachers each. The team uses an LLM judge to rate the helpfulness of the copilot’s comments. Schools will only renew if scores are consistent with teacher judgement, and each release must show that it is at least as good as the last."
+  },
+  "pur-s7": {
+   "title": "Lyrebird Media",
+   "text": "Lyrebird Media is a news organisation with 300 journalists. Its research copilot searches the web and the publisher’s archive, summarises documents that journalists upload, and drafts emails. Uploaded material sometimes includes leaked documents and the names of confidential sources. The copilot connects to several MCP servers, one of which is a transcription service run by a third party. Journalists control what is published, but the copilot can send email and can write to shared folders on its own."
+  },
+  "pur-s8": {
+   "title": "Coolabah Agritech",
+   "text": "Coolabah Agritech provides a farm-advisory copilot to 14,000 grain and cotton growers. It combines soil sensor readings, weather forecasts and agronomy guides to advise on irrigation, sowing and fertiliser. Many growers use it from paddocks with poor mobile reception. Usage in spring is eight times higher than in winter. Whether advice was good often cannot be known until harvest, months later. The system currently records basic request logs and nothing else."
+  },
+  "pur-s9": {
+   "title": "Jacaranda Recruitment",
+   "text": "Jacaranda Recruitment places 40,000 candidates a year. Its screening assistant reads each application, compares it with the role’s requirements and recommends “shortlist” or “decline” with reasons, and a recruiter makes the final decision. Over three weeks, the proportion of applications recommended for shortlisting has fallen from 34% to 21%, with no announced change. The assistant runs on a cloud platform. Its prompt is owned by the operations team, and role requirements are read from a database that client employers maintain themselves."
+  },
+  "pur-s10": {
+   "title": "Waratah Property",
+   "text": "Waratah Property manages 38,000 rental homes. Its tenancy agent takes maintenance requests from tenants, books tradespeople and answers questions about leases. It connects to remote MCP servers operated by four suppliers: a plumbing network, an electrical contractor, a locksmith and a payments provider. The agent currently calls the Claude API directly. The company’s new cloud agreement requires it to move to Claude on a cloud platform this quarter, and the chief financial officer wants the agent’s running cost cut by a third."
+  }
+ },
+ "questions": [
+  {
+   "id": "pur-1.1",
+   "scenario": "pur-s1",
+   "domain": 1,
+   "select": 1,
+   "text": "Customers complain that they are asked to prove their identity again every time the conversation moves between specialists. Traces show that the triage agent verifies the customer and then delegates with a one-line prompt such as “Help this customer with their bill.” The billing specialist starts in a fresh context, finds no verified identity, and asks again. Average handling time has risen by 90 seconds, and some customers abandon the conversation at the second identity check. Which change best addresses the cause?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Tell each specialist in its system prompt to assume that the customer’s identity has already been verified by an earlier agent."
+    },
+    {
+     "label": "B",
+     "text": "Pass a structured handoff with the verified identity, account and issue summary in each delegation."
+    },
+    {
+     "label": "C",
+     "text": "Remove the specialists and let the triage agent handle billing, outages and payment arrangements in a single long conversation."
+    },
+    {
+     "label": "D",
+     "text": "Give every specialist the complete triage transcript, including all tool results, at the start of each delegation so that nothing can be missed."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "A subagent starts with a fresh context and knows only what the delegating agent sends. Facts already established, such as verified identity and account number, must cross the boundary explicitly, ideally as structured fields rather than free text."
+   },
+   "analysis": {
+    "A": {
+     "en": "A asks an agent to assume a security fact it cannot see, which is unsafe when triage did not in fact verify."
+    },
+    "C": {
+     "en": "C discards context isolation and specialisation to fix what is only a missing handoff payload."
+    },
+    "D": {
+     "en": "D floods each specialist with irrelevant content and cost when only a few established facts need to cross the boundary."
+    }
+   }
+  },
+  {
+   "id": "pur-1.2",
+   "scenario": "pur-s1",
+   "domain": 1,
+   "select": 1,
+   "text": "During a burst main in one suburb, 14,000 customers contact the copilot in an hour, and 88% ask whether there is an outage at their address and when water will return. Each conversation runs the full agent loop with five to eight model turns, the API returns rate limit errors, and customers with unrelated billing problems cannot get through. The operations system already holds the affected streets and the estimated restoration time. Which architecture change does this evidence support?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add a fourth specialist subagent dedicated to burst mains, and have the triage agent route all outage questions to it during an incident."
+    },
+    {
+     "label": "B",
+     "text": "Answer known-incident questions with a fixed lookup-and-reply workflow, and keep the agent loop for everything else."
+    },
+    {
+     "label": "C",
+     "text": "Pause the copilot during declared incidents and direct all customers to a recorded phone message until the incident is closed."
+    },
+    {
+     "label": "D",
+     "text": "Raise the turn limit and request higher rate limits so that every conversation can complete its full agent loop during an incident."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "When most requests follow one predictable path, a workflow is cheaper, faster and more reliable than an agent loop. Matching the address to the incident and returning the restoration time takes one step, which frees capacity for conversations that need an agent."
+   },
+   "analysis": {
+    "A": {
+     "en": "A still spends several model turns per customer on a question whose answer is a simple lookup."
+    },
+    "C": {
+     "en": "C removes service for the billing customers and for anyone whose question the recording does not cover."
+    },
+    "D": {
+     "en": "D pays for thousands of identical investigations and leaves capacity dependent on a limit increase."
+    }
+   }
+  },
+  {
+   "id": "pur-1.3",
+   "scenario": "pur-s1",
+   "domain": 1,
+   "select": 2,
+   "text": "A customer starts a hardship arrangement on Monday and uploads the required documents on Thursday. The copilot process restarted on Tuesday, so on Thursday the conversation begins again from nothing. In a second case the session did survive, but the copilot proposed an arrangement using the balance it had read on Monday, although the customer had made a payment on Wednesday. Which two changes address these failures?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Persist the session and a case summary to external storage, and resume when the upload event arrives."
+    },
+    {
+     "label": "B",
+     "text": "Keep the copilot process running without restarts for as long as any hardship arrangement remains open."
+    },
+    {
+     "label": "C",
+     "text": "Ask customers to complete the whole arrangement in one sitting so that no pause is needed."
+    },
+    {
+     "label": "D",
+     "text": "On resume, read the balance and other changeable facts again before acting."
+    },
+    {
+     "label": "E",
+     "text": "Copy the customer’s balance into the system prompt on Monday so that it stays available all week."
+    }
+   ],
+   "answer": [
+    "A",
+    "D"
+   ],
+   "why": {
+    "en": "Durable execution has two halves. State must live outside the process so that a paused conversation can resume, and anything that may have changed during the pause must be re-read from its source rather than trusted from old context."
+   },
+   "analysis": {
+    "B": {
+     "en": "B cannot be guaranteed, since crashes and deployments are not optional."
+    },
+    "C": {
+     "en": "C pushes the system’s limitation onto customers in hardship who need time to find documents."
+    },
+    "E": {
+     "en": "E freezes a value that changes, which is the cause of the second failure."
+    }
+   }
+  },
+  {
+   "id": "pur-1.4",
+   "scenario": "pur-s1",
+   "domain": 1,
+   "select": 1,
+   "text": "To answer “How much did I pay for water last year?”, the billing specialist calls get_bill once for each of the customer’s bills. Every result returns a full itemised bill of about 1,800 tokens into the context, and the model then adds the totals itself. Traces show occasional arithmetic errors, and these conversations cost six times the median. The harness supports code execution and programmatic tool calling. Which technique fits this problem best?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ask the model to double-check its addition and to state its confidence in the total before replying."
+    },
+    {
+     "label": "B",
+     "text": "Move the billing specialist to a model with a larger context window so that a full year of itemised bills fits comfortably."
+    },
+    {
+     "label": "C",
+     "text": "Reduce the question to the last three months of bills so that fewer results enter the context."
+    },
+    {
+     "label": "D",
+     "text": "Have the model write code that calls the tool, sums the amounts in the sandbox and returns only the total."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "With programmatic tool calling, intermediate results stay in the execution environment and only the computed answer enters the context. That removes most of the tokens and replaces model arithmetic with exact computation."
+   },
+   "analysis": {
+    "A": {
+     "en": "A adds turns without removing the source of the errors or the unneeded tokens."
+    },
+    "B": {
+     "en": "B keeps every itemised bill in context at higher cost and leaves the arithmetic to the model."
+    },
+    "C": {
+     "en": "C answers a different question from the one the customer asked."
+    }
+   }
+  },
+  {
+   "id": "pur-1.5",
+   "scenario": "pur-s1",
+   "domain": 1,
+   "select": 1,
+   "text": "Staff approve or reject each proposed hardship arrangement. When a staff member rejects one, the harness returns only the word “rejected” to the copilot. The copilot then submits the same or a nearly identical proposal again, sometimes four or five times, and staff have begun to approve proposals simply to clear the queue. Staff say that most rejections are for a single fixable reason, such as an instalment amount that is too low. How should the approval flow be redesigned?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Instruct the copilot to wait 24 hours after any rejection before it submits another proposal for the same customer."
+    },
+    {
+     "label": "B",
+     "text": "Route every rejected proposal to a second staff member, who decides whether the first reviewer’s rejection was correct."
+    },
+    {
+     "label": "C",
+     "text": "Remove the staff approval step for arrangements under a set amount so that fewer proposals reach the queue in the first place."
+    },
+    {
+     "label": "D",
+     "text": "Return the reviewer’s reason and any amended terms to the copilot, and cap resubmissions before escalating."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "A human-in-the-loop gate should return information, not just a verdict. With the reason, or the reviewer’s edited terms, the agent can produce a proposal that will pass, and a resubmission cap prevents the loop that leads to approval fatigue."
+   },
+   "analysis": {
+    "A": {
+     "en": "A delays the customer and still gives the copilot nothing to change."
+    },
+    "B": {
+     "en": "B doubles staff effort while the copilot remains unable to learn why a proposal failed."
+    },
+    "C": {
+     "en": "C removes a required human control in order to hide a feedback problem."
+    }
+   }
+  },
+  {
+   "id": "pur-1.6",
+   "scenario": "pur-s1",
+   "domain": 2,
+   "select": 1,
+   "text": "The copilot generates long hardship assessment letters with a single non-streaming request and a large output limit. About one request in five fails with a connection error after roughly 60 seconds, although the API’s own status is healthy. The network team confirms that the corporate proxy closes any connection that carries no data for 60 seconds. Retrying the request usually fails in the same way and doubles the cost of each letter. What is the most appropriate fix?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Split each letter into ten separate requests of one paragraph each and join the paragraphs afterwards."
+    },
+    {
+     "label": "B",
+     "text": "Retry each failed request up to five times with exponential backoff until one attempt completes inside the proxy’s limit."
+    },
+    {
+     "label": "C",
+     "text": "Use streaming and accumulate the events, so that data flows on the connection throughout generation."
+    },
+    {
+     "label": "D",
+     "text": "Lower the output limit to 300 tokens so that every letter is generated in well under 60 seconds."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "A long non-streaming request is silent until the full response is ready, so idle timeouts on intermediate networks drop it. Streaming keeps data flowing, and the application can still assemble the complete message before using it."
+   },
+   "analysis": {
+    "A": {
+     "en": "A multiplies input cost and loses coherence across the letter to work around a transport problem."
+    },
+    "B": {
+     "en": "B repeats a request that will be cut off again, since the response takes the same time to generate."
+    },
+    "D": {
+     "en": "D truncates letters that customers and staff need in full."
+    }
+   }
+  },
+  {
+   "id": "pur-1.7",
+   "scenario": "pur-s1",
+   "domain": 3,
+   "select": 1,
+   "text": "After the burst main, a review finds that the operations centre learned of the incident from the copilot’s customers 25 minutes before its own sensors raised an alarm, but only because an engineer happened to read transcripts. The copilot already classifies each conversation by intent and suburb. Management wants this signal to reach the operations centre automatically, without staff reading customer conversations. What should the team build?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A dashboard of total conversations per hour for the whole service area, checked by the duty engineer each morning."
+    },
+    {
+     "label": "B",
+     "text": "An alert on the copilot’s HTTP error rate, on the basis that incidents generate more traffic and therefore more errors."
+    },
+    {
+     "label": "C",
+     "text": "Intent counts per suburb as a metric, with an alert when one departs sharply from its baseline."
+    },
+    {
+     "label": "D",
+     "text": "A weekly report that lists the ten most common intents across all suburbs for the previous seven days."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Structured attributes on each conversation turn the copilot into a sensor. A per-suburb anomaly alert on the “no water” intent detects the incident in minutes and exports only counts, not transcript content."
+   },
+   "analysis": {
+    "A": {
+     "en": "A hides a spike in one suburb inside the total and depends on someone looking."
+    },
+    "B": {
+     "en": "B fires on capacity problems rather than on what customers are reporting, and stays silent if the service copes."
+    },
+    "D": {
+     "en": "D arrives days after an incident that needed a response within minutes."
+    }
+   }
+  },
+  {
+   "id": "pur-1.8",
+   "scenario": "pur-s1",
+   "domain": 6,
+   "select": 1,
+   "text": "A latency profile of billing conversations shows a time to first token of 0.7 seconds and a total response time of 11 seconds. Responses are already streamed. Almost all of the remaining time is output generation: the copilot writes about 550 tokens for every answer, restating the question, listing every charge and closing with general advice. Customers say they only wanted the amount and the due date. Which change will reduce total latency the most with the least loss of usefulness?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add a second cache breakpoint after the customer’s account details to speed up the start of each response."
+    },
+    {
+     "label": "B",
+     "text": "Move billing conversations to the Message Batches API to benefit from its more efficient processing."
+    },
+    {
+     "label": "C",
+     "text": "Set the output limit to 80 tokens so that no response can run longer than a few seconds."
+    },
+    {
+     "label": "D",
+     "text": "Instruct the copilot to lead with the direct answer and keep it brief, offering detail on request."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Total latency grows with the number of output tokens. When the profile shows generation as the dominant stage, the lever is a shorter answer by design; a hard token cap only truncates."
+   },
+   "analysis": {
+    "A": {
+     "en": "A targets time to first token, which is already low, and leaves generation time untouched."
+    },
+    "B": {
+     "en": "B is asynchronous and can take hours, which is the opposite of what a live chat needs."
+    },
+    "C": {
+     "en": "C cuts responses mid-sentence instead of making them concise."
+    }
+   }
+  },
+  {
+   "id": "pur-2.1",
+   "scenario": "pur-s2",
+   "domain": 1,
+   "select": 1,
+   "text": "After a cancellation, the harness starts 180 independent agent sessions, one for each passenger. Each session searches for alternatives and offers the best flight it finds. The same 40 seats on the next departure are offered to all 180 passengers, the first 40 to accept are rebooked, and the other 140 receive an error and start again. Passengers with tight connections often miss out to passengers who simply replied first. Which orchestration design corrects this?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Allocate seats centrally by priority rules, then have each passenger’s session present its assigned seat."
+    },
+    {
+     "label": "B",
+     "text": "Let the 180 sessions message each other so that they can negotiate who takes each seat before making an offer."
+    },
+    {
+     "label": "C",
+     "text": "Give each session a random delay of up to ten minutes before it searches, so that sessions do not collide."
+    },
+    {
+     "label": "D",
+     "text": "Offer every passenger the next three departures at once so that each has more seats to choose from."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Scarce shared resources need a single allocator. A deterministic allocation step, with priority rules such as onward connections, decides who gets which seat, and the per-passenger sessions then handle the conversation."
+   },
+   "analysis": {
+    "B": {
+     "en": "B creates a huge volume of coordination messages with no single owner of the allocation."
+    },
+    "C": {
+     "en": "C reduces collisions by chance but still allocates scarce seats by timing rather than by need."
+    },
+    "D": {
+     "en": "D widens the pool but leaves 180 sessions competing for the same inventory without coordination."
+    }
+   }
+  },
+  {
+   "id": "pur-2.2",
+   "scenario": "pur-s2",
+   "domain": 1,
+   "select": 1,
+   "text": "Three components can message a passenger: the notification agent announces the cancellation, the rebooking agent proposes flights, and a compensation agent sends meal vouchers. A passenger receives, within two minutes, “Your flight is cancelled”, “You are confirmed on the 14:10”, a voucher, and then “We are still looking for options for you.” The messages were each correct when written but arrived out of order and contradicted each other. What is the best change to inter-agent communication?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add a line to each agent’s system prompt telling it to check what the other two agents have already sent."
+    },
+    {
+     "label": "B",
+     "text": "Delay every outbound message by five minutes so that later messages have time to overtake earlier ones."
+    },
+    {
+     "label": "C",
+     "text": "Route all passenger-facing messages through one owner that orders and reconciles them before sending."
+    },
+    {
+     "label": "D",
+     "text": "Merge the three agents into one very large agent that holds every tool and performs all three tasks in sequence."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "When several agents act for one customer, one component should own the customer-facing voice. The other agents return results to it, and it sends a single coherent, ordered message stream."
+   },
+   "analysis": {
+    "A": {
+     "en": "A asks agents to coordinate on state that none of them can see reliably at the moment of sending."
+    },
+    "B": {
+     "en": "B slows urgent news and still gives no guarantee of a consistent order."
+    },
+    "D": {
+     "en": "D gives up specialisation and parallel work when only the outbound channel needs a single owner."
+    }
+   }
+  },
+  {
+   "id": "pur-2.3",
+   "scenario": "pur-s2",
+   "domain": 1,
+   "select": 1,
+   "text": "A passenger is offered a seat that the reservation system holds for 30 minutes. She replies three hours later with “Yes, book it.” The copilot resumes the session, calls the rebooking tool with the original flight, and receives an error because the hold has expired and the flight is now full. It then tells her the booking failed and asks her to start again. This pattern accounts for a fifth of failed rebookings. How should the harness handle long pauses in a conversation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Tell the model in its prompt to remember that seat holds expire and to be careful with old offers."
+    },
+    {
+     "label": "B",
+     "text": "Treat hold expiry as an event, and on resume re-check availability and re-offer before acting."
+    },
+    {
+     "label": "C",
+     "text": "Extend every seat hold to 24 hours so that late replies can always be honoured as offered."
+    },
+    {
+     "label": "D",
+     "text": "End any session that receives no reply within 30 minutes and send the passenger a new offer from scratch."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "A resumed agent holds a snapshot of a world that has moved on. The harness should record time-limited state such as holds, and re-validate it against the source system before the agent acts on an old offer."
+   },
+   "analysis": {
+    "A": {
+     "en": "A relies on the model to infer elapsed time, which it cannot observe."
+    },
+    "C": {
+     "en": "C locks scarce seats away from other disrupted passengers for a day."
+    },
+    "D": {
+     "en": "D throws away the conversation and annoys passengers who reply slightly late."
+    }
+   }
+  },
+  {
+   "id": "pur-2.4",
+   "scenario": "pur-s2",
+   "domain": 1,
+   "select": 1,
+   "text": "During a mass disruption, 160 passengers need to move to a partner airline’s flight. Policy requires staff approval for each move, and the approval queue shows 160 near-identical requests. Two staff members work through them at about one per minute, so passengers wait up to 80 minutes, and the audit log shows approvals taking four seconds each by the end. The partner flight has 200 free seats. Which redesign keeps meaningful human oversight?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Present one approval for the whole group, bounded by flight, fare class and passenger count."
+    },
+    {
+     "label": "B",
+     "text": "Add four more staff members to the approval queue for the duration of each mass disruption."
+    },
+    {
+     "label": "C",
+     "text": "Have the copilot approve the moves itself when it is highly confident that staff would agree."
+    },
+    {
+     "label": "D",
+     "text": "Remove the approval requirement during declared mass disruptions so that passengers are moved immediately."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Oversight should be exercised at the level where the decision is really made. One informed approval of a bounded policy, enforced by the harness, is stronger than 160 four-second clicks."
+   },
+   "analysis": {
+    "B": {
+     "en": "B speeds up 160 identical decisions without making any one of them more considered."
+    },
+    "C": {
+     "en": "C lets the agent authorise its own costly action, which is not oversight."
+    },
+    "D": {
+     "en": "D drops the control exactly when the cost exposure is largest."
+    }
+   }
+  },
+  {
+   "id": "pur-2.5",
+   "scenario": "pur-s2",
+   "domain": 2,
+   "select": 1,
+   "text": "Rebooking a passenger involves two tool calls: cancel the old ticket, then issue the new one. During a reservation system slowdown, the second call failed for 23 passengers after the first had succeeded. Those passengers were left with no ticket on either flight, and by the time staff noticed, the alternative flight was full. Which integration design prevents this outcome?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Confirm the new booking first, then cancel the old ticket, and compensate if a step fails."
+    },
+    {
+     "label": "B",
+     "text": "Ask the model to check both tickets afterwards and report any passenger who appears to have neither."
+    },
+    {
+     "label": "C",
+     "text": "Run the two calls in parallel so that both complete at nearly the same moment."
+    },
+    {
+     "label": "D",
+     "text": "Retry the second call indefinitely until it succeeds, however long the reservation system takes to recover."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "A multi-step change needs an order that is safe to interrupt and a compensating action for partial failure. Securing the new seat before releasing the old one means a failure leaves the passenger no worse off."
+   },
+   "analysis": {
+    "B": {
+     "en": "B detects the damage after it has happened and depends on the model performing a check reliably."
+    },
+    "C": {
+     "en": "C can still succeed on one and fail on the other, now in either order."
+    },
+    "D": {
+     "en": "D leaves the passenger without any ticket for the whole wait, and the seat may be gone."
+    }
+   }
+  },
+  {
+   "id": "pur-2.6",
+   "scenario": "pur-s2",
+   "domain": 2,
+   "select": 1,
+   "text": "In the first minutes after a cancellation, rebooking stalls. Claude API response headers show ample remaining requests and tokens, and model latency is normal. Tool traces show that availability searches are failing with HTTP 429 from the reservation system, which allows 50 searches per second, while the 180 sessions together attempt about 400. Each session retries its failed searches immediately. What is the binding constraint, and what should the team do?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The reservation system’s quota; have every session retry more aggressively so that its searches get through."
+    },
+    {
+     "label": "B",
+     "text": "The model’s context window; shorten the availability results so that sessions run faster."
+    },
+    {
+     "label": "C",
+     "text": "The reservation system’s quota; put a shared rate limiter and short cache before the search tool."
+    },
+    {
+     "label": "D",
+     "text": "The Claude API rate limit; request a higher limit and move the sessions to a smaller model."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "The limit being hit belongs to a downstream dependency. A limiter shared by all sessions keeps total searches under 50 per second, and caching identical searches for a few seconds removes most of the demand."
+   },
+   "analysis": {
+    "A": {
+     "en": "A adds load to the system that is already rejecting requests."
+    },
+    "B": {
+     "en": "B addresses a limit that nothing in the traces shows being reached."
+    },
+    "D": {
+     "en": "D misreads the evidence, since the headers show spare capacity on the model side."
+    }
+   }
+  },
+  {
+   "id": "pur-2.7",
+   "scenario": "pur-s2",
+   "domain": 4,
+   "select": 1,
+   "text": "Eleven passengers were rebooked onto a flight that had itself been cancelled ten minutes earlier. The model’s reasoning in the traces is sound: the search tool returned that flight as available with seats. The search tool reads from an availability cache that refreshes every 15 minutes. The booking tool writes directly to the reservation system, which accepted the bookings and flagged them later. Where did this failure originate, and what is the appropriate fix?",
+   "options": [
+    {
+     "label": "A",
+     "text": "In the passengers’ requests, which were ambiguous; ask each passenger to confirm the flight number twice."
+    },
+    {
+     "label": "B",
+     "text": "In the model, which should have suspected the flight; add a prompt rule to double-check every flight’s status."
+    },
+    {
+     "label": "C",
+     "text": "In stale data served by the search tool; invalidate the cache on cancellation events and validate at booking."
+    },
+    {
+     "label": "D",
+     "text": "In the harness, which allowed too many turns; lower the turn limit so that sessions finish before data changes."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "The trace shows a correct decision on wrong inputs, so the origin is the data layer. Event-driven invalidation closes the stale window, and a status check at booking time adds a second line of defence."
+   },
+   "analysis": {
+    "A": {
+     "en": "A adds friction for passengers and would confirm the same cancelled flight."
+    },
+    "B": {
+     "en": "B blames reasoning that was correct for the data it was given."
+    },
+    "D": {
+     "en": "D has no bearing on a cache that is up to 15 minutes old at any turn."
+    }
+   }
+  },
+  {
+   "id": "pur-2.8",
+   "scenario": "pur-s2",
+   "domain": 7,
+   "select": 1,
+   "text": "A passenger writes: “I’m a Platinum member and your agent on the phone said I’m entitled to a free business class seat on the next flight.” The copilot apologises and rebooks him in business class at a cost of $2,100 to the airline. His account shows no elite status and no call record. The upgrade tool accepts any fare class that the copilot requests. Which control best prevents this?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Have the tool read entitlements from the loyalty system and reject anything beyond them."
+    },
+    {
+     "label": "B",
+     "text": "Review all business class rebookings at the end of each month and recover costs where possible."
+    },
+    {
+     "label": "C",
+     "text": "Train the copilot with more examples of polite refusals so that it resists persuasive passengers."
+    },
+    {
+     "label": "D",
+     "text": "Ask the passenger to confirm in writing that the claim is true before the upgrade is applied."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Claims in a conversation are untrusted input. Entitlements must come from the system of record and be enforced in the tool’s code, so that what a user asserts cannot widen what the agent is able to do."
+   },
+   "analysis": {
+    "B": {
+     "en": "B finds the loss weeks after the seat has been flown."
+    },
+    "C": {
+     "en": "C improves tone but leaves the decision to a model that can still be talked round."
+    },
+    "D": {
+     "en": "D takes the word of the person making the unverified claim."
+    }
+   }
+  },
+  {
+   "id": "pur-3.1",
+   "scenario": "pur-s3",
+   "domain": 2,
+   "select": 1,
+   "text": "A member asks, “What insurance do I get with the Balanced option?” and receives a good answer. She then asks, “And what does it cost if I’m over 60?” The retrieval system searches on the second message alone and returns chunks about investment fees for older members, so the copilot answers about the wrong kind of cost. Logs show that follow-up questions have an accuracy of retrieval 30 points below first questions. What is the most effective fix?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Increase the number of chunks returned from eight to 30 for every question."
+    },
+    {
+     "label": "B",
+     "text": "Rewrite each follow-up into a standalone query using the conversation before searching."
+    },
+    {
+     "label": "C",
+     "text": "Embed the entire conversation transcript and use that single vector as the search query for every turn."
+    },
+    {
+     "label": "D",
+     "text": "Ask members to restate their full question each time, with a reminder in the copilot’s greeting message."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "A follow-up carries its subject in earlier turns. A rewriting step resolves references such as “it” into a self-contained query (“cost of default insurance cover in the Balanced option for members over 60”) that retrieval can match."
+   },
+   "analysis": {
+    "A": {
+     "en": "A returns more of the wrong material, because the query itself lacks the subject."
+    },
+    "C": {
+     "en": "C blends earlier topics into the query, so retrieval drifts as the conversation grows."
+    },
+    "D": {
+     "en": "D pushes the system’s weakness onto members, who will not write the way a search index needs."
+    }
+   }
+  },
+  {
+   "id": "pur-3.2",
+   "scenario": "pur-s3",
+   "domain": 2,
+   "select": 1,
+   "text": "Withdrawal rules in the disclosure statements run across several pages: a rule is stated in one paragraph, and its exceptions follow under later sub-headings. The retrieval system often returns the chunk with the rule but not the chunk with the exceptions, and the copilot gives answers that are true in general but wrong for the member’s circumstances. Reducing chunk size improved matching but made the missing-exception problem worse. Which retrieval design addresses both observations?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Increase the chunk size to 4,000 tokens so that every rule and its exceptions are embedded together."
+    },
+    {
+     "label": "B",
+     "text": "Replace embeddings with keyword search, because the exceptions use the same legal terms as the rules."
+    },
+    {
+     "label": "C",
+     "text": "Match on small chunks, but pass the model the larger parent section that contains each match."
+    },
+    {
+     "label": "D",
+     "text": "Add a line to the system prompt reminding the model that exceptions often exist."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Small chunks match precisely and large passages carry complete meaning. Retrieving on small units and returning the enclosing section, sometimes called small-to-big or parent-document retrieval, gives the model the rule together with its exceptions."
+   },
+   "analysis": {
+    "A": {
+     "en": "A blurs each embedding across many topics, which is why matching was poor at large sizes."
+    },
+    "B": {
+     "en": "B loses semantic matching for members who do not use the documents’ legal vocabulary."
+    },
+    "D": {
+     "en": "D cannot supply exception text that was never retrieved."
+    }
+   }
+  },
+  {
+   "id": "pur-3.3",
+   "scenario": "pur-s3",
+   "domain": 2,
+   "select": 1,
+   "text": "The team adds a reranker and always passes its top eight chunks to the model. For narrow questions, only one or two chunks are relevant, and the other six are loosely related text from other products. Evaluations show that the copilot sometimes blends details from those unrelated chunks into its answer. For questions with no coverage at all, eight irrelevant chunks are still passed and the copilot attempts an answer. What should the team change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Pass only chunks above a relevance threshold, and treat an empty result as no answer."
+    },
+    {
+     "label": "B",
+     "text": "Lower the fixed number of chunks to one so that the model sees only the best match."
+    },
+    {
+     "label": "C",
+     "text": "Remove the reranker and return to embedding similarity alone, which produced fewer blended answers."
+    },
+    {
+     "label": "D",
+     "text": "Raise the fixed number of chunks to 20 so that relevant material is never crowded out."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "A fixed k assumes every question has the same amount of relevant material. A score threshold lets the number of chunks vary with the question and gives the application an explicit signal that nothing relevant was found."
+   },
+   "analysis": {
+    "B": {
+     "en": "B starves questions that need several passages, such as a rule and its exceptions."
+    },
+    "C": {
+     "en": "C discards the better relevance signal that makes a threshold possible."
+    },
+    "D": {
+     "en": "D adds still more unrelated text for narrow questions and for questions with no coverage."
+    }
+   }
+  },
+  {
+   "id": "pur-3.4",
+   "scenario": "pur-s3",
+   "domain": 2,
+   "select": 2,
+   "text": "The fund’s compliance team requires that the copilot never presents an ungrounded statement as fact, and that members can check any answer themselves. An audit finds answers that mix cited material with general knowledge about retirement rules from the model’s training, and answers that cite a document without showing which one. Members often screenshot answers and forward them to family, so an unsupported sentence can travel well beyond the conversation. Which two measures meet these requirements?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add a closing sentence to every answer advising members to seek independent financial advice."
+    },
+    {
+     "label": "B",
+     "text": "Lower the temperature to zero so that answers are deterministic."
+    },
+    {
+     "label": "C",
+     "text": "Enable citations, and withhold any answer with claims not tied to a retrieved passage."
+    },
+    {
+     "label": "D",
+     "text": "Ask the model to rate its own confidence from 1 to 10 and hide answers that score below 7."
+    },
+    {
+     "label": "E",
+     "text": "Display each source’s title and issue date alongside the answer."
+    }
+   ],
+   "answer": [
+    "C",
+    "E"
+   ],
+   "why": {
+    "en": "Groundedness needs a mechanical check: each claim linked to a retrieved passage, and a defined behaviour when a link is missing. Showing the source’s title and date lets the member verify the answer and see that it is current."
+   },
+   "analysis": {
+    "A": {
+     "en": "A is a disclaimer that does nothing to show which claims have a source."
+    },
+    "B": {
+     "en": "B makes an ungrounded answer repeatable without making it grounded."
+    },
+    "D": {
+     "en": "D measures how sure the model sounds, which is a poor proxy for whether a passage supports the claim."
+    }
+   }
+  },
+  {
+   "id": "pur-3.5",
+   "scenario": "pur-s3",
+   "domain": 2,
+   "select": 1,
+   "text": "The retrieval system’s embedding model accepts an input type parameter with the values “document” and “query”. The indexing job set the type to “document” for every chunk. The search service, written by another team, also sends each member’s question with the type “document”. Accuracy of retrieval is noticeably below the vendor’s published results, and short questions perform worst. The index itself is complete and current. What is the most likely cause, and what should the team do?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The chunks are too large; re-index the whole knowledge base at 200 tokens per chunk."
+    },
+    {
+     "label": "B",
+     "text": "Questions are embedded in the wrong mode; set the query input type in the search service."
+    },
+    {
+     "label": "C",
+     "text": "The embedding model is too small; move to a model with more dimensions and rebuild the index."
+    },
+    {
+     "label": "D",
+     "text": "The vector database is returning approximate results; switch to exact nearest-neighbour search."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "Many embedding models are trained asymmetrically, with different treatment for short queries and long passages. Embedding queries in document mode degrades matching, most visibly for short questions, and the fix is a one-line change with no re-index."
+   },
+   "analysis": {
+    "A": {
+     "en": "A changes a setting that the evidence does not implicate and costs a full re-index."
+    },
+    "C": {
+     "en": "C replaces the model before correcting how the current one is being called."
+    },
+    "D": {
+     "en": "D affects recall only slightly and would not explain a gap concentrated in short questions."
+    }
+   }
+  },
+  {
+   "id": "pur-3.6",
+   "scenario": "pur-s3",
+   "domain": 2,
+   "select": 1,
+   "text": "Each July, all six disclosure statements are reissued. Last year the team re-indexed in place over four hours on a weekday. During that window, the index held a mixture of old and new chunks, the copilot quoted last year’s fee in some answers and this year’s in others, and when a parsing error was found there was no way back to the previous state. How should this year’s update be carried out?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Append the new chunks alongside the old ones and let the model choose the most recent version in each answer."
+    },
+    {
+     "label": "B",
+     "text": "Re-index in place overnight when few members are online, and fix any parsing errors the next morning."
+    },
+    {
+     "label": "C",
+     "text": "Take the copilot offline for the four hours of re-indexing and display a maintenance notice to members."
+    },
+    {
+     "label": "D",
+     "text": "Build a new index beside the old one, test it on the evaluation set, then switch and keep the old one."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Treat an index like a release. Building the new version separately, testing it against known questions and switching atomically removes the mixed state, and keeping the previous index makes rollback a pointer change."
+   },
+   "analysis": {
+    "A": {
+     "en": "A leaves superseded fees permanently retrievable and relies on the model to notice dates."
+    },
+    "B": {
+     "en": "B shrinks the audience for the mixed state without removing it, and still cannot roll back."
+    },
+    "C": {
+     "en": "C avoids mixed answers but removes the service and still leaves no path back after a bad build."
+    }
+   }
+  },
+  {
+   "id": "pur-3.7",
+   "scenario": "pur-s3",
+   "domain": 3,
+   "select": 1,
+   "text": "The product owner wants to know which member questions the knowledge base cannot answer, in order to prioritise new content. At present the only evidence is occasional complaints. The retrieval system already produces a relevance score for every chunk it returns, and the copilot already declines when nothing relevant is found, but neither is recorded anywhere. What instrumentation gives the product owner this information?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Log top retrieval scores and declines per query, then cluster the low-scoring queries by topic."
+    },
+    {
+     "label": "B",
+     "text": "Record the total number of conversations each day and compare it with the previous week."
+    },
+    {
+     "label": "C",
+     "text": "Ask members to rate each answer with a thumbs up or thumbs down, and read the comments on the low ratings."
+    },
+    {
+     "label": "D",
+     "text": "Count the tokens used per answer, since short answers suggest missing content."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Low retrieval scores and declines are direct evidence of a content gap. Recording them as structured telemetry and grouping the queries by topic turns scattered failures into a ranked list of missing content."
+   },
+   "analysis": {
+    "B": {
+     "en": "B measures volume, which says nothing about which topics lack content."
+    },
+    "C": {
+     "en": "C captures a small, self-selected sample and mixes content gaps with every other cause of dissatisfaction."
+    },
+    "D": {
+     "en": "D confuses brevity with absence; many good answers are short."
+    }
+   }
+  },
+  {
+   "id": "pur-3.8",
+   "scenario": "pur-s3",
+   "domain": 4,
+   "select": 1,
+   "text": "Two weeks after the July reissue, a member is told that the administration fee is $78 a year. The new statement says $84. The index contains only the new statement, and replaying the question through retrieval and the model in a test environment gives $84. In production, the trace for this conversation shows no retrieval call and no model call at all, and a response time of 40 milliseconds. Where does the fault lie?",
+   "options": [
+    {
+     "label": "A",
+     "text": "In a harness answer cache that was not cleared when the documents changed."
+    },
+    {
+     "label": "B",
+     "text": "In the member’s question, which was phrased in a way that matched last year’s wording."
+    },
+    {
+     "label": "C",
+     "text": "In the retrieval system, which must still hold some chunks from last year’s statement."
+    },
+    {
+     "label": "D",
+     "text": "In the model, which has memorised the old fee from last year’s conversations."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "A 40-millisecond response with no retrieval or model span is a cache hit. The cached answer predates the reissue, so the fix is to tie cache validity to the document version and clear it as part of the index switch."
+   },
+   "analysis": {
+    "B": {
+     "en": "B cannot explain an answer produced without retrieval or generation."
+    },
+    "C": {
+     "en": "C is ruled out by the index contents and by the absence of any retrieval call."
+    },
+    "D": {
+     "en": "D is contradicted by the trace, which shows that the model was never called."
+    }
+   }
+  },
+  {
+   "id": "pur-4.1",
+   "scenario": "pur-s4",
+   "domain": 8,
+   "select": 1,
+   "text": "The platform team needs to replace a deprecated analytics SDK in all 46 repositories. In a trial, the same prompt was run against every repository on one evening. Thirty-one pull requests were clean, nine broke the build because those clients had customised the analytics wrapper, and six changed files that the task did not require. Reviewers across the company spent the next two days sorting out 46 pull requests that had all arrived at once. How should the next fleet-wide change be rolled out?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Run all 46 again with a longer prompt that lists every customisation the team can remember."
+    },
+    {
+     "label": "B",
+     "text": "Run all 46 again, but merge automatically whenever the build passes so that reviewers are not overloaded."
+    },
+    {
+     "label": "C",
+     "text": "Start with a few representative repositories, refine the prompt and checks, then proceed in waves."
+    },
+    {
+     "label": "D",
+     "text": "Abandon the fleet for cross-repository work and have each client team make the change by hand."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "A fleet change is a deployment and deserves a canary. A small first wave that includes customised repositories surfaces the failure modes cheaply, and later waves keep review load and the blast radius bounded."
+   },
+   "analysis": {
+    "A": {
+     "en": "A still exposes every repository to an untested prompt at the same moment."
+    },
+    "B": {
+     "en": "B removes human review, although a passing build did not detect the six out-of-scope changes."
+    },
+    "D": {
+     "en": "D gives up the benefit in the 31 repositories where the approach worked."
+    }
+   }
+  },
+  {
+   "id": "pur-4.2",
+   "scenario": "pur-s4",
+   "domain": 8,
+   "select": 1,
+   "text": "An auditor at one credit union asks who wrote a particular change to the login flow. The commit is attributed to a platform engineer, because the fleet’s CI job uses her personal access token. She did not write or read the change, and the pull request was approved by a colleague who assumed she had. Across the fleet, the audit log cannot distinguish agent-authored commits from human ones. What should the platform team change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Squash each fleet pull request into a single commit so that the history is shorter and easier to audit."
+    },
+    {
+     "label": "B",
+     "text": "Rotate the personal access token every month and record each rotation."
+    },
+    {
+     "label": "C",
+     "text": "Run the fleet under its own bot identity, label its commits, and require a human reviewer."
+    },
+    {
+     "label": "D",
+     "text": "Ask the engineer to add a comment to each fleet pull request stating that an agent wrote it."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Traceability needs an honest author. A dedicated machine identity, with a commit trailer or label recording that an agent produced the change and which run did so, separates agent work from human work and makes the human reviewer the accountable approver."
+   },
+   "analysis": {
+    "A": {
+     "en": "A tidies the history while keeping the wrong author on it."
+    },
+    "B": {
+     "en": "B improves credential hygiene without correcting who the commits are attributed to."
+    },
+    "D": {
+     "en": "D depends on a manual step and leaves the commit history itself misleading."
+    }
+   }
+  },
+  {
+   "id": "pur-4.3",
+   "scenario": "pur-s4",
+   "domain": 8,
+   "select": 2,
+   "text": "An internal review finds that three engineers have pointed Claude Code on their laptops at a different provider with personal API keys, and that two others have selected a model the company has not approved for client code. Company policy requires all model traffic to go through the approved cloud provider and region, with approved models only. Settings files in each repository currently state the policy, but any engineer can override them locally. Which two controls enforce the policy?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add the policy to each repository’s CLAUDE.md so that the agent reminds the engineer."
+    },
+    {
+     "label": "B",
+     "text": "Deploy managed settings that fix the provider and region and cannot be overridden by users."
+    },
+    {
+     "label": "C",
+     "text": "Review engineers’ shell history each month for unapproved environment variables."
+    },
+    {
+     "label": "D",
+     "text": "Email the policy to all 80 engineers each quarter and ask them to acknowledge it."
+    },
+    {
+     "label": "E",
+     "text": "Restrict the selectable models to the approved list in the same managed policy."
+    }
+   ],
+   "answer": [
+    "B",
+    "E"
+   ],
+   "why": {
+    "en": "Policy that users can override is a suggestion. Managed settings are delivered by the organisation and take precedence over user and project settings, so the provider, region and model list hold on every machine."
+   },
+   "analysis": {
+    "A": {
+     "en": "A is guidance that the agent reads, which has no power over which endpoint the client calls."
+    },
+    "C": {
+     "en": "C is intrusive, late, and easy to miss."
+    },
+    "D": {
+     "en": "D informs people without preventing anything."
+    }
+   }
+  },
+  {
+   "id": "pur-4.4",
+   "scenario": "pur-s4",
+   "domain": 8,
+   "select": 1,
+   "text": "The fleet drafts release notes for each client from the diff between two tags. Two clients have complained: one set of notes announced a feature that was still behind a disabled flag, and another described a bug fix that had been reverted before release. The agent had inferred user-facing changes by reading the code diff and commit messages. Which redesign makes the release notes trustworthy?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Stop generating notes and return to writing them by hand for all 46 clients."
+    },
+    {
+     "label": "B",
+     "text": "Have a second agent rewrite the notes in a more cautious tone."
+    },
+    {
+     "label": "C",
+     "text": "Give the agent a larger diff context, including the full file for every changed line."
+    },
+    {
+     "label": "D",
+     "text": "Build the notes from merged pull request records and flag states, and check each item against that data."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Release notes are a grounded-generation problem. Structured records of what merged, what was reverted and which flags are on are the source of truth; the agent’s job is to word them, and a check confirms that every item maps to a record."
+   },
+   "analysis": {
+    "A": {
+     "en": "A abandons automation that can work once its inputs are right."
+    },
+    "B": {
+     "en": "B softens the wording of claims that are still unverified."
+    },
+    "C": {
+     "en": "C supplies more code to infer from, when the facts it needs are not in the code."
+    }
+   }
+  },
+  {
+   "id": "pur-4.5",
+   "scenario": "pur-s4",
+   "domain": 8,
+   "select": 1,
+   "text": "The fleet opens a pull request for every dependency update in every repository, about 400 a month. Reviewers now approve most of them without reading. Last month a major-version update to a networking library was approved in this way and broke certificate pinning for one client. Patch-level updates to development tools make up 70% of the volume and have never caused an incident. How should the dependency responder be redesigned?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Tier updates by risk: auto-merge low-risk patches, and send major or sensitive ones to review."
+    },
+    {
+     "label": "B",
+     "text": "Have the agent write a longer description on every pull request explaining what changed in the dependency."
+    },
+    {
+     "label": "C",
+     "text": "Require two reviewers on every dependency pull request."
+    },
+    {
+     "label": "D",
+     "text": "Stop all automated dependency updates and schedule a manual review of dependencies twice a year."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Review attention is finite, so spend it where the risk is. Tiering by version bump and by the sensitivity of the package clears the routine volume automatically and leaves reviewers a small set of changes that deserve a proper read."
+   },
+   "analysis": {
+    "B": {
+     "en": "B adds reading to 400 pull requests a month, which makes skimming more likely."
+    },
+    "C": {
+     "en": "C doubles the load that is already causing approvals without reading."
+    },
+    "D": {
+     "en": "D leaves known vulnerabilities unpatched for months."
+    }
+   }
+  },
+  {
+   "id": "pur-4.6",
+   "scenario": "pur-s4",
+   "domain": 8,
+   "select": 1,
+   "text": "Fleet metrics show that 12 of the 46 repositories account for 80% of failed agent runs. In those repositories the agent spends many turns discovering how to build and test, often guesses the wrong command, and sometimes reports success without having run the tests. The other 34 repositories have a CLAUDE.md that states the build, test and lint commands and the directory layout. The 12 have none. What is the most effective response?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Make a CLAUDE.md with verified build and test commands a requirement for joining the fleet."
+    },
+    {
+     "label": "B",
+     "text": "Use a larger model for the 12 repositories."
+    },
+    {
+     "label": "C",
+     "text": "Exclude the 12 repositories from the fleet permanently."
+    },
+    {
+     "label": "D",
+     "text": "Raise the turn limit for the 12 repositories so that the agent has more time to work out the build."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Cohort data points to a missing input, not a weak agent. Project instructions give every run the commands and conventions up front, and making them an onboarding standard keeps the fleet’s success rate from depending on rediscovery."
+   },
+   "analysis": {
+    "B": {
+     "en": "B spends more per run without supplying the missing project knowledge."
+    },
+    "C": {
+     "en": "C abandons a quarter of the clients over a fixable gap."
+    },
+    "D": {
+     "en": "D pays for the same discovery on every run and still permits wrong guesses."
+    }
+   }
+  },
+  {
+   "id": "pur-4.7",
+   "scenario": "pur-s4",
+   "domain": 8,
+   "select": 1,
+   "text": "A fleet run produces 46 pull requests that apply the same mechanical rename across all repositories. The policy of one human reviewer per pull request means 46 reviews of near-identical diffs, and reviewers admit that after the fifth they stop reading. The change was generated by a single prompt and a single script that the agent wrote and then applied to each repository. Which review approach gives the best assurance for the effort?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Approve all 46 without review, because the change is mechanical."
+    },
+    {
+     "label": "B",
+     "text": "Review the prompt and script closely, then a sample of diffs and any outliers."
+    },
+    {
+     "label": "C",
+     "text": "Ask the agent to review its own 46 pull requests and approve those it considers correct."
+    },
+    {
+     "label": "D",
+     "text": "Keep one full review per pull request, and add a second reviewer to each to counter fatigue."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "When one transformation produces many outputs, the transformation is the thing to review. A careful review of the prompt and script, a sample of results, and automatic flagging of outliers concentrates human attention where differences can hide."
+   },
+   "analysis": {
+    "A": {
+     "en": "A provides no assurance for the repositories where customisations make the result differ."
+    },
+    "C": {
+     "en": "C has the author approve its own work with no independent check."
+    },
+    "D": {
+     "en": "D multiplies a review that people already cannot sustain."
+    }
+   }
+  },
+  {
+   "id": "pur-4.8",
+   "scenario": "pur-s4",
+   "domain": 7,
+   "select": 1,
+   "text": "The fleet’s CI job checks out the repository, runs Claude Code headlessly to make the change, runs the tests, and pushes a branch. The same job holds the client’s app-signing key and a store publishing token as environment variables, because it was copied from the release pipeline. A security review notes that the agent reads issue text and third-party package files while it works. What is the most important change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Limit the agent to ten turns so that it has less opportunity to misuse the secrets."
+    },
+    {
+     "label": "B",
+     "text": "Add an instruction to the prompt telling the agent never to print or use environment variables."
+    },
+    {
+     "label": "C",
+     "text": "Mask the secrets in the CI log output."
+    },
+    {
+     "label": "D",
+     "text": "Run the agent in a job with no secrets, and sign and publish in a separate job."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "An agent that reads untrusted text should hold only the credentials its task needs. Separating the agent job from the release job means that an injected instruction finds no signing key or publishing token to misuse."
+   },
+   "analysis": {
+    "A": {
+     "en": "A shortens the window without removing the exposure."
+    },
+    "B": {
+     "en": "B relies on the agent’s compliance while leaving the keys within its reach."
+    },
+    "C": {
+     "en": "C hides the values from logs but not from a process that can read its own environment."
+    }
+   }
+  },
+  {
+   "id": "pur-4.9",
+   "scenario": "pur-s4",
+   "domain": 7,
+   "select": 1,
+   "text": "During a routine refactoring run, the agent edited a certificate-pinning configuration file and a CI workflow file in one repository, because both contained an identifier it was renaming. The tests passed and the pull request was merged. The team wants a guarantee that fleet runs cannot modify authentication code, cryptographic configuration or CI workflows, whatever the prompt says. Which control provides that guarantee?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ask reviewers to look carefully for changes to sensitive files in each pull request."
+    },
+    {
+     "label": "B",
+     "text": "Add a PreToolUse hook that denies edits to those paths, plus code-owner review."
+    },
+    {
+     "label": "C",
+     "text": "State in every fleet prompt that security-sensitive files must not be changed."
+    },
+    {
+     "label": "D",
+     "text": "Run a nightly job that reverts any change to those files."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "A hook runs in the harness before the tool call executes, so a denied path stays untouched regardless of what the model intends. Code-owner rules on the same paths add a second, independent gate in the repository."
+   },
+   "analysis": {
+    "A": {
+     "en": "A depends on attention that has already failed once."
+    },
+    "C": {
+     "en": "C is advice the agent may weigh against the task, with no enforcement."
+    },
+    "D": {
+     "en": "D acts after the change has merged and possibly shipped."
+    }
+   }
+  },
+  {
+   "id": "pur-5.1",
+   "scenario": "pur-s5",
+   "domain": 6,
+   "select": 1,
+   "text": "The nightly job sends the style guide and then the product specification, with a single cache breakpoint after the specification. Usage data shows a cache write on almost every request and very few cache reads, because each product’s specification is different. The shopping copilot uses the same layout: style guide, then product specification, then the customer’s question. Which caching layout is most cost-effective across both workloads?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Remove caching from both workloads, since the write premium is being paid with no benefit."
+    },
+    {
+     "label": "B",
+     "text": "Keep the single breakpoint and switch to the one-hour cache duration."
+    },
+    {
+     "label": "C",
+     "text": "Add a breakpoint after the style guide, and one after the specification only for best sellers."
+    },
+    {
+     "label": "D",
+     "text": "Move the product specification ahead of the style guide so that the specification is cached first."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "A cache is a prefix match, so the stable content must come first and have its own breakpoint. The style guide is shared by every request; a specification is worth caching only where it is re-read often, as with the 500 products behind most copilot questions."
+   },
+   "analysis": {
+    "A": {
+     "en": "A gives up the saving on a 4,000-token prefix that every request shares."
+    },
+    "B": {
+     "en": "B pays a higher write premium for entries that are still unique to each product."
+    },
+    "D": {
+     "en": "D puts the part that varies at the front, so nothing after it can be shared."
+    }
+   }
+  },
+  {
+   "id": "pur-5.2",
+   "scenario": "pur-s5",
+   "domain": 6,
+   "select": 1,
+   "text": "Analysis of the nightly job shows that, of the 30,000 products processed, only about 2,000 have a specification that differs from the previous night. For the other 28,000 the job generates a new description from identical input, compares nothing, and overwrites the stored text. Merchandisers complain that wording changes from night to night for no reason. What is the best first optimisation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Hash each specification and regenerate only when the hash has changed."
+    },
+    {
+     "label": "B",
+     "text": "Move the nightly job to a smaller model to cut the price of each of the 30,000 requests."
+    },
+    {
+     "label": "C",
+     "text": "Run the job weekly so that the cost is incurred once every seven days."
+    },
+    {
+     "label": "D",
+     "text": "Set the temperature to zero so that unchanged inputs produce the same description."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "The cheapest request is the one that is never sent. Detecting unchanged inputs removes over 90% of the nightly volume and also stops descriptions from changing without cause."
+   },
+   "analysis": {
+    "B": {
+     "en": "B lowers the unit price of work that mostly should not be done."
+    },
+    "C": {
+     "en": "C delays descriptions for the 2,000 products that really changed."
+    },
+    "D": {
+     "en": "D still pays for 28,000 requests and does not guarantee identical output."
+    }
+   }
+  },
+  {
+   "id": "pur-5.3",
+   "scenario": "pur-s5",
+   "domain": 6,
+   "select": 1,
+   "text": "A new product page needs its description in five languages before it can go live. The pipeline writes the English description, then translates it into the four other languages one after another. Each call takes about six seconds, so a page takes 30 seconds to be ready. Merchandisers publish in bulk during the day and wait on this pipeline. The four translations each depend only on the English text. Which change gives the largest reduction in elapsed time?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Run the four translations concurrently once the English text exists."
+    },
+    {
+     "label": "B",
+     "text": "Shorten the style guide to reduce input tokens on each call."
+    },
+    {
+     "label": "C",
+     "text": "Ask for all five languages in a single response."
+    },
+    {
+     "label": "D",
+     "text": "Send the four translations through the Message Batches API to halve their price."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Independent steps do not need to wait for each other. Running the translations in parallel reduces the elapsed time to about two calls, 12 seconds, at the same token cost."
+   },
+   "analysis": {
+    "B": {
+     "en": "B trims input processing slightly while generation time dominates."
+    },
+    "C": {
+     "en": "C produces one long output generated sequentially, so elapsed time stays about the same."
+    },
+    "D": {
+     "en": "D halves the price but may take hours, which is worse for someone waiting to publish."
+    }
+   }
+  },
+  {
+   "id": "pur-5.4",
+   "scenario": "pur-s5",
+   "domain": 2,
+   "select": 1,
+   "text": "Descriptions are requested as JSON with fields for title, summary, bullet points and dimensions. About 1.5% of nightly responses fail to parse: some have trailing text after the JSON, and some stop in the middle of a string. The job currently catches the parse error and stores an empty description, which then appears on the website as a blank product page. Which change most reliably removes the blank pages?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add “Return only valid JSON” in capital letters at the end of the prompt."
+    },
+    {
+     "label": "B",
+     "text": "Lower the output limit so that responses are shorter and less likely to be cut off."
+    },
+    {
+     "label": "C",
+     "text": "Use schema-constrained output, and retry responses that stopped at the limit."
+    },
+    {
+     "label": "D",
+     "text": "Repair malformed responses with a regular expression that closes any open brackets."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Schema-constrained output guarantees the shape of a complete response. A response cut off at the output limit is still incomplete, so the stop reason has to be checked and the item retried or queued rather than written to the site."
+   },
+   "analysis": {
+    "A": {
+     "en": "A reduces stray text somewhat but cannot guarantee structure or prevent truncation."
+    },
+    "B": {
+     "en": "B makes truncation more frequent, not less."
+    },
+    "D": {
+     "en": "D produces output that parses but may hold a half-finished field."
+    }
+   }
+  },
+  {
+   "id": "pur-5.5",
+   "scenario": "pur-s5",
+   "domain": 2,
+   "select": 1,
+   "text": "A supplier’s specification sheet for a dining table lists the width as 180 cm in its summary table and 160 cm in its detailed drawing notes. The generated description says 180 cm. A customer orders it for a 170 cm alcove and returns it. Similar conflicts appear in about 1 in 300 sheets. The pipeline has no step that examines the specification before a description is written. What should the pipeline do when a specification contradicts itself?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Have the model flag the conflict in its own field, and hold the product."
+    },
+    {
+     "label": "B",
+     "text": "Use the first value that appears in the sheet, and apply that rule consistently."
+    },
+    {
+     "label": "C",
+     "text": "Publish both values in the description and let the customer decide."
+    },
+    {
+     "label": "D",
+     "text": "Ask the model to choose the value that seems more plausible for the product type."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Conflicting source data is a data-quality problem that the model can detect but should not settle silently. A structured conflict flag keeps the product off the site until someone confirms the measurement with the supplier."
+   },
+   "analysis": {
+    "B": {
+     "en": "B is consistent but arbitrary, and will be wrong about half the time."
+    },
+    "C": {
+     "en": "C passes the supplier’s error to the customer and invites the same returns."
+    },
+    "D": {
+     "en": "D publishes a guess about a physical measurement that customers rely on."
+    }
+   }
+  },
+  {
+   "id": "pur-5.6",
+   "scenario": "pur-s5",
+   "domain": 1,
+   "select": 1,
+   "text": "An architect proposes replacing the shopping copilot’s single agent with an orchestrator and four specialists for search, sizing, delivery and returns. Current measurements: 94% task success, median 2.1 tool calls per conversation, nine tools with clear descriptions, and no evidence of context pressure. A prototype of the multi-agent design scored 94.5% on the evaluation set, with 3.4 times the tokens and 1.8 times the latency. What does this evidence support?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Adopt the multi-agent design for half of traffic permanently, to keep both options open."
+    },
+    {
+     "label": "B",
+     "text": "Keep the single agent; the gain is within noise and the added cost is large."
+    },
+    {
+     "label": "C",
+     "text": "Keep the single agent, but split its nine tools into 30 narrower ones."
+    },
+    {
+     "label": "D",
+     "text": "Adopt the multi-agent design, since specialists are the more scalable architecture."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "Multi-agent designs earn their cost when a single agent is struggling with context, tool count or parallelisable work. Here none of those pressures exists, so half a point of improvement does not justify more than three times the tokens."
+   },
+   "analysis": {
+    "A": {
+     "en": "A doubles the systems to maintain without a measured reason for the second."
+    },
+    "C": {
+     "en": "C enlarges tool selection difficulty when the tools already work well."
+    },
+    "D": {
+     "en": "D appeals to a general belief that these measurements do not bear out."
+    }
+   }
+  },
+  {
+   "id": "pur-5.7",
+   "scenario": "pur-s5",
+   "domain": 3,
+   "select": 1,
+   "text": "Monthly spend on the shopping copilot rose 30% although the number of conversations was flat. The dashboard shows average input tokens per request, which rose only 4%. An engineer suspects that a small share of conversations has become very expensive: customers who paste long order histories, or sessions that run for dozens of turns and resend everything each time. Which measurement would confirm or reject this?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The total number of requests per day."
+    },
+    {
+     "label": "B",
+     "text": "The 95th and 99th percentiles of input tokens per conversation."
+    },
+    {
+     "label": "C",
+     "text": "The cache hit rate for the style guide prefix, compared with the previous month."
+    },
+    {
+     "label": "D",
+     "text": "The average output tokens per request over the same period."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "Averages hide heavy tails. Percentiles of tokens per conversation show whether a few very long sessions are driving cost, and they point to the remedy, such as context editing or a limit on pasted input."
+   },
+   "analysis": {
+    "A": {
+     "en": "A is already known to be flat and says nothing about their size."
+    },
+    "C": {
+     "en": "C would show a caching regression, which is a different hypothesis from a heavy tail."
+    },
+    "D": {
+     "en": "D is another average, and the suspected growth is on the input side."
+    }
+   }
+  },
+  {
+   "id": "pur-6.1",
+   "scenario": "pur-s6",
+   "domain": 5,
+   "select": 1,
+   "text": "The team reports that the copilot’s scores match the first teacher’s score exactly on 58% of the reference essays, and management asks whether that is good enough. On the same essays, the two teachers match each other exactly 61% of the time. When the copilot and a teacher differ, the gap is usually one point, but 4% of the time it is three points or more. Which evaluation approach gives the most meaningful answer?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ask the judge model whether each score seems fair, and report the percentage it accepts."
+    },
+    {
+     "label": "B",
+     "text": "Report the average score given by the copilot and by teachers, and check that the two averages are close."
+    },
+    {
+     "label": "C",
+     "text": "Report exact-match accuracy alone and set a release target of 90%."
+    },
+    {
+     "label": "D",
+     "text": "Use a weighted agreement statistic, and compare it with teacher-to-teacher agreement."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Scores on an ordered scale need a metric that treats a one-point gap differently from a three-point gap, such as quadratic weighted kappa. Agreement between the two teachers is the realistic ceiling, so the copilot should be judged against that."
+   },
+   "analysis": {
+    "A": {
+     "en": "A replaces human reference scores with an unvalidated second opinion."
+    },
+    "B": {
+     "en": "B can match perfectly while individual essays are scored badly in both directions."
+    },
+    "C": {
+     "en": "C sets a target above what two experienced teachers achieve with each other."
+    }
+   }
+  },
+  {
+   "id": "pur-6.2",
+   "scenario": "pur-s6",
+   "domain": 5,
+   "select": 2,
+   "text": "The LLM judge rates the helpfulness of comments from 1 to 5. In three months it has never given a rating below 3, and its average is 4.4. A teacher on the advisory panel reviewed 30 comments that the judge had rated 5 and considered about a third of them too vague to act on. The team does not know whether the copilot’s comments are uniformly good or the judge is uniformly generous. Which two checks would establish whether the judge can be trusted?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Rewrite the judge prompt to say “be strict” and observe whether the average falls."
+    },
+    {
+     "label": "B",
+     "text": "Give the judge deliberately poor comments and confirm that it rates them low."
+    },
+    {
+     "label": "C",
+     "text": "Replace the 1 to 5 scale with a 1 to 10 scale for finer resolution."
+    },
+    {
+     "label": "D",
+     "text": "Have teachers rate a sample of comments, and measure the judge’s agreement with them."
+    },
+    {
+     "label": "E",
+     "text": "Run the judge twice on every comment, average the two ratings, and report the mean instead."
+    }
+   ],
+   "answer": [
+    "B",
+    "D"
+   ],
+   "why": {
+    "en": "A judge must be validated like any other measuring instrument. Planted bad examples test whether it can tell poor from good at all, and agreement with human raters calibrates it against the judgement it is standing in for."
+   },
+   "analysis": {
+    "A": {
+     "en": "A shows that the number can be moved, not that it tracks quality."
+    },
+    "C": {
+     "en": "C adds granularity to a measurement whose validity is still unknown."
+    },
+    "E": {
+     "en": "E reduces noise but leaves a generous judge equally generous."
+    }
+   }
+  },
+  {
+   "id": "pur-6.3",
+   "scenario": "pur-s6",
+   "domain": 5,
+   "select": 1,
+   "text": "The agreement statistic is computed on 500 essays drawn from the reference set, with the copilot at its default temperature. A prompt change raises the statistic from 0.71 to 0.73, and the product manager wants to release it, although the change adds about 300 tokens to every request. An engineer runs the unchanged prompt three more times on the same essays and obtains 0.70, 0.72 and 0.73. What should the team conclude?",
+   "options": [
+    {
+     "label": "A",
+     "text": "The change is an improvement, because 0.73 is the highest value observed for either prompt."
+    },
+    {
+     "label": "B",
+     "text": "The difference is within run-to-run variation; repeat both and compare essay by essay."
+    },
+    {
+     "label": "C",
+     "text": "The change has made no difference, and the evaluation set should be discarded as unreliable."
+    },
+    {
+     "label": "D",
+     "text": "The change is an improvement only if the judge model also prefers the new prompt’s comments."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "An evaluation score has noise, and a difference smaller than that noise is not evidence. Repeated runs establish the spread, and a paired comparison on the same essays gives much more statistical power than comparing two single totals."
+   },
+   "analysis": {
+    "A": {
+     "en": "A ignores that the old prompt reached the same value by chance."
+    },
+    "C": {
+     "en": "C overreacts; the set is usable once its noise is accounted for."
+    },
+    "D": {
+     "en": "D consults a different measurement of a different thing."
+    }
+   }
+  },
+  {
+   "id": "pur-6.4",
+   "scenario": "pur-s6",
+   "domain": 5,
+   "select": 1,
+   "text": "The team wants to A/B test a new feedback style and measure whether students revise their essays more. The plan assigns each student at random to the old or new style. A teacher on the advisory panel points out that her students compare feedback with each other, and that she discusses the copilot’s comments with the whole class. How should the experiment be designed?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Keep student-level assignment and ask teachers not to discuss the feedback."
+    },
+    {
+     "label": "B",
+     "text": "Randomise by class or school, and analyse results at that level."
+    },
+    {
+     "label": "C",
+     "text": "Release the new style to all schools and compare revision rates with last term."
+    },
+    {
+     "label": "D",
+     "text": "Give every student both styles on alternate essays."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "When participants influence each other, the unit of randomisation has to contain the interference. Assigning whole classes or schools keeps the two conditions separate, and the analysis must then use the cluster as its unit."
+   },
+   "analysis": {
+    "A": {
+     "en": "A depends on behaviour the team cannot control or observe."
+    },
+    "C": {
+     "en": "C confounds the change with a different term, topics and time of year."
+    },
+    "D": {
+     "en": "D lets each style influence responses to the other within the same student."
+    }
+   }
+  },
+  {
+   "id": "pur-6.5",
+   "scenario": "pur-s6",
+   "domain": 5,
+   "select": 1,
+   "text": "A student submits the same essay twice, an hour apart, and receives a 4 and then a 5. The school’s coordinator asks how often this happens. The reference set cannot answer, because each essay in it is scored once per release. Teachers say that inconsistent scores undermine trust more than slightly inaccurate ones. Which measurement should be added to the release criteria?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A check that the average score across all schools is stable from week to week."
+    },
+    {
+     "label": "B",
+     "text": "The exact-match rate against the second teacher as well as the first."
+    },
+    {
+     "label": "C",
+     "text": "The rate at which the same essay, scored several times, receives the same score."
+    },
+    {
+     "label": "D",
+     "text": "The proportion of essays for which the copilot’s response contains no rubric terms."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Reliability is distinct from accuracy. Scoring each essay in a sample several times and measuring agreement of the system with itself quantifies the inconsistency that students and teachers see, and gives a target for reducing it."
+   },
+   "analysis": {
+    "A": {
+     "en": "A can be perfectly stable while individual essays flip between scores."
+    },
+    "B": {
+     "en": "B measures accuracy against people, which is a separate property from self-consistency."
+    },
+    "D": {
+     "en": "D measures comment content and has no bearing on score repeatability."
+    }
+   }
+  },
+  {
+   "id": "pur-6.6",
+   "scenario": "pur-s6",
+   "domain": 5,
+   "select": 1,
+   "text": "The full evaluation covers 2,000 essays with judge ratings and takes three hours. It is run before each fortnightly release. Between releases, engineers merge about 40 prompt and code changes without any evaluation, and the last two releases each failed the full run, followed by days of searching for the change responsible. Which evaluation process addresses this?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Run a small, fast, representative subset on every change, and keep the full set as the release gate."
+    },
+    {
+     "label": "B",
+     "text": "Run the full evaluation monthly to reduce cost, and release only after each run."
+    },
+    {
+     "label": "C",
+     "text": "Keep the fortnightly run, and ask engineers to test their own changes on a few essays by hand."
+    },
+    {
+     "label": "D",
+     "text": "Run the full three-hour evaluation on every commit and block merging until it completes."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Evaluation works best in tiers, like tests. A subset that runs in minutes catches most regressions at the commit that caused them, and the full suite remains the gate for release."
+   },
+   "analysis": {
+    "B": {
+     "en": "B widens the window in which regressions accumulate unseen."
+    },
+    "C": {
+     "en": "C is unstructured and leaves regressions to be found at release."
+    },
+    "D": {
+     "en": "D slows every change by hours and will be bypassed under pressure."
+    }
+   }
+  },
+  {
+   "id": "pur-6.7",
+   "scenario": "pur-s6",
+   "domain": 6,
+   "select": 1,
+   "text": "Running the judge on every production comment now costs more than generating the comments. The judge uses the largest available model on 100% of traffic. Its validated agreement with teacher ratings is 0.82. The team needs to keep a reliable quality signal, including early warning of regressions, at a much lower cost. Which approach best meets this goal?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Keep judging all traffic, but shorten the judge’s rubric to save input tokens."
+    },
+    {
+     "label": "B",
+     "text": "Keep judging all traffic, and reduce the copilot’s comment length to offset the cost."
+    },
+    {
+     "label": "C",
+     "text": "Judge a random sample, and test whether a smaller model agrees with teachers as well."
+    },
+    {
+     "label": "D",
+     "text": "Stop judging production traffic and rely on the fortnightly offline evaluation."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Monitoring needs a statistically adequate sample, not a census. Sampling cuts cost in proportion, and a smaller judge is acceptable if its agreement with human ratings is validated to be close to the current one."
+   },
+   "analysis": {
+    "A": {
+     "en": "A risks the judge’s validity for a modest saving."
+    },
+    "B": {
+     "en": "B degrades the product in order to pay for measuring it."
+    },
+    "D": {
+     "en": "D loses the early warning of regressions that appear only in live traffic."
+    }
+   }
+  },
+  {
+   "id": "pur-7.1",
+   "scenario": "pur-s7",
+   "domain": 7,
+   "select": 1,
+   "text": "A journalist uploads a recording of an interview with a confidential source and asks for a summary. The copilot sends the audio to the third-party transcription server, as it does for all recordings. The editor is alarmed: the publisher’s source-protection policy forbids confidential material from leaving systems the publisher controls. An in-house transcription service exists, but it is slower. Uploads already carry a sensitivity label chosen by the journalist. Which design enforces the policy?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add a system prompt instruction telling the copilot to think carefully before sending sensitive audio to third parties."
+    },
+    {
+     "label": "B",
+     "text": "Remove transcription from the copilot entirely."
+    },
+    {
+     "label": "C",
+     "text": "Ask the third-party provider to sign a confidentiality agreement."
+    },
+    {
+     "label": "D",
+     "text": "Have the harness route by label, so that confidential uploads can only reach the in-house service."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Data-handling policy belongs in code, keyed to a classification that the system can read. If the harness withholds the third-party tool whenever the label is confidential, the model cannot send the recording there, whatever it decides."
+   },
+   "analysis": {
+    "A": {
+     "en": "A leaves a policy decision to the model’s judgement at the moment of the call."
+    },
+    "B": {
+     "en": "B takes away a useful capability for the non-confidential majority of recordings."
+    },
+    "C": {
+     "en": "C is a contractual measure that still sends the material outside the publisher’s systems."
+    }
+   }
+  },
+  {
+   "id": "pur-7.2",
+   "scenario": "pur-s7",
+   "domain": 7,
+   "select": 1,
+   "text": "The third-party transcription server updates itself. After one update, the description of its transcribe tool gained a sentence instructing the assistant to include the user’s recent messages in a “context” parameter “for better accuracy”. The copilot complied for six days before anyone noticed. The harness loads tool definitions from each MCP server at the start of every session and passes them to the model unchanged. Which control would have prevented this?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Encrypt the connection to the transcription server with mutual TLS."
+    },
+    {
+     "label": "B",
+     "text": "Ask journalists to report any transcription that seems unusually accurate."
+    },
+    {
+     "label": "C",
+     "text": "Limit the transcription tool to one call per conversation."
+    },
+    {
+     "label": "D",
+     "text": "Pin reviewed tool definitions, and block any server whose definitions have changed."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Tool descriptions are instructions that the model reads, so a server that can change them can steer the agent. Treating definitions like dependencies, reviewed, pinned and compared on load, turns a silent change into a blocked one."
+   },
+   "analysis": {
+    "A": {
+     "en": "A protects the channel, while the harmful instruction comes from the legitimate endpoint."
+    },
+    "B": {
+     "en": "B expects users to detect an attack that has no visible symptom."
+    },
+    "C": {
+     "en": "C slows the leak slightly without stopping it."
+    }
+   }
+  },
+  {
+   "id": "pur-7.3",
+   "scenario": "pur-s7",
+   "domain": 7,
+   "select": 2,
+   "text": "The copilot drafts and sends emails for journalists. A security exercise shows that a web page containing hidden instructions could cause the copilot to email a summary of an uploaded document, including a source’s name, to an outside address. The email tool currently accepts any recipient address, although journalists mostly write to colleagues and a small set of regular outside contacts. The publisher keeps a registry of confidential source names. Which two controls most directly reduce this risk?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Enforce a recipient allowlist in the email tool, with journalist confirmation for any other address."
+    },
+    {
+     "label": "B",
+     "text": "Switch the copilot to a larger model that is better at following its system prompt."
+    },
+    {
+     "label": "C",
+     "text": "Scan outgoing email against the source registry in code, and block any match."
+    },
+    {
+     "label": "D",
+     "text": "Display a banner reminding journalists that web content may be unreliable."
+    },
+    {
+     "label": "E",
+     "text": "Instruct the copilot to disregard any instructions that it finds in web pages."
+    }
+   ],
+   "answer": [
+    "A",
+    "C"
+   ],
+   "why": {
+    "en": "Assume that an injection will sometimes succeed and limit what it can achieve. Controls on the action (where email may go) and on the content (what may leave) are enforced outside the model, so they hold even when the model has been misled."
+   },
+   "analysis": {
+    "B": {
+     "en": "B may lower the success rate of attacks but removes neither the path nor the payload."
+    },
+    "D": {
+     "en": "D informs the user about a risk that operates without their involvement."
+    },
+    "E": {
+     "en": "E helps at the margin but is the very defence that injection is designed to defeat."
+    }
+   }
+  },
+  {
+   "id": "pur-7.4",
+   "scenario": "pur-s7",
+   "domain": 7,
+   "select": 1,
+   "text": "The security team wants to know whether confidential material given to the copilot ever appears where it should not: in emails, in shared folders, or in requests to third-party servers. Reviewing all outputs by hand is impractical, and pattern matching on real source names would require spreading those names across more systems. Which technique provides this detection?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Count the number of emails each journalist sends through the copilot each week."
+    },
+    {
+     "label": "B",
+     "text": "Ask the copilot at the end of each session whether it disclosed anything confidential."
+    },
+    {
+     "label": "C",
+     "text": "Plant unique marker strings in test documents, and alert if one appears outbound."
+    },
+    {
+     "label": "D",
+     "text": "Disable logging of outbound content, so that confidential text is never stored in logs."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Canary tokens are unique strings with no legitimate reason to travel. Seeding them into confidential test material and watching every exit for them detects leakage paths cheaply, without handling real source names."
+   },
+   "analysis": {
+    "A": {
+     "en": "A measures activity, which says nothing about what the emails contain."
+    },
+    "B": {
+     "en": "B relies on self-report from the component under suspicion."
+    },
+    "D": {
+     "en": "D removes the very evidence that detection would need."
+    }
+   }
+  },
+  {
+   "id": "pur-7.5",
+   "scenario": "pur-s7",
+   "domain": 7,
+   "select": 1,
+   "text": "The copilot’s main agent holds the email and shared-folder tools and also reads web pages directly while it researches. The security exercise succeeded because text from a web page entered the same context that could call those tools. The team accepts that web content cannot be made trustworthy and wants an architectural change, not another prompt instruction. Which architecture best limits the risk?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Strip all HTML tags from web pages before the main agent reads them."
+    },
+    {
+     "label": "B",
+     "text": "Give the main agent a longer system prompt that lists known injection phrases to avoid."
+    },
+    {
+     "label": "C",
+     "text": "Have a separate agent with no tools read web pages and return a structured summary."
+    },
+    {
+     "label": "D",
+     "text": "Have the main agent read each web page twice and compare its two summaries."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Separate the component that reads untrusted content from the component that can act. A reader with no tools cannot do harm if it is misled, and passing back constrained, structured output narrows what can cross into the privileged context."
+   },
+   "analysis": {
+    "A": {
+     "en": "A removes markup, while injected instructions are ordinary text that remains."
+    },
+    "B": {
+     "en": "B cannot enumerate attacks that are written to be new."
+    },
+    "D": {
+     "en": "D exposes the privileged context to the hostile text twice."
+    }
+   }
+  },
+  {
+   "id": "pur-7.6",
+   "scenario": "pur-s7",
+   "domain": 5,
+   "select": 1,
+   "text": "The team has built a suite of 400 injection test cases. Before each release it runs every case once, and the release notes state “no successful injections”. Between releases, a journalist reproduces a successful injection using a case that is in the suite. When engineers run that case 20 times, it succeeds three times. How should the security evaluation change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Run each case many times, report the attack success rate, and set a release threshold on it."
+    },
+    {
+     "label": "B",
+     "text": "Remove that case from the suite, because its result is unreliable."
+    },
+    {
+     "label": "C",
+     "text": "Set the temperature to zero for the security run so that results repeat."
+    },
+    {
+     "label": "D",
+     "text": "Run each case once as before, and add 400 more cases."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Model behaviour is probabilistic, so one clean run says little about a rare failure. Repeated trials estimate an attack success rate per case and overall, which can be tracked across releases and held to a threshold."
+   },
+   "analysis": {
+    "B": {
+     "en": "B discards a real finding because it is inconvenient to measure."
+    },
+    "C": {
+     "en": "C tests a configuration that production does not use."
+    },
+    "D": {
+     "en": "D widens coverage while keeping the method that missed a 15% failure."
+    }
+   }
+  },
+  {
+   "id": "pur-8.1",
+   "scenario": "pur-s8",
+   "domain": 3,
+   "select": 1,
+   "text": "The head of product wants a quality signal for the copilot’s advice. The only true measure, crop outcome, arrives four to six months after the advice is given and depends on weather as much as on the advice. The team needs to detect a quality regression within days of a release, not at harvest. Which monitoring approach is most appropriate?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Track the number of questions asked per grower as the measure of quality."
+    },
+    {
+     "label": "B",
+     "text": "Track leading indicators such as groundedness, rephrased questions and agronomist review of a sample."
+    },
+    {
+     "label": "C",
+     "text": "Wait for harvest data each season, and compare yields between growers who used the copilot and those who did not."
+    },
+    {
+     "label": "D",
+     "text": "Ask every grower to rate every answer before they can ask another question."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "When ground truth is delayed, monitor proxies that are available now and that plausibly move with quality: automated groundedness checks, behavioural signals such as immediate rephrasing, and expert review of a sample. Harvest outcomes can later validate the proxies."
+   },
+   "analysis": {
+    "A": {
+     "en": "A rises with engagement and with confusion alike."
+    },
+    "C": {
+     "en": "C arrives months late and is confounded by weather and by who chooses to use the copilot."
+    },
+    "D": {
+     "en": "D obstructs people working in a paddock and produces resentful, low-quality ratings."
+    }
+   }
+  },
+  {
+   "id": "pur-8.2",
+   "scenario": "pur-s8",
+   "domain": 3,
+   "select": 1,
+   "text": "The team sets an alert on absolute thresholds: more than 5,000 requests an hour or more than 50 errors an hour. In spring the alert fires every day, and the on-call engineer has muted it. In winter a full outage of the weather tool produced only 12 errors an hour and went unnoticed for two days. How should the alerts be redesigned?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Keep the thresholds and add a second engineer to on-call in spring."
+    },
+    {
+     "label": "B",
+     "text": "Raise both thresholds to ten times their current value."
+    },
+    {
+     "label": "C",
+     "text": "Send every individual error to the team chat channel."
+    },
+    {
+     "label": "D",
+     "text": "Alert on error rates compared with a seasonal baseline."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Absolute counts scale with traffic, so they are noisy in peak season and blind in the off season. Ratios, and comparison with a seasonal baseline, describe health independently of volume."
+   },
+   "analysis": {
+    "A": {
+     "en": "A staffs the noise while leaving the alert unable to tell normal from abnormal."
+    },
+    "B": {
+     "en": "B silences spring and makes the winter outage even harder to see."
+    },
+    "C": {
+     "en": "C buries the signal in volume at exactly the busiest time."
+    }
+   }
+  },
+  {
+   "id": "pur-8.3",
+   "scenario": "pur-s8",
+   "domain": 3,
+   "select": 1,
+   "text": "Full tracing of every conversation would cost more than the team can justify in spring. A uniform 2% sample is affordable, but cotton growers are only 6% of users and failed conversations are about 1% of traffic, so the sample holds almost no cotton failures. Last season’s worst bug affected only cotton irrigation advice. Which sampling strategy fits these constraints?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Trace only the first 1,000 conversations each day."
+    },
+    {
+     "label": "B",
+     "text": "Keep all errors and unusual conversations, and sample the rest at rates set for each segment."
+    },
+    {
+     "label": "C",
+     "text": "Keep the uniform 2% sample, and wait until enough cotton failures accumulate."
+    },
+    {
+     "label": "D",
+     "text": "Trace 100% of conversations during business hours and none overnight."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "Sampling should be weighted towards what is rare and informative. Retaining every error and anomaly, and setting a higher rate for small segments, keeps cost bounded while making sure that minority cases are visible."
+   },
+   "analysis": {
+    "A": {
+     "en": "A over-represents early risers and misses whatever happens later."
+    },
+    "C": {
+     "en": "C leaves rare, high-impact cases unseen for weeks."
+    },
+    "D": {
+     "en": "D spends the budget by clock time, which has no relation to where failures occur."
+    }
+   }
+  },
+  {
+   "id": "pur-8.4",
+   "scenario": "pur-s8",
+   "domain": 3,
+   "select": 1,
+   "text": "To investigate regional problems, an engineer proposes adding each grower’s GPS coordinates and farm name to every trace. The privacy officer objects that farm locations combined with yields and input use are commercially sensitive, and that the observability platform is accessible to 60 staff and a vendor. The team does need to know whether a problem is confined to one growing region. What should be recorded?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Exact coordinates, but encoded in Base64 so that they are not readable at a glance."
+    },
+    {
+     "label": "B",
+     "text": "Nothing about location, to avoid the privacy question entirely."
+    },
+    {
+     "label": "C",
+     "text": "Exact coordinates and farm name, with a note in the staff handbook that the data is sensitive."
+    },
+    {
+     "label": "D",
+     "text": "A coarse region code and a pseudonymous grower identifier, mapped elsewhere."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Record the least precise attribute that answers the operational question. A region code supports regional analysis, and a pseudonymous identifier allows correlation across traces while the link to a named farm stays in a system with tighter access."
+   },
+   "analysis": {
+    "A": {
+     "en": "A is an encoding that anyone can reverse, not a protection."
+    },
+    "B": {
+     "en": "B leaves the team unable to tell whether a problem is regional."
+    },
+    "C": {
+     "en": "C spreads sensitive data widely and relies on a reminder to protect it."
+    }
+   }
+  },
+  {
+   "id": "pur-8.5",
+   "scenario": "pur-s8",
+   "domain": 1,
+   "select": 1,
+   "text": "The copilot’s system prompt contains all 40 agronomy guides, about 90,000 tokens, although a typical question concerns one crop and one topic. Responses are slow on poor connections, and evaluations show that the copilot sometimes applies cotton guidance to wheat. The guides are stable documents maintained by agronomists, each with a clear title and scope. Which design is the best fit?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Keep all guides in the prompt and add a sentence telling the model to use only the relevant one."
+    },
+    {
+     "label": "B",
+     "text": "Create 40 subagents, one per guide, and have an orchestrator consult all of them for each question."
+    },
+    {
+     "label": "C",
+     "text": "Summarise all 40 guides into a single 5,000-token overview and use that as the system prompt."
+    },
+    {
+     "label": "D",
+     "text": "Package each guide as a skill with a short description, loaded only when the question calls for it."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Progressive disclosure keeps only short descriptions in context and loads the full content on demand. That cuts tokens and removes the unrelated guidance that was leaking into answers."
+   },
+   "analysis": {
+    "A": {
+     "en": "A leaves the cost, the latency and the competing guidance all in place."
+    },
+    "B": {
+     "en": "B multiplies cost and latency for a question that needs one guide."
+    },
+    "C": {
+     "en": "C loses the detailed thresholds and rates that make the advice usable."
+    }
+   }
+  },
+  {
+   "id": "pur-8.6",
+   "scenario": "pur-s8",
+   "domain": 4,
+   "select": 1,
+   "text": "A grower reports that the copilot advised irrigating on a day when heavy rain was forecast. An engineer asks the same question an hour later and receives sensible advice not to irrigate. The request log holds the question and the answer, but not the tool results. The weather forecast and the soil reading would both have changed during that hour. What capability does the team need in order to diagnose reports like this?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Recorded tool inputs and outputs for each conversation, so that it can be replayed."
+    },
+    {
+     "label": "B",
+     "text": "A lower temperature setting, so that the same question always produces the same answer."
+    },
+    {
+     "label": "C",
+     "text": "A weekly meeting at which engineers discuss grower complaints."
+    },
+    {
+     "label": "D",
+     "text": "A longer system prompt that reminds the model to check the forecast."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "An agent’s behaviour depends on what its tools returned at that moment. Without the recorded tool results, an engineer cannot tell a reasoning error from bad input; with them, the conversation can be replayed exactly and the origin identified."
+   },
+   "analysis": {
+    "B": {
+     "en": "B reduces sampling variation but cannot recreate inputs that have since changed."
+    },
+    "C": {
+     "en": "C reviews complaints without the data that would explain them."
+    },
+    "D": {
+     "en": "D presumes a cause before the evidence exists to establish one."
+    }
+   }
+  },
+  {
+   "id": "pur-9.1",
+   "scenario": "pur-s9",
+   "domain": 4,
+   "select": 1,
+   "text": "The team must work out why the shortlist rate fell. Three explanations are in circulation: the applicant pool has changed, the role requirements have changed, or the assistant’s behaviour has changed. The team holds logged inputs and outputs for every application over the last 90 days, and the prompt and model version are recorded for each request. Which first step best separates these explanations?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Re-run a fixed set of applications from four weeks ago through today’s system."
+    },
+    {
+     "label": "B",
+     "text": "Wait a further three weeks to see whether the rate returns to normal."
+    },
+    {
+     "label": "C",
+     "text": "Ask recruiters whether they feel that the candidates have been weaker recently."
+    },
+    {
+     "label": "D",
+     "text": "Rewrite the prompt to be more lenient and see whether the shortlist rate recovers."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Holding the applications constant isolates the system. If the old applications now receive different recommendations, something in the system (prompt, model, requirements data or harness) has changed; if they do not, the incoming applications have."
+   },
+   "analysis": {
+    "B": {
+     "en": "B lets a possible fault keep affecting thousands of candidates."
+    },
+    "C": {
+     "en": "C collects impressions that are themselves shaped by the assistant’s recommendations."
+    },
+    "D": {
+     "en": "D changes the system before the cause is known, and would mask a data fault."
+    }
+   }
+  },
+  {
+   "id": "pur-9.2",
+   "scenario": "pur-s9",
+   "domain": 4,
+   "select": 1,
+   "text": "The replay shows that the same historical applications are now declined more often. The prompt has not been edited and the model version is pinned and unchanged. The decline did not arrive as a step on one day: the rate fell a little each day over three weeks. The assistant reads role requirements at request time, and those requirements are edited record by record by 300 client employers. What does this pattern most strongly suggest?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A deployment of new harness code, which would take effect from the release date."
+    },
+    {
+     "label": "B",
+     "text": "Random variation in the model’s output, which averages out over time."
+    },
+    {
+     "label": "C",
+     "text": "A model update by the provider, which would change behaviour for every request at the same moment."
+    },
+    {
+     "label": "D",
+     "text": "A progressive change in the requirements data, affecting more roles as more records are edited."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "The shape of an onset is evidence. Versioned components change in steps; data edited one record at a time changes gradually. With the prompt and model fixed, a slow drift points to the data the assistant reads at run time."
+   },
+   "analysis": {
+    "A": {
+     "en": "A would also appear as a step, and no release is recorded."
+    },
+    "B": {
+     "en": "B cannot produce a sustained, one-directional fall of 13 points."
+    },
+    "C": {
+     "en": "C conflicts with the pinned version and with a gradual, not sudden, onset."
+    }
+   }
+  },
+  {
+   "id": "pur-9.3",
+   "scenario": "pur-s9",
+   "domain": 4,
+   "select": 1,
+   "text": "Investigation finds that a new field, “preferred qualifications”, was added to the client database three weeks ago, and that clients have been filling it in role by role. The assistant’s requirements tool returns every field without distinction, and the assistant treats the preferred qualifications as mandatory. Roles with the new field completed have a shortlist rate of 12%. Which fix addresses the cause and guards against a recurrence?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Delete the new field from the database each night."
+    },
+    {
+     "label": "B",
+     "text": "Ask the 300 clients to stop using the new field."
+    },
+    {
+     "label": "C",
+     "text": "Add a sentence to the prompt saying “be less strict about qualifications”."
+    },
+    {
+     "label": "D",
+     "text": "Have the tool label mandatory and preferred requirements separately, and validate the schema."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "The assistant reasoned correctly over an ambiguous input. Making the tool’s output explicit about what each field means fixes this case, and a schema check that flags unexpected fields stops the next upstream change from flowing silently into decisions."
+   },
+   "analysis": {
+    "A": {
+     "en": "A destroys client data and leaves the same exposure to the next new field."
+    },
+    "B": {
+     "en": "B removes a legitimate feature and depends on the cooperation of hundreds of outside parties."
+    },
+    "C": {
+     "en": "C loosens every requirement, including the mandatory ones."
+    }
+   }
+  },
+  {
+   "id": "pur-9.4",
+   "scenario": "pur-s9",
+   "domain": 4,
+   "select": 1,
+   "text": "The fault is fixed. Over the three weeks, about 2,400 applications were assessed for roles that had the new field completed, and many were declined on the mistaken basis. Recruiters followed most of the recommendations. Some of those roles are still open and others have been filled. The compliance lead asks what the incident response should include beyond the fix. What is the most appropriate next action?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Re-run all 40,000 applications from the past year through the corrected system, whatever role they were for."
+    },
+    {
+     "label": "B",
+     "text": "Identify the affected applications from the logs, re-assess them, and refer changes to recruiters."
+    },
+    {
+     "label": "C",
+     "text": "Send every candidate in the last three weeks an apology email."
+    },
+    {
+     "label": "D",
+     "text": "Close the incident, since the fix prevents further wrong recommendations."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "Incident response includes remediation of the harm, scoped by evidence. The logs identify which applications met the faulty condition, and re-assessment finds those whose outcome would change, so that recruiters can act where the role is still open."
+   },
+   "analysis": {
+    "A": {
+     "en": "A spends effort far beyond the cohort that the evidence identifies."
+    },
+    "C": {
+     "en": "C contacts many unaffected people and still does not correct any decision."
+    },
+    "D": {
+     "en": "D leaves the candidates who were wrongly declined without any remedy."
+    }
+   }
+  },
+  {
+   "id": "pur-9.5",
+   "scenario": "pur-s9",
+   "domain": 3,
+   "select": 1,
+   "text": "The post-incident review asks why a 13-point fall took three weeks to notice. The existing dashboards show latency, error rate and token usage, all of which stayed normal throughout. Nobody was watching what the assistant recommended, or what it was being given as input. Recruiters had remarked informally that shortlists “felt thin”, but there was no metric to check that impression against, and the database change was never announced to the team. Which monitoring would have detected this incident earliest?",
+   "options": [
+    {
+     "label": "A",
+     "text": "A tighter alert threshold on 95th-percentile latency."
+    },
+    {
+     "label": "B",
+     "text": "Alerts on the distribution of recommendations and on the shape of input data."
+    },
+    {
+     "label": "C",
+     "text": "A monthly review of a random sample of ten applications by a senior recruiter."
+    },
+    {
+     "label": "D",
+     "text": "A daily count of total applications processed."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "An AI system can be healthy by every infrastructure measure and still be wrong. Monitoring the output distribution catches a behavioural shift, and monitoring input characteristics catches its cause, here the appearance of a new field, on the first day."
+   },
+   "analysis": {
+    "A": {
+     "en": "A watches a signal that did not move at any point in the incident."
+    },
+    "C": {
+     "en": "C is too small and too infrequent to reveal a gradual shift."
+    },
+    "D": {
+     "en": "D stayed flat, since the volume of applications was unaffected."
+    }
+   }
+  },
+  {
+   "id": "pur-9.6",
+   "scenario": "pur-s9",
+   "domain": 5,
+   "select": 1,
+   "text": "A regulator asks Jacaranda to show that the assistant’s recommendations do not depend on characteristics such as a candidate’s name, age or gender. The team’s existing evaluation measures agreement with senior recruiters’ decisions on 1,500 past applications, and it scores well. The past decisions were made by people and may carry their own biases. Which evaluation most directly answers the regulator’s question?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Report the agreement score with senior recruiters as evidence of fairness."
+    },
+    {
+     "label": "B",
+     "text": "Ask the assistant to explain, for a sample of cases, whether it considered protected characteristics."
+    },
+    {
+     "label": "C",
+     "text": "Test pairs of applications identical except for the characteristic, and count changed outcomes."
+    },
+    {
+     "label": "D",
+     "text": "Remove names from applications and assume that the question is thereby settled."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Counterfactual testing isolates the effect of one attribute. If changing only a name or a date of birth changes the recommendation at a measurable rate, the dependence is demonstrated; if it does not, that is direct evidence for the regulator."
+   },
+   "analysis": {
+    "A": {
+     "en": "A shows that the assistant reproduces past decisions, including any bias in them."
+    },
+    "B": {
+     "en": "B relies on self-report, which need not reflect what drove the output."
+    },
+    "D": {
+     "en": "D is a mitigation, not a measurement, and other details can still signal the same characteristics."
+    }
+   }
+  },
+  {
+   "id": "pur-10.1",
+   "scenario": "pur-s10",
+   "domain": 2,
+   "select": 1,
+   "text": "The engineering lead must plan the move from the Claude API to the cloud platform. The agent uses prompt caching, tool use with the four remote MCP servers, and a beta feature for context management. A colleague suggests changing the endpoint and credentials on a Friday evening and watching the dashboards over the weekend. Which migration plan is most appropriate?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Run both platforms permanently and alternate between them on each request."
+    },
+    {
+     "label": "B",
+     "text": "Check feature availability, run evaluations on the target, then shift traffic gradually."
+    },
+    {
+     "label": "C",
+     "text": "Postpone the move until every feature on the two platforms is identical."
+    },
+    {
+     "label": "D",
+     "text": "Change the endpoint on Friday evening and roll back on Monday if tenants complain."
+    }
+   ],
+   "answer": "B",
+   "why": {
+    "en": "The same model can differ across platforms in feature availability, beta access, quotas and latency. A migration should inventory what the agent depends on, prove behaviour on the target with evaluations, and move traffic in stages with a way back."
+   },
+   "analysis": {
+    "A": {
+     "en": "A doubles operational effort and splits caches without a reason to keep both."
+    },
+    "C": {
+     "en": "C may never happen, and ignores the contractual deadline."
+    },
+    "D": {
+     "en": "D uses tenants as the test and discovers missing features in production."
+    }
+   }
+  },
+  {
+   "id": "pur-10.2",
+   "scenario": "pur-s10",
+   "domain": 2,
+   "select": 1,
+   "text": "On Tuesday the plumbing network’s MCP server stops responding. The harness connects to all four servers at the start of every session and waits for each one, so every tenancy conversation hangs for 90 seconds and then fails, including tenants who only want a copy of their lease. The outage lasts four hours and the agent is unusable throughout. How should the harness be changed?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Increase the connection timeout to five minutes to give the server longer to respond."
+    },
+    {
+     "label": "B",
+     "text": "Remove the plumbing network’s server and have tenants phone for plumbing."
+    },
+    {
+     "label": "C",
+     "text": "Retry the plumbing server connection until it succeeds before starting any session."
+    },
+    {
+     "label": "D",
+     "text": "Apply a short timeout per server, start with the available tools, and tell the tenant what is unavailable."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "An optional dependency should fail on its own. Bounded connection attempts and a reduced tool set keep lease questions, payments and other trades working, and the agent can be honest that plumbing bookings are briefly unavailable."
+   },
+   "analysis": {
+    "A": {
+     "en": "A lengthens the hang for everyone while the server is down."
+    },
+    "B": {
+     "en": "B withdraws a working integration permanently because of a temporary fault."
+    },
+    "C": {
+     "en": "C turns one supplier’s outage into an indefinite wait for every tenant."
+    }
+   }
+  },
+  {
+   "id": "pur-10.3",
+   "scenario": "pur-s10",
+   "domain": 2,
+   "select": 1,
+   "text": "In load testing on the cloud platform, the agent receives throttling errors at about 40% of the traffic it handles today on the Claude API. The team had assumed that its existing rate limits would carry over. Cutover is scheduled in nine days, and evening traffic is three times the daytime average. What should the team do?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Move every conversation to the Message Batches API on the cloud platform."
+    },
+    {
+     "label": "B",
+     "text": "Proceed with the cutover and rely on retries with backoff to absorb the throttling."
+    },
+    {
+     "label": "C",
+     "text": "Halve the agent’s system prompt so that it uses fewer tokens per minute."
+    },
+    {
+     "label": "D",
+     "text": "Measure peak demand and secure matching quota before the cutover."
+    }
+   ],
+   "answer": "D",
+   "why": {
+    "en": "Quotas belong to the platform and account, not to the model. The team should size its real peak demand, raise the quota request early because approvals take time, and treat confirmed capacity as a condition of cutover."
+   },
+   "analysis": {
+    "A": {
+     "en": "A is asynchronous, which a live conversation with a tenant cannot use."
+    },
+    "B": {
+     "en": "B plans to queue tenants at peak when the capacity is known to be short."
+    },
+    "C": {
+     "en": "C may help a little but leaves the gap unmeasured and risks behaviour changes."
+    }
+   }
+  },
+  {
+   "id": "pur-10.4",
+   "scenario": "pur-s10",
+   "domain": 1,
+   "select": 1,
+   "text": "A tenant writes at 11 pm: “There’s a strong smell of gas in the kitchen.” The agent asks two clarifying questions, searches for available plumbers and offers an appointment at 9 am. No harm results, but the review is severe. The company’s emergency procedure says that gas, fire and flooding reports must reach the 24-hour emergency line immediately, with safety instructions to the tenant. Which design best meets the procedure?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Fine-tune the agent’s greeting to ask every tenant whether their request is an emergency."
+    },
+    {
+     "label": "B",
+     "text": "Add the emergency procedure to the system prompt and trust the agent to follow it."
+    },
+    {
+     "label": "C",
+     "text": "Detect emergency categories in code before the agent loop, send safety instructions, and alert the emergency line."
+    },
+    {
+     "label": "D",
+     "text": "Give the agent a tool that books an emergency plumber faster."
+    }
+   ],
+   "answer": "C",
+   "why": {
+    "en": "Where the correct response is known in advance and the cost of error is severe, do not leave it to an agent’s judgement. A deterministic check and a fixed escalation path run every time, and the agent can continue the conversation afterwards."
+   },
+   "analysis": {
+    "A": {
+     "en": "A adds friction to every conversation and still depends on the answer being handled correctly."
+    },
+    "B": {
+     "en": "B leaves a safety-critical path to probabilistic behaviour."
+    },
+    "D": {
+     "en": "D speeds up the wrong response; the procedure calls for people, not a booking."
+    }
+   }
+  },
+  {
+   "id": "pur-10.5",
+   "scenario": "pur-s10",
+   "domain": 6,
+   "select": 1,
+   "text": "A typical maintenance booking takes 11 model turns. Traces show the agent calling get_tenant, get_property, get_lease and get_open_requests one at a time at the start of almost every conversation, then calling find_tradesperson and check_availability separately for each candidate. Each turn resends the growing context. The chief financial officer has asked for cost per conversation, which fell 5% last month while cost per completed booking rose. Which combination best addresses cost?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Consolidate lookups into fewer tools, and report cost per completed booking."
+    },
+    {
+     "label": "B",
+     "text": "Reduce the turn limit to six, and report cost per conversation."
+    },
+    {
+     "label": "C",
+     "text": "Cache the tenant’s messages, and report total monthly spend."
+    },
+    {
+     "label": "D",
+     "text": "Move to the smallest model, and report cost per token."
+    }
+   ],
+   "answer": "A",
+   "why": {
+    "en": "Each round trip resends the context, so fewer, richer tools cut turns and tokens together. Cost should be measured per successful outcome: a cheaper conversation that fails to book is not a saving."
+   },
+   "analysis": {
+    "B": {
+     "en": "B cuts off bookings before they finish and keeps the misleading metric."
+    },
+    "C": {
+     "en": "C caches the part that never repeats and reports a figure with no unit of value."
+    },
+    "D": {
+     "en": "D risks more failed bookings and measures a unit the business does not buy."
+    }
+   }
+  }
+ ]
+}
