@@ -91,7 +91,7 @@ What holds it together:
 | CCDV-P | Purcell practice set | 70 | Matthew Purcell, CC BY-NC 4.0 | yes |
 | CCDV-P | Gap set | 41 | Written for this project for the task groups the other sets cover thinly | yes |
 | CCDV-P | Community field guide, reworked | 70 | A LinkedIn field guide with no licence stated; options and explanations rewritten here | no |
-| CCAR-F | Quiz pages | 61 | Pages the author built to host live CCAR-F quizzes; where their questions first came from is not recorded. English and Ukrainian | no |
+| CCAR-F | Quiz pages | 61 | Pages the author built to host live CCAR-F quizzes; where their questions first came from is not recorded; options and explanations reworked here. English and Ukrainian | no |
 
 ## For maintainers
 
@@ -185,11 +185,12 @@ banks → "Add a bank".
 
 - **Answer keys** were checked against current docs only where they rest on a
   product fact; the rest are each author's judgement, and the page says which.
-- **The CCAR-F quiz pages** record no source, their answer is the longest option in
-  about two of every three questions, their "checked" marks are carried over rather
-  than re-checked. Each is tagged to the exam guide's task statement, but 61
-  questions spread over 30 statements leave most with one to three, and 1.7, 3.3,
-  3.4 and 5.6 with none.
+- **The CCAR-F quiz pages** record no source. As found, their answer was the longest
+  option in about two of every three questions; reworked, it is the longest in 16 of
+  61 and the shortest in 16, and 34 keys are checked against current docs. Each
+  question is tagged to the exam guide's task statement, but 61 questions over 30
+  statements leave most with one to three, and 1.7, 3.3, 3.4 and 5.6 with none.
+  `cache-001` tests prompt-cache invalidation, which the guide lists as out of scope.
 - **The CCAR-F blueprint** follows exam guide v1.0 (July 2026).
 
 ## Licence
