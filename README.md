@@ -1,13 +1,17 @@
 # Learning Skills
 
-A Claude Code plugin for learning a topic by practising it. Give it a quiz or study
-material you found (a PDF, screenshots, a saved page) and it builds practice questions
-with a page to answer them on.
+A Claude Code plugin for learning a topic by practising it. It has two skills:
 
-I built it while preparing for Claude certifications. The approach is mine: what makes
-a question worth practising, how to check it, and what to measure. The implementation
-was made with Claude. Each question says whether its answer was checked against
-documentation or is a judgement, and the known limits are listed below.
+- **`study-session`** keeps your place between study sessions, so the next one starts
+  where you stopped and you do not have to explain again what you already know.
+- **`add-quiz-source`** takes a quiz or study material you found (a PDF, screenshots, a
+  saved page) and builds practice questions with a page to answer them on.
+
+I built it while preparing for Claude certifications. The approach is mine: what a
+study session has to remember, what makes a question worth practising, how to check it,
+and what to measure. The implementation was made with Claude. Each question says whether
+its answer was checked against documentation or is a judgement, and the known limits are
+listed below.
 
 ![A practice question: the stem, each option with the reason it is right or wrong, and the set picker at the top](docs/app.jpg)
 
@@ -17,9 +21,40 @@ documentation or is a judgement, and the known limits are listed below.
 /plugin install learning-skills --marketplace ViktorSoroka07/learning-skills
 ```
 
-Then open Claude Code in the folder where your study material should live, give it the
-material and say "make practice questions from this". Your questions stay in that
-folder; the built page is `dist/local.html`.
+Then open Claude Code in the folder where your study material should live.
+
+- **To study a topic:** say "I want to learn SQL joins, coach me in small steps". Next
+  time, open the same folder and say "let's continue".
+- **To practise on questions:** give it the material and say "make practice questions
+  from this". Your questions stay in that folder; the built page is `dist/local.html`.
+
+## Study sessions
+
+Claude coaches well when asked, but the next session may know nothing about the last one.
+`study-session` keeps a short `progress.md` in your folder: your goal, how you like to be
+taught, what you solved, where you stumbled, and the next step. It is plain text and
+yours to edit.
+
+It separates what you showed from what you said. An answer or working code counts as
+understood; "yes, I get it" is written down as something you said, so the gap is still
+visible later.
+
+I tested Claude Sonnet 5.6 without the skill first and wrote rules only for what failed.
+The same scripted learner makes a counting mistake, corrects it, says "I get the
+complexity, all clear" without showing it, and stops for the day:
+
+| After the session | Without the skill | With it |
+|---|---|---|
+| `progress.md` is in the folder, first session | 0 of 2 runs | 4 of 4 |
+| The mistake is recorded, first session | 0 of 2 | 4 of 4 |
+| The mistake is recorded, `progress.md` already there | 2 of 2 | 3 of 3 |
+| "I get it" is kept apart from what was shown, `progress.md` already there | 0 of 2 | 3 of 3 |
+
+Four things passed without a skill, so it has no rules for them: resuming from a
+`progress.md` that already exists, coaching in small steps, catching a wrong formula, and
+accepting correct code written in an unusual way. These are a few scripted
+conversations on one model, with small wording fixes to the skill between them, not a
+benchmark.
 
 ## Try the included sets
 
@@ -120,7 +155,9 @@ What holds it together:
 | `local/raw/` | Raw extractions; the build never loads them |
 | `tools/` | The build and validator, parsers, the importer, `shuffle_options.py`, `check_rework.py` |
 | `app/index.html` | The page template |
-| `skills/add-quiz-source/` | The skill, and the brief its rework agents get; `.claude/skills` links here so it also loads in a clone |
+| `skills/study-session/` | The study-session skill, one file |
+| `skills/add-quiz-source/` | The question skill, and the brief its rework agents get |
+| `.claude/skills` | A link to `skills/`, so both also load in a clone |
 | `dist/` | Build output, git-ignored |
 
 ### Commands
@@ -186,7 +223,7 @@ banks → "Add a bank".
 
 ## Licence
 
-The code, the skill, the page and the gap set are under the [MIT licence](LICENSE):
+The code, the skills, the page and the gap set are under the [MIT licence](LICENSE):
 copy them, change them, build on them.
 
 The Purcell practice set is not. Its questions, in `banks/ccdv-p/purcell.json` and

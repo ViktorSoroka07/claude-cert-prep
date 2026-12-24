@@ -6,7 +6,7 @@
     {
       "name": "learning-skills",
       "source": "./",
-      "description": "Turn any quiz or study material into checked practice questions with a page to practise on.",
+      "description": "Study over many sessions without explaining again what you know, and turn any quiz or study material into checked practice questions with a page to practise on.",
       "license": "MIT"
     }
   ]

@@ -1,10 +1,10 @@
 {
   "name": "learning-skills",
   "displayName": "Learning Skills",
-  "description": "Turn any quiz or study material into checked practice questions with a page to practise on.",
-  "version": "0.1.0",
+  "description": "Study over many sessions without explaining again what you know, and turn any quiz or study material into checked practice questions with a page to practise on.",
+  "version": "0.2.0",
   "author": { "name": "Viktor Soroka" },
   "repository": "https://github.com/ViktorSoroka07/learning-skills",
   "license": "MIT",
-  "keywords": ["claude-code", "learning", "practice-questions", "exam-prep"]
+  "keywords": ["claude-code", "learning", "study-notes", "practice-questions", "exam-prep"]
 }
