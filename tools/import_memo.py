@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from bank import ROOT
+from bank import STUDY
 
 DATA = re.compile(r'<script id="memo-data" type="application/json">(.*?)</script>', re.S)
 CARRIED = ("why", "analysis", "concept", "readingTip", "aside", "keyNote", "difficulty")
@@ -38,7 +38,7 @@ def question(q, domain_of):
 
 
 def main(out_path, pages):
-    exam = json.loads((ROOT / "banks" / "cca-f" / "exam.json").read_text())
+    exam = json.loads((STUDY / "banks" / "cca-f" / "exam.json").read_text())
     domain_of = {d["name"]: d["n"] for d in exam["domains"]}
     batches, questions = [], []
     for page in pages:

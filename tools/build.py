@@ -1,6 +1,6 @@
 """Validate every exam's banks and build one page that holds them all.
 
-Usage: python3 tools/build.py
+Usage: python3 <plugin>/tools/build.py, from the folder that holds banks/
 
 Writes
   dist/site/index.html + data.json   the page for the artifact
@@ -12,10 +12,11 @@ if any bank breaks a rule in tools/bank.py.
 import json
 import sys
 from collections import Counter
+from pathlib import Path
 
-from bank import ROOT, check, load
+from bank import STUDY, check, load
 
-TEMPLATE = ROOT / "app" / "index.html"
+TEMPLATE = Path(__file__).resolve().parent.parent / "app" / "index.html"
 SLOT = '<script id="inline-data" type="application/json"></script>'
 
 
@@ -51,27 +52,29 @@ def main():
         sys.exit(f"{TEMPLATE} must contain the data slot exactly once")
 
     exams, errors = [], []
-    for exam_dir in sorted(p for p in (ROOT / "banks").iterdir() if (p / "exam.json").exists()):
-        exam, banks = load(exam_dir.name, include_local=True)
+    for blueprint in sorted((STUDY / "banks").glob("*/exam.json")):
+        exam, banks = load(blueprint.parent.name, include_local=True)
         errors += [f"{exam['id']}: {e}" for e in check(exam, banks)]
         exams.append({"exam": exam, "banks": banks})
+    if not exams:
+        sys.exit(f"no banks/<exam>/exam.json in {STUDY}")
     if errors:
         print("\n".join(errors))
         sys.exit(f"{len(errors)} problems; nothing built")
     exams.sort(key=lambda x: -sum(len(b["questions"]) for b in x["banks"]))
     data = {"exams": exams}
 
-    site = ROOT / "dist" / "site"
+    site = STUDY / "dist" / "site"
     site.mkdir(parents=True, exist_ok=True)
     (site / "index.html").write_text(template)
     (site / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    (ROOT / "dist" / "local.html").write_text(template.replace(SLOT, inline(data)))
+    (STUDY / "dist" / "local.html").write_text(template.replace(SLOT, inline(data)))
 
     for x in exams:
         print(f"{x['exam']['code']}: {sum(len(b['questions']) for b in x['banks'])} questions")
         summary(x["banks"])
         coverage(x["exam"], x["banks"])
-    print(f"site  -> {site}\nlocal -> {ROOT / 'dist' / 'local.html'}")
+    print(f"site  -> {site}\nlocal -> {STUDY / 'dist' / 'local.html'}")
 
 
 if __name__ == "__main__":

@@ -3,17 +3,17 @@
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+STUDY = Path.cwd()
 KEY_STATUSES = {"confirmed", "unverified", "corrected", "ambiguous", "confirmed-rationale-wrong"}
 NOT_BANKS = {"exam.json", "review.json"}
 
 
 def load(exam_id: str, include_local: bool):
-    exam_dir = ROOT / "banks" / exam_id
+    exam_dir = STUDY / "banks" / exam_id
     exam = json.loads((exam_dir / "exam.json").read_text())
     paths = sorted(p for p in exam_dir.glob("*.json") if p.name not in NOT_BANKS)
     if include_local:
-        paths += sorted((ROOT / "local").glob("*.json"))
+        paths += sorted((STUDY / "local").glob("*.json"))
     banks = [json.loads(p.read_text()) for p in paths]
     banks = [b for b in banks if b.get("exam") == exam_id]
     order = exam.get("bankOrder", [])
@@ -48,6 +48,9 @@ def check(exam: dict, banks: list[dict]) -> list[str]:
     def err(qid, msg):
         errors.append(f"{qid}: {msg}")
 
+    if not {"items", "minutes"} <= exam.get("format", {}).keys():
+        err("exam.json", "format needs items and minutes")
+
     for b in banks:
         for field in ("id", "title", "source", "scenarios", "questions"):
             if field not in b:
@@ -61,6 +64,8 @@ def check(exam: dict, banks: list[dict]) -> list[str]:
             seen.add(qid)
             if q.get("scenario") and q["scenario"] not in b["scenarios"]:
                 err(qid, f"unknown scenario {q['scenario']}")
+            if not q.get("text", "").strip():
+                err(qid, "missing text")
             labels = [o["label"] for o in q["options"]]
             if labels != [chr(65 + i) for i in range(len(labels))] or not 4 <= len(labels) <= 5:
                 err(qid, f"options must be A.. with 4 or 5 entries, got {labels}")

@@ -1,0 +1,63 @@
+"""Run: python3 -m unittest discover tools"""
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+BUILD = Path(__file__).resolve().parent / "build.py"
+EXAM = {"id": "algo", "code": "ALGO", "title": "Algorithms", "format": {"items": 10, "minutes": 20},
+        "domains": [{"n": 1, "name": "Graphs", "weight": 100, "groups": [{"id": "1.1", "name": "Traversal"}]}]}
+BANK = {"id": "mine", "exam": "algo", "title": "Mine", "scenarios": {},
+        "source": {"author": "me", "license": "own work"},
+        "questions": [{"id": "m-1", "domain": 1, "group": "1.1", "text": "Which visits level by level?",
+                       "options": [{"label": x, "text": t} for x, t in zip("ABCD", ["BFS", "DFS", "Sort", "Hash"])],
+                       "answer": "A", "why": {"en": "A queue keeps the order of discovery."}}]}
+
+
+def build(folder):
+    return subprocess.run([sys.executable, str(BUILD)], cwd=folder, capture_output=True, text=True, timeout=60)
+
+
+class BuildInAStudyFolder(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+
+    def add_bank(self, bank, exam=EXAM):
+        exam_dir = self.folder / "banks" / "algo"
+        exam_dir.mkdir(parents=True)
+        (exam_dir / "exam.json").write_text(json.dumps(exam))
+        (exam_dir / "mine.json").write_text(json.dumps(bank))
+
+    def test_builds_the_page_from_the_banks_in_the_current_folder(self):
+        self.add_bank(BANK)
+        result = build(self.folder)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        exams = json.loads((self.folder / "dist" / "site" / "data.json").read_text())["exams"]
+        self.assertEqual([x["exam"]["id"] for x in exams], ["algo"])
+
+    def test_refuses_a_question_whose_text_the_page_could_not_show(self):
+        question = {("question" if k == "text" else k): v for k, v in BANK["questions"][0].items()}
+        self.add_bank({**BANK, "questions": [question]})
+        result = build(self.folder)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("m-1: missing text", result.stdout)
+
+    def test_refuses_a_blueprint_without_the_pace_the_page_needs(self):
+        self.add_bank(BANK, {k: v for k, v in EXAM.items() if k != "format"})
+        result = build(self.folder)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("exam.json: format needs items and minutes", result.stdout)
+
+    def test_says_where_it_looked_when_the_folder_has_no_exam(self):
+        result = build(self.folder)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no banks/<exam>/exam.json", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude cert practice</title>
-<meta name="claude:search" content="A practice quiz app for Claude certification exams. You pick an answer, check it, and read why each option is right or wrong; an exam mode runs a timed, domain-weighted mock test and reports percent correct by domain and task group. Looks like a study tool with a question list on the left and one question at a time on the right. Also known as a question bank, mock exam or flashcard trainer.">
+<title>Practice questions</title>
+<meta name="claude:search" content="A practice quiz app for any exam or topic. You pick an answer, check it, and read why each option is right or wrong; an exam mode runs a timed, domain-weighted mock test and reports percent correct by domain and task group. Looks like a study tool with a question list on the left and one question at a time on the right. Also known as a question bank, mock exam or flashcard trainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -151,7 +151,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
 <body>
 <header class="top"><div class="top-in">
   <button class="icon-btn" id="railBtn" aria-controls="rail" aria-expanded="false" aria-label="Show question list"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <div class="brand"><span id="brand">Claude cert practice</span><small id="sub">Loading questions…</small></div>
+  <div class="brand"><span id="brand">Practice questions</span><small id="sub">Loading questions…</small></div>
   <span class="clock" id="clock" hidden></span>
   <select id="examSel" aria-label="Exam" hidden></select>
   <select id="setSel" aria-label="Question set"></select>
@@ -505,7 +505,7 @@ function renderExamStart() {
   const p = pool(), n = Math.min(EXAM.format.items, p.length);
   const panel = el('section', 'panel');
   add(panel, el('h2', null, 'Mock exam'),
-    el('p', 'note', 'Questions are drawn from the set chosen at the top, weighted by the blueprint\'s domain shares, with no answers shown until you finish. The real exam: ' + EXAM.format.items + ' items' + (EXAM.format.scored ? ' (' + EXAM.format.scored + ' scored)' : '') + ', ' + EXAM.format.minutes + ' minutes, pass at a scaled ' + EXAM.format.passScaled + ' of ' + EXAM.format.scaleMax + '.'));
+    el('p', 'note', 'Questions are drawn from the set chosen at the top, weighted by the blueprint\'s domain shares, with no answers shown until you finish.' + (!EXAM.format.passScaled ? '' : ' The real exam: ' + EXAM.format.items + ' items' + (EXAM.format.scored ? ' (' + EXAM.format.scored + ' scored)' : '') + ', ' + EXAM.format.minutes + ' minutes, pass at a scaled ' + EXAM.format.passScaled + ' of ' + EXAM.format.scaleMax + '.')));
   const form = el('div', 'form');
   const lab = el('label', null, 'Questions'), sel = el('select');
   [n, 35, 20, 10].filter((x, i, a) => x <= p.length && a.indexOf(x) === i).forEach(k => { const o = el('option', null, k + ' questions · ' + Math.round(EXAM.format.minutes * k / EXAM.format.items) + ' min'); o.value = k; sel.appendChild(o); });
@@ -576,7 +576,7 @@ function renderStats() {
     const panel = el('section', 'panel');
     const big = el('div', 'big', pct(r.correct, r.n) + '%'); big.appendChild(el('small', null, r.correct + ' of ' + r.n + ' correct · ' + r.minutes + ' of ' + r.limit + ' min'));
     add(panel, el('h2', null, 'Exam result'), big,
-      el('p', 'note', 'This is percent correct. The real exam reports a scaled score (pass ' + EXAM.format.passScaled + '), which is not a percentage; around 72% correct is the usual target in practice sets.'));
+      el('p', 'note', 'This is percent correct.' + (!EXAM.format.passScaled ? '' : ' The real exam reports a scaled score (pass ' + EXAM.format.passScaled + '), which is not a percentage; around 72% correct is the usual target in practice sets.')));
     if (r.missed.length) {
       panel.appendChild(el('h2', null, 'Missed: open any to read why'));
       const ul = el('ul', 'missed');
