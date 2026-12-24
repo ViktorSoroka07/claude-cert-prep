@@ -20,7 +20,8 @@ study folder: the tools read and write the folder they are run from. With no `ba
 there yet, confirm the folder with the person before creating it.
 
 The person may be asked to approve a write or a command, so keep each one readable.
-Write `exam.json` and bank files with the Write tool, not through a script or a heredoc;
+Write `exam.json` and a bank you transcribe or write yourself with the Write tool, not through
+a script or a heredoc (parsers, importers and the merge in step 7 stay code);
 read this skill's own files with the Read tool and web pages with WebFetch, not `curl`;
 and run each tool as one command, `python3 <tools>/build.py`, with nothing chained to it
 and no shell variables.
