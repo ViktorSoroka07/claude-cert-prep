@@ -19,6 +19,8 @@
 }
 ```
 
+- `scenarios` holds text that several questions share, and a question names one with
+  `scenario`. Leave both out when no questions share a text.
 - `situation` is a question's own context, shown above the stem; `readingTip`
   and `aside` show as "Reading tip" and "Worth sharing". All three are optional.
 - Any explanation may carry `ua` beside `en`; the page then offers

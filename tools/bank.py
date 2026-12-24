@@ -52,7 +52,7 @@ def check(exam: dict, banks: list[dict]) -> list[str]:
         err("exam.json", "format needs items and minutes")
 
     for b in banks:
-        for field in ("id", "title", "source", "scenarios", "questions"):
+        for field in ("id", "title", "source", "questions"):
             if field not in b:
                 err(b.get("id", "?"), f"bank lacks '{field}'")
         if "license" not in b.get("source", {}):
@@ -62,7 +62,7 @@ def check(exam: dict, banks: list[dict]) -> list[str]:
             if qid in seen:
                 err(qid, "duplicate id")
             seen.add(qid)
-            if q.get("scenario") and q["scenario"] not in b["scenarios"]:
+            if q.get("scenario") and q["scenario"] not in b.get("scenarios", {}):
                 err(qid, f"unknown scenario {q['scenario']}")
             if not q.get("text", "").strip():
                 err(qid, "missing text")

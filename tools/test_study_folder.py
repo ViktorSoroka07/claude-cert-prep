@@ -40,6 +40,18 @@ class BuildInAStudyFolder(unittest.TestCase):
         exams = json.loads((self.folder / "dist" / "site" / "data.json").read_text())["exams"]
         self.assertEqual([x["exam"]["id"] for x in exams], ["algo"])
 
+    def test_builds_a_bank_that_has_no_scenarios(self):
+        self.add_bank({k: v for k, v in BANK.items() if k != "scenarios"})
+        result = build(self.folder)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_refuses_a_question_naming_a_scenario_the_bank_does_not_have(self):
+        question = {**BANK["questions"][0], "scenario": "s1"}
+        self.add_bank({**{k: v for k, v in BANK.items() if k != "scenarios"}, "questions": [question]})
+        result = build(self.folder)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("m-1: unknown scenario s1", result.stdout)
+
     def test_refuses_a_question_whose_text_the_page_could_not_show(self):
         question = {("question" if k == "text" else k): v for k, v in BANK["questions"][0].items()}
         self.add_bank({**BANK, "questions": [question]})
