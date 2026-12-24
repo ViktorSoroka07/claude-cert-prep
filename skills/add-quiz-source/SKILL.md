@@ -14,23 +14,78 @@ judgement goes only where no command can answer.
 
 ## Where things live
 
-The tools ship with this skill: `<tools>` below is `${CLAUDE_SKILL_DIR}/../../tools`. The person's own material lives in their study
+The tools ship with this skill: `<tools>` below is `${CLAUDE_SKILL_DIR}/../../tools`. They are there: run one without listing or reading that folder first. The person's own material lives in their study
 folder, which holds `banks/`, `local/` and the built `dist/`. Run every command from the
 study folder: the tools read and write the folder they are run from. With no `banks/`
 there yet, confirm the folder with the person before creating it.
 
+The person may be asked to approve a write or a command, so keep each one readable.
+Write `exam.json` and bank files with the Write tool, not through a script or a heredoc;
+read this skill's own files with the Read tool and web pages with WebFetch, not `curl`;
+and run each tool as one command, `python3 <tools>/build.py`, with nothing chained to it
+and no shell variables.
+
 ## What comes out
 
-A bank file in the format of `references/bank-format.md`, read before writing one: each question with its options, a
+A bank file in the format below: each question with its options, a
 key, `why`, one `analysis` entry per wrong option, a `domain` and task `group` from the
 exam's blueprint, and a `keyStatus` that is `confirmed` (checked against a source page,
 named in `keyNote`) or `unverified` (someone's judgement). It shows up in the page
 after `python3 <tools>/build.py`.
 
+### Bank format
+
+```json
+{
+  "id": "purcell", "exam": "ccdv-p", "title": "…",
+  "source": {"author": "…", "license": "…", "url": "…"},
+  "scenarios": {"pur-s1": {"title": "…", "text": "…"}},
+  "questions": [{
+    "id": "pur-1.1", "scenario": "pur-s1", "domain": 1, "group": "1.1",
+    "select": 1, "text": "…",
+    "options": [{"label": "A", "text": "…"}],
+    "answer": "B",
+    "why": {"en": "…"},
+    "analysis": {"A": {"en": "why A is wrong"}},
+    "keyStatus": "unverified",
+    "keyNote": {"en": "…"}, "concept": {"en": "…"},
+    "situation": "…", "readingTip": {"en": "…"}, "aside": {"en": "…"}
+  }]
+}
+```
+
+- `scenarios` holds text that several questions share, and a question names one with
+  `scenario`. Leave both out when no questions share a text.
+- `situation` is a question's own context, shown above the stem; `readingTip`
+  and `aside` show as "Reading tip" and "Worth sharing". All three are optional.
+- Any explanation may carry `ua` beside `en`; the page then offers
+  EN + UA, English or Ukrainian.
+- `answer` is a letter, or a list of letters when `select` is more than 1.
+- `keyStatus`: `confirmed` (checked against docs), `unverified`, `corrected`,
+  `ambiguous` (shown as disputed), `confirmed-rationale-wrong`. The last three
+  need a `keyNote`.
+- The build checks the structure. Run it after any edit.
+
+#### The blueprint, `banks/<exam>/exam.json`
+
+```json
+{
+  "id": "algo", "code": "ALGO", "title": "Algorithms", "bankOrder": ["mine"],
+  "format": {"items": 10, "minutes": 20},
+  "domains": [{"n": 1, "name": "Graphs", "weight": 100,
+               "groups": [{"id": "1.1", "name": "Traversal"}]}]
+}
+```
+
+- `code` is the short name shown on the page. A group's `id` starts with its domain's `n`.
+- `format` sets the pace of the timed mode. For a real exam add `passScaled` and `scaleMax`
+  from its guide; leave them out for a topic with no exam, and the page claims no pass mark.
+- A bank belongs to the blueprint whose `id` its `exam` names.
+
 ## 1. Know the exam
 
 Find `banks/<exam>/exam.json`. If the exam is new, build it (its shape is in
-`references/bank-format.md`) from the official exam
+"Bank format" above) from the official exam
 guide only: format, domains with weights, task statements. Write down which guide
 version you read; a number seen on a third-party page is not the blueprint. For a topic
 with no exam behind it, agree the list of domains and groups with the person first.
@@ -126,10 +181,11 @@ fewer than four questions: that line is the gap list for what to write or find n
 
 ## 9. Look at it
 
-Open `dist/local.html` (or serve `dist/` with `python3 -m http.server -d dist` where a
-browser tool refuses a file from disk), pick the exam at the top and the new set,
-answer one question, and check
-that the verdict, the explanation, each option's analysis and any key note all show.
+With a browser tool, open `dist/local.html`, pick the exam at the top and the new set,
+answer one question, and check that the verdict, the explanation, each option's analysis
+and any key note all show. Where the tool refuses a file from disk, serve `dist/` with
+`python3 -m http.server -d dist`, in the background, and stop it afterwards. With no
+browser tool, give the person the path and say the page has not been looked at.
 
 ## 10. Update the artifact
 

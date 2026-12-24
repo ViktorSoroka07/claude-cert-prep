@@ -181,7 +181,7 @@ Both carry every bank it found, `local/` included.
 
 ### Bank format
 
-In [`bank-format.md`](skills/add-quiz-source/references/bank-format.md), beside the skill that
+In [the question skill](skills/add-quiz-source/SKILL.md#bank-format), which
 writes it. `tools/bank.py` checks it on every build.
 
 ### The review overlay
