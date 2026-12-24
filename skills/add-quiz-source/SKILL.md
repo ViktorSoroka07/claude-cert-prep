@@ -83,6 +83,25 @@ after `python3 <tools>/build.py`.
   from its guide; leave them out for a topic with no exam, and the page claims no pass mark.
 - A bank belongs to the blueprint whose `id` its `exam` names.
 
+## The person's own options
+
+Options that came with the material are the person's words.
+
+- Before anything is edited, save the pasted, transcribed or extracted text as it stands to
+  `local/raw/<id>.json` (where the study folder is a git repository, `.gitignore` names
+  `local/`), and leave that file alone from then on.
+- List every edit to the material in `source.changes` and tell the person what changed and
+  where the original is.
+- An option is replaced when its original text is no longer in the question word for word:
+  reworded, lengthened, shortened, swapped or removed. An edit that keeps every original
+  option word for word, such as reordering them or correcting the key, needs no question.
+- Before the first replacement in a set, ask one question for the whole set, before any
+  agent gets the rework brief: how many questions would change and why, one of them before
+  and after, and what stays if the answer is no.
+- On no, or with nobody to answer, keep every option word for word. Fix stems, keys and
+  explanations, drop a question only when its key cannot be put right that way, naming it
+  to the person, and say which length cues remain.
+
 ## 1. Know the exam
 
 Find `banks/<exam>/exam.json`. If the exam is new, build it (its shape is in
@@ -111,6 +130,9 @@ Pick the route by what the material is, because the cost of an error differs:
   `source.changes`.
 - **A saved quiz page with its data embedded** (an artifact's `index.html`). Follow
   `<tools>/import_memo.py`.
+
+Whichever the route, `local/raw/<id>.json` now holds the untouched text ("The person's own
+options").
 
 ## 3. Fill what the source lacks
 
@@ -153,22 +175,26 @@ a quarter of questions and each letter as the key about a quarter of the time.
 - Every key that rests on a fact gets checked against the topic's primary source: the
   product's own documentation, the standard, the textbook the exam names. For Claude
   exams that is platform.claude.com/docs and code.claude.com/docs. Mark it `confirmed`
-  with a `keyNote` stating the fact and ending `Source: <URL>`. If the key is wrong, fix the question.
+  with a `keyNote` stating the fact and ending `Source: <URL>`. If the key is wrong, fix the question
+  (replacing an option to do it follows "The person's own options").
   Keys that rest on judgement stay `unverified`; say so rather than pretending.
 
 ## 7. Rework a set that fails the measures
 
 A set under about twenty questions is one part, reworked in this session without
-agents, against the same brief and checks.
+agents, against the same brief and checks. Ask about replacing options first ("The person's
+own options"). On no, the key-share and length targets below no longer have to be met.
 
 1. Split the questions into parts of about 17, keeping a scenario's questions together,
    each part in its own `part-N.in.json` with any earlier verdicts copied in word for
    word.
 2. Give one agent per part `references/rework-brief.md` with the measured flaws filled
-   in. The agents rewrite options to comparable length, fix explanations, check keys,
+   in, the person's answer about options among them. The agents rewrite options to
+   comparable length where that is allowed, fix explanations, check keys,
    and never name an option by its letter. Each runs `<tools>/check_rework.py` on its
    part until it prints `no problems` and no `length cue` line.
-3. Merge the parts into the bank, then run `python3 <tools>/shuffle_options.py <bank>
+3. Merge the parts into the bank, put each part's `replaced` and `dropped` entries into
+   `source.changes`, then run `python3 <tools>/shuffle_options.py <bank>
    --seed <n>` to spread the keys over the letters. It moves options, key and
    explanations together, which is safe only because no explanation names a letter.
 4. Rebuild. Done when the key is longest in roughly a quarter of questions, not near 0%

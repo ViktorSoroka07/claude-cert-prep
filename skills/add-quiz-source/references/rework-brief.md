@@ -20,6 +20,16 @@ survives an interruption. Do not edit any other file.
   parameters are rejected on current models), a 24-hour batch "SLA" (it is an expiry window),
   a shared rate-limit pool across model classes (each class has its own).
 
+## The options
+
+(Fill in one: "Options may be replaced" or "Keep every option word for word".)
+
+An option is replaced when its original text is no longer in the question word for word:
+reworded, lengthened, shortened, swapped or removed. You cannot ask anyone, so where options
+may be replaced, list every one under `replaced`. Where they are kept word for word, steps 1
+and 2 change stems and explanations only, and a question whose key is wrong and cannot be put
+right that way goes to `dropped` with the reason.
+
 ## For each question
 
 1. **Settle the answer.** `earlierVerdict`, where present, is a check already made against
@@ -61,12 +71,17 @@ survives an interruption. Do not edit any other file.
    "text": "…", "options": [{"label": "A", "text": "…"}, …], "answer": "C",
    "why": {"en": "…"}, "analysis": {"A": {"en": "…"}, "B": {"en": "…"}, "D": {"en": "…"}},
    "keyStatus": "confirmed", "keyNote": {"en": "… Source: https://…"}}],
- "dropped": [{"id": "src-60", "reason": "…"}]}
+ "dropped": [{"id": "src-60", "reason": "…"}],
+ "replaced": [{"id": "src-01", "from": "original option text", "to": "new option text"}]}
 ```
 
 `scenarios` holds changed scenarios only. Multi-answer questions keep `answer` as a list.
+`replaced` holds one entry per replaced option; `to` is null for one you removed, `from` is
+null for one you added.
 
 ## Before you reply
 
 Run `python3 <tools>/check_rework.py part-N.out.json` and fix everything it reports
-until it prints `no problems` and no `length cue` line. Then reply with only the output file's path and the summary line the check printed.
+until it prints `no problems` and no `length cue` line. Where options are kept word for word,
+the `option lengths … spread` and `length cue` lines may stay; fix everything else.
+Then reply with only the output file's path and the summary line the check printed.
