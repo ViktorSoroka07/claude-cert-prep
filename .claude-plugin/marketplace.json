@@ -1,0 +1,13 @@
+{
+  "name": "learning-skills",
+  "description": "Skills for learning a topic with Claude Code.",
+  "owner": { "name": "Viktor Soroka", "url": "https://github.com/ViktorSoroka07" },
+  "plugins": [
+    {
+      "name": "learning-skills",
+      "source": "./",
+      "description": "Turn any quiz or study material into checked practice questions with a page to practise on.",
+      "license": "MIT"
+    }
+  ]
+}

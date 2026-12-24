@@ -1,11 +1,30 @@
-# Claude cert practice
+# Learning Skills
 
-Practice questions for Anthropic's Claude certification exams that you can trust,
-and the method that makes them trustworthy, written down as a Claude Code skill.
+A Claude Code plugin for learning a topic by practising it. Give it a quiz or study
+material you found (a PDF, screenshots, a saved page) and it builds practice questions
+with a page to answer them on.
+
+I built it while preparing for Claude certifications. The approach is mine: what makes
+a question worth practising, how to check it, and what to measure. The implementation
+was made with Claude. Each question says whether its answer was checked against
+documentation or is a judgement, and the known limits are listed below.
 
 ![A practice question: the stem, each option with the reason it is right or wrong, and the set picker at the top](docs/app.jpg)
 
-## Practise
+## Install
+
+```
+/plugin install learning-skills --marketplace ViktorSoroka07/learning-skills
+```
+
+Then open Claude Code in the folder where your study material should live, give it the
+material and say "make practice questions from this". Your questions stay in that
+folder; the built page is `dist/local.html`.
+
+## Try the included sets
+
+The repository carries the Claude certification sets it was first built for, as a
+worked example. In a clone:
 
 ```bash
 python3 tools/build.py
@@ -26,12 +45,7 @@ Then open `dist/local.html` in a browser. Nothing to install beyond Python 3.
   Claude" button.
 - Where a set has Ukrainian explanations, a switch shows English, Ukrainian or both.
 
-## Add a quiz you found
-
-Open Claude Code in this folder, give it the material (a PDF, screenshots, pasted
-text, a saved quiz page) and say "add these questions". The project skill
-[`add-quiz-source`](.claude/skills/add-quiz-source/SKILL.md) takes it from there,
-and the new set appears in the page after the build.
+## Weak spots
 
 To find out what to study next, ask Claude to read your results (Results → "Copy
 summary for Claude", or the artifact's saved progress) and write questions for your
@@ -81,8 +95,8 @@ What holds it together:
    questions; the same measure caught it, and it shipped at 19%.
 4. **The licence decides where a set lives.** Sets that allow sharing are in git;
    the rest stay in `local/`, which git ignores.
-5. **It is reusable.** Another exam needs its blueprint in `banks/<exam>/exam.json`
-   and some material; the skill does the rest.
+5. **The topic is data.** Another exam or topic needs its blueprint in
+   `banks/<exam>/exam.json` and some material; the tools do not change.
 
 ## Sets
 
@@ -106,12 +120,15 @@ What holds it together:
 | `local/raw/` | Raw extractions; the build never loads them |
 | `tools/` | The build and validator, parsers, the importer, `shuffle_options.py`, `check_rework.py` |
 | `app/index.html` | The page template |
-| `.claude/skills/add-quiz-source/` | The skill, and the brief its rework agents get |
+| `skills/add-quiz-source/` | The skill, and the brief its rework agents get; `.claude/skills` links here so it also loads in a clone |
 | `dist/` | Build output, git-ignored |
 
 ### Commands
 
+The tools read and write the folder they are run from; in a clone, that is its root.
+
 ```bash
+python3 -m unittest discover tools
 python3 tools/build.py
 python3 tools/parse_purcell.py <purcell.pdf> banks/ccdv-p/purcell.json
 python3 tools/parse_field_guide.py <field-guide.pdf> local/raw/field-guide.json
@@ -127,34 +144,8 @@ Both carry every bank it found, `local/` included.
 
 ### Bank format
 
-```json
-{
-  "id": "purcell", "exam": "ccdv-p", "title": "…",
-  "source": {"author": "…", "license": "…", "url": "…"},
-  "scenarios": {"pur-s1": {"title": "…", "text": "…"}},
-  "questions": [{
-    "id": "pur-1.1", "scenario": "pur-s1", "domain": 1, "group": "1.1",
-    "select": 1, "text": "…",
-    "options": [{"label": "A", "text": "…"}],
-    "answer": "B",
-    "why": {"en": "…"},
-    "analysis": {"A": {"en": "why A is wrong"}},
-    "keyStatus": "unverified",
-    "keyNote": {"en": "…"}, "concept": {"en": "…"},
-    "situation": "…", "readingTip": {"en": "…"}, "aside": {"en": "…"}
-  }]
-}
-```
-
-- `situation` is a question's own context, shown above the stem; `readingTip`
-  and `aside` show as "Reading tip" and "Worth sharing". All three are optional.
-- Any explanation may carry `ua` beside `en`; the page then offers
-  EN + UA, English or Ukrainian.
-- `answer` is a letter, or a list of letters when `select` is more than 1.
-- `keyStatus`: `confirmed` (checked against docs), `unverified`, `corrected`,
-  `ambiguous` (shown as disputed), `confirmed-rationale-wrong`. The last three
-  need a `keyNote`.
-- `tools/bank.py` checks all of this. Run the build after any edit.
+In [`bank-format.md`](skills/add-quiz-source/references/bank-format.md), beside the skill that
+writes it. `tools/bank.py` checks it on every build.
 
 ### The review overlay
 

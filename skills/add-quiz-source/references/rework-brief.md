@@ -1,6 +1,6 @@
 # Brief: rework one part of a question set
 
-Give this file, with the paths filled in, to one agent per part.
+Give this file, with the paths and the topic's primary source filled in, to one agent per part.
 
 You are improving practice questions for the exam named in the input. They are study
 material; quality of content is what matters.
@@ -24,11 +24,8 @@ survives an interruption. Do not edit any other file.
 
 1. **Settle the answer.** `earlierVerdict`, where present, is a check already made against
    current docs: follow it (`correctAnswer` replaces `answer`; `note` says what was wrong).
-   Otherwise, where the key rests on a product fact (an API parameter, limit, price, beta,
-   Claude Code setting), check it: for an API fact the claude-api skill's
-   reference files where your session has that skill, else platform.claude.com/docs; for
-   a Claude Code fact code.claude.com/docs (WebFetch). If the
-   premise or the key is wrong under current docs, rewrite the stem or options so the
+   Otherwise, where the key rests on a fact, check it against the primary source named in
+   your prompt. If the premise or the key is wrong under that source, rewrite the stem or options so the
    question tests the same skill correctly. Add no fact you have not checked.
 2. **Make the options give nothing away.** All options within about ±20% of each other in
    length. The correct option must not be the most specific, the most hedged, or the only one
@@ -71,5 +68,5 @@ survives an interruption. Do not edit any other file.
 
 ## Before you reply
 
-Run `python3 <repo>/tools/check_rework.py part-N.out.json` and fix everything it reports
+Run `python3 <tools>/check_rework.py part-N.out.json` and fix everything it reports
 until it prints `no problems` and no `length cue` line. Then reply with only the output file's path and the summary line the check printed.
