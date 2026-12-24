@@ -1,6 +1,8 @@
 """Check reworked questions before they join a bank.
 
-Usage: python3 tools/check_rework.py <file.json>    prints problems, then a summary line
+Usage: python3 tools/check_rework.py <file.json> [<original.json>]
+prints problems, then a summary line. With the original given, every option text that
+appeared or disappeared must be listed under "replaced".
 
 The file holds {"questions": [...]} in the bank format. It reports missing fields, a key
 that is not among the options, an option named by its letter in any explanation, English
@@ -63,6 +65,14 @@ for q in d['questions']:
         n += 1
         L = {o['label']: len(o['text']) for o in q['options']}
         longest += L[keys[0]] == max(L.values()); shortest += L[keys[0]] == min(L.values())
+if len(sys.argv) > 2:
+    before = {q['id']: {o['text'] for o in q['options']} for q in json.load(open(sys.argv[2]))['questions']}
+    for q in d['questions']:
+        if q.get('id') not in before or 'options' not in q: continue
+        old, new = before[q['id']], {o['text'] for o in q['options']}
+        listed = [r for r in d.get('replaced', []) if r.get('id') == q['id']]
+        unlisted = (old - new - {r.get('from') for r in listed}) | (new - old - {r.get('to') for r in listed})
+        if unlisted: problems.append(f'{q["id"]}: option replaced but not listed: {sorted(unlisted)}')
 print('\n'.join(problems) or 'no problems')
 print(f'{len(d["questions"])} questions; key longest in {longest}/{n}, shortest in {shortest}/{n}; dropped {len(d.get("dropped", []))}, replaced {len(d.get("replaced", []))}')
 if n >= 8 and not (0.15 <= longest / n <= 0.35 and 0.15 <= shortest / n <= 0.35):

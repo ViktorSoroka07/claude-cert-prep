@@ -81,7 +81,7 @@ null for one you added.
 
 ## Before you reply
 
-Run `python3 <tools>/check_rework.py part-N.out.json` and fix everything it reports
+Run `python3 <tools>/check_rework.py part-N.out.json part-N.in.json` and fix everything it reports
 until it prints `no problems` and no `length cue` line. Where options are kept word for word,
 the `option lengths … spread` and `length cue` lines may stay; fix everything else.
 Then reply with only the output file's path and the summary line the check printed.

@@ -192,9 +192,9 @@ own options"). On no, the key-share and length targets below no longer have to b
    in, the person's answer about options among them. The agents rewrite options to
    comparable length where that is allowed, fix explanations, check keys,
    and never name an option by its letter. Each runs `<tools>/check_rework.py` on its
-   part until it prints `no problems` and no `length cue` line.
+   part and its input until it prints `no problems` and no `length cue` line.
 3. Merge the parts into the bank, put each part's `replaced` and `dropped` entries into
-   `source.changes`, then run `python3 <tools>/shuffle_options.py <bank>
+   `source.changes` (on no, a `replaced` entry means that part is redone), then run `python3 <tools>/shuffle_options.py <bank>
    --seed <n>` to spread the keys over the letters. It moves options, key and
    explanations together, which is safe only because no explanation names a letter.
 4. Rebuild. Done when the key is longest in roughly a quarter of questions, not near 0%
