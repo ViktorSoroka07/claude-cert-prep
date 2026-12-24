@@ -10,14 +10,14 @@ all very short, such as numbers, are left out of both length checks.
 """
 import json, re, sys
 
+from bank import too_short_to_compare
+
 LETTER = [re.compile(p) for p in (r'\b(?:[Oo]ptions?|[Aa]nswers?|[Cc]hoices?)\s+[A-E]\b', r'\([A-E]\)',
                                      r'\b[A-E] (?:and|or) [A-E]\b', r'(?:^|[.;:] )[A-E] (?:is|was|would|fails|misses|loads|adds|works|ignores|confuses|treats)\b')]
 # A lone capital B-E is an option letter in prose; a lone A is one only in Ukrainian, where
 # it cannot be the article. "Plan B" or "Region C" names a thing and is allowed.
 LONE = re.compile(r'(?<![\w\-/.`$#+])([A-E])(?![\w\-/`#+])')
 NAMES = re.compile(r'(?:^|\s)(?!Options?\b|Answers?\b|Choices?\b)[A-Z][a-z]+\s+$')
-# Up to this many characters a difference in length is no cue: "7" beside "12" is twice as long.
-SHORT = 15
 PROSE = ('why', 'keyNote', 'concept', 'readingTip', 'aside')
 
 
@@ -57,7 +57,7 @@ for q in d['questions']:
         m = letter(t, lang)
         if m: problems.append(f'{qid}: option letter in {lang} prose: ...{t[max(0, m.start() - 30):m.end() + 20]}...')
     lens = [len(o['text']) for o in q['options']]
-    if max(lens) <= SHORT: continue
+    if too_short_to_compare(q['options']): continue
     if max(lens) > 1.35 * min(lens): problems.append(f'{qid}: option lengths {lens} spread more than 1.35x')
     if len(keys) == 1:
         n += 1

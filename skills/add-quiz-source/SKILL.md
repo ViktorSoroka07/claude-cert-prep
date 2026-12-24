@@ -87,8 +87,8 @@ after `python3 <tools>/build.py`.
 
 Options that came with the material are the person's words.
 
-- Before anything is edited, save the pasted, transcribed or extracted text as it stands to
-  `local/raw/<id>.json` (where the study folder is a git repository, `.gitignore` names
+- Before anything is edited, save the pasted, transcribed or extracted text, or the bank
+  being reworked, as it stands to `local/raw/<id>.json` (where the study folder is a git repository, `.gitignore` names
   `local/`), and leave that file alone from then on.
 - List every edit to the material in `source.changes` and tell the person what changed and
   where the original is.
@@ -129,7 +129,7 @@ Pick the route by what the material is, because the cost of an error differs:
   question that nothing downstream will flag. Say "transcribed by hand" in
   `source.changes`.
 - **A saved quiz page with its data embedded** (an artifact's `index.html`). Follow
-  `<tools>/import_memo.py`.
+  `<tools>/import_memo.py`, giving it `local/raw/<id>.json` as the output.
 
 Whichever the route, `local/raw/<id>.json` now holds the untouched text ("The person's own
 options").

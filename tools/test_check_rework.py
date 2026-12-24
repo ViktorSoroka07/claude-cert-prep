@@ -35,6 +35,9 @@ class CheckingOptionLengths(unittest.TestCase):
     def test_a_long_option_beside_short_ones_is_flagged(self):
         self.assertIn("spread more than 1.35x", check(["A queue of the open nodes", "7", "4", "3"]))
 
+    def test_a_short_phrase_beside_a_word_is_flagged(self):
+        self.assertIn("spread more than 1.35x", check(["Only in CI runs", "No", "No.", "Yes"]))
+
     def test_uneven_long_options_are_flagged(self):
         options = ["It visits level by level", "It sorts the edges", "It hashes each node once", "It recurses"]
         self.assertIn("spread more than 1.35x", check(options))

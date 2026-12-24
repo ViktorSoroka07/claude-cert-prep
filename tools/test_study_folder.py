@@ -33,6 +33,10 @@ class BuildInAStudyFolder(unittest.TestCase):
         (exam_dir / "exam.json").write_text(json.dumps(exam))
         (exam_dir / "mine.json").write_text(json.dumps(bank))
 
+    def test_counts_no_longest_key_among_very_short_options(self):
+        self.add_bank(BANK)
+        self.assertNotIn("longest option", build(self.folder).stdout)
+
     def test_builds_the_page_from_the_banks_in_the_current_folder(self):
         self.add_bank(BANK)
         result = build(self.folder)

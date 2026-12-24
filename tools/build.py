@@ -14,7 +14,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from bank import STUDY, check, load
+from bank import STUDY, check, load, too_short_to_compare
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "app" / "index.html"
 SLOT = '<script id="inline-data" type="application/json"></script>'
@@ -30,7 +30,7 @@ def summary(banks):
         qs = b["questions"]
         status = Counter(q.get("keyStatus", "unverified") for q in qs)
         untagged = sum(1 for q in qs if not q.get("group"))
-        single = [q for q in qs if q.get("select", 1) == 1]
+        single = [q for q in qs if q.get("select", 1) == 1 and not too_short_to_compare(q["options"])]
         longest = sum(max(q["options"], key=lambda o: len(o["text"]))["label"] == q["answer"] for q in single)
         tell = f"  key is longest option {100 * longest // len(single)}%" if single else ""
         print(f"  {b['id']:<12} {len(qs):>3} questions  keys {dict(status)}  untagged {untagged}{tell}")

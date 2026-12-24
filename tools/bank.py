@@ -6,6 +6,12 @@ from pathlib import Path
 STUDY = Path.cwd()
 KEY_STATUSES = {"confirmed", "unverified", "corrected", "ambiguous", "confirmed-rationale-wrong"}
 NOT_BANKS = {"exam.json", "review.json"}
+# Up to this many characters a difference in length is no cue: "7" beside "12" is twice as long.
+SHORT = 12
+
+
+def too_short_to_compare(options: list) -> bool:
+    return max(len(o["text"]) for o in options) <= SHORT
 
 
 def load(exam_id: str, include_local: bool):
