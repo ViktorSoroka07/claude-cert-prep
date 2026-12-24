@@ -5,7 +5,8 @@ Usage: python3 tools/check_rework.py <file.json>    prints problems, then a summ
 The file holds {"questions": [...]} in the bank format. It reports missing fields, a key
 that is not among the options, an option named by its letter in any explanation, English
 or Ukrainian (the options are shuffled afterwards), options whose lengths differ by more
-than 1.35x, and how often the key is the longest and the shortest option.
+than 1.35x, and how often the key is the longest and the shortest option. Options that are
+all very short, such as numbers, are left out of both length checks.
 """
 import json, re, sys
 
@@ -15,6 +16,8 @@ LETTER = [re.compile(p) for p in (r'\b(?:[Oo]ptions?|[Aa]nswers?|[Cc]hoices?)\s+
 # it cannot be the article. "Plan B" or "Region C" names a thing and is allowed.
 LONE = re.compile(r'(?<![\w\-/.`$#+])([A-E])(?![\w\-/`#+])')
 NAMES = re.compile(r'(?:^|\s)(?!Options?\b|Answers?\b|Choices?\b)[A-Z][a-z]+\s+$')
+# Up to this many characters a difference in length is no cue: "7" beside "12" is twice as long.
+SHORT = 15
 PROSE = ('why', 'keyNote', 'concept', 'readingTip', 'aside')
 
 
@@ -37,7 +40,7 @@ def texts(q):
 
 
 d = json.load(open(sys.argv[1]))
-problems, longest, shortest = [], 0, 0
+problems, longest, shortest, n = [], 0, 0, 0
 for q in d['questions']:
     qid = q.get('id', '?')
     for f in ('id', 'domain', 'select', 'text', 'options', 'answer', 'why', 'analysis', 'keyStatus'):
@@ -54,12 +57,13 @@ for q in d['questions']:
         m = letter(t, lang)
         if m: problems.append(f'{qid}: option letter in {lang} prose: ...{t[max(0, m.start() - 30):m.end() + 20]}...')
     lens = [len(o['text']) for o in q['options']]
+    if max(lens) <= SHORT: continue
     if max(lens) > 1.35 * min(lens): problems.append(f'{qid}: option lengths {lens} spread more than 1.35x')
     if len(keys) == 1:
+        n += 1
         L = {o['label']: len(o['text']) for o in q['options']}
         longest += L[keys[0]] == max(L.values()); shortest += L[keys[0]] == min(L.values())
 print('\n'.join(problems) or 'no problems')
-n = sum(1 for q in d['questions'] if q.get('select', 1) == 1)
-print(f'{len(d["questions"])} questions; key longest in {longest}/{n}, shortest in {shortest}/{n}; dropped {len(d.get("dropped", []))}')
+print(f'{len(d["questions"])} questions; key longest in {longest}/{n}, shortest in {shortest}/{n}; dropped {len(d.get("dropped", []))}, replaced {len(d.get("replaced", []))}')
 if n >= 8 and not (0.15 <= longest / n <= 0.35 and 0.15 <= shortest / n <= 0.35):
     print(f'length cue: the key should be the longest in about a quarter of questions and the shortest in about a quarter (now {longest} and {shortest} of {n})')
