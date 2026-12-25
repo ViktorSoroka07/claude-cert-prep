@@ -109,6 +109,10 @@ After you answer, the page shows why the answer is right and why each other opti
 wrong. A green "Key checked against docs" chip means the answer was checked against the
 topic's documentation; without it, the answer is the question writer's judgement.
 
+The same page runs a live quiz: you see the answers, and the window you share does not.
+
+![Host mode. Left, the host's page: which option each player picked, the standings, the answer and its explanation in English and Ukrainian. Right, the window shared with the players after the reveal: the question, the correct option marked, and how many picked each option](docs/host.jpg)
+
 ### Try the included sets
 
 The repository carries the Claude certification sets it was first built for, as a
@@ -210,7 +214,7 @@ The code, the skills, the page and the gap set are under the [MIT licence](LICEN
 copy them, change them, build on them.
 
 The Purcell practice set is not. Its questions, in `banks/ccdv-p/purcell.json` and
-wherever the page shows them (the screenshot above included), are Matthew Purcell's under
+wherever the page shows them (the first screenshot above included), are Matthew Purcell's under
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): credit him, say what
 you changed, and do not use them commercially. The Ukrainian explanations in
 `banks/ccdv-p/purcell.ua.json` are a translation made here, not his, and carry the same
