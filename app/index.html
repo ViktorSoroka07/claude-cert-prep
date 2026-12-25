@@ -365,7 +365,7 @@ function renderTop() {
     BANKS.forEach(b => { const o = el('option', null, b.title + ' (' + b.questions.length + ')'); o.value = b.id; sel.appendChild(o); });
   }
   sel.value = S.set;
-  sel.disabled = !!S.exam || (S.mode === 'host' && S.host.live);
+  sel.disabled = S.mode === 'host' ? S.host.live : !!S.exam;
 }
 function renderRail() {
   const ul = $('qlist'); ul.textContent = '';
@@ -741,10 +741,12 @@ function renderAudience() {
   }
   fitAudience();
 }
+const cutOff = d => d.scrollingElement.scrollHeight > aud.innerHeight;
 function fitAudience() {
   const d = audDoc(); if (!d) return;
   let px = Math.max(20, Math.min(36, aud.innerWidth * .021));
-  do d.body.style.fontSize = px + 'px'; while (d.scrollingElement.scrollHeight > aud.innerHeight && --px >= 18);
+  do d.body.style.fontSize = px + 'px'; while (cutOff(d) && --px >= 18);
+  renderAudBar();
 }
 const share = (n, top) => { const bar = el('div', 'bar'), fill = el('i'); fill.style.width = pct(n, top) + '%'; return add(bar, fill); };
 
@@ -816,7 +818,11 @@ function clockTools() {
 function renderAudBar() {
   const box = $('audBar'); if (!box) return;
   box.textContent = '';
-  if (audDoc()) { box.appendChild(el('span', 'chip good', 'Audience window open')); return; }
+  const d = audDoc();
+  if (d) {
+    box.appendChild(cutOff(d) ? el('span', 'warn', 'The bottom of the audience window is cut off. Make that window larger, or scroll it.') : el('span', 'chip good', 'Audience window open'));
+    return;
+  }
   const [text, label] = AUD_NOTES[audNote], b = el('button', 'secondary', label);
   b.onclick = openAudience;
   add(box, el('span', audNote === 'new' ? 'note' : 'warn', text), b);
@@ -837,9 +843,19 @@ function answersPanel() {
   panel.appendChild(seg);
   if (h.how !== 'names') return add(panel, el('p', 'note', 'You count the hands for each option. No scores are kept.'));
   const inp = el('input', 'names'), msg = el('p', 'note');
-  const say = () => { msg.textContent = h.names.length + (h.names.length === 1 ? ' player' : ' players') + '. One point for each question answered exactly right. A name written twice counts once.'; };
+  const say = () => { msg.textContent = h.names.length + (h.names.length === 1 ? ' player' : ' players') + '. One point for each question answered exactly right. A name written twice counts once; a name corrected in its place keeps its score.'; };
+  let before;
   inp.value = h.names.join(', '); inp.placeholder = 'Names, separated by commas'; inp.setAttribute('aria-label', 'Players’ names, separated by commas');
-  inp.oninput = () => { h.names = [...new Set(inp.value.split(',').map(n => n.trim()).filter(Boolean))]; saveHost(); say(); };
+  inp.onfocus = () => { before = { names: h.names, picks: h.picks }; };
+  inp.oninput = () => {
+    h.names = [...new Set(inp.value.split(',').map(n => n.trim()).filter(Boolean))];
+    // Compared with the names as they were before the edit, so picks survive every half-typed state.
+    const fixed = new Map(before.names.length === h.names.length ? before.names.map((was, i) => [was, h.names[i]]).filter(([was, now]) => !h.names.includes(was) && !before.names.includes(now)) : []);
+    const taken = [...fixed.values()];
+    h.picks = Object.fromEntries(Object.entries(before.picks).map(([id, by]) =>
+      [id, Object.fromEntries(Object.entries(by).filter(([n]) => !taken.includes(n)).map(([n, L]) => [fixed.get(n) || n, L]))]));
+    saveHost(); say();
+  };
   say();
   return add(panel, inp, msg);
 }
@@ -860,7 +876,12 @@ function renderHostPick(v) {
   p.forEach(q => {
     const box = el('input'), n = el('span', 'qn'), body = el('span');
     box.type = 'checkbox'; box.checked = h.ids.includes(q.id);
-    box.onchange = () => { h.ids = h.ids.filter(id => id !== q.id).concat(box.checked ? q.id : []); sync(); };
+    box.onchange = () => {
+      const at = h.ids.indexOf(q.id);
+      h.ids = h.ids.filter(id => id !== q.id).concat(box.checked ? q.id : []);
+      if (h.cur === q.id && !box.checked) { h.cur = h.ids[at] || h.ids[at - 1] || null; h.shown = false; }
+      sync();
+    };
     nums.set(q.id, n);
     add(body, el('small', null, q.id + (DOMAIN[q.domain] ? ' · D' + q.domain + ' ' + DOMAIN[q.domain].name : '')), el('span', 'start', q.text));
     ul.appendChild(add(el('li'), add(el('label'), box, n, body)));
@@ -968,7 +989,7 @@ addEventListener('hashchange', () => {
 });
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; if (S.mode === 'practice' && S.cur) S.revealed[S.cur] = S.revealed[S.cur]; render(); });
 document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { S.filter = b.dataset.filter; ls.set('filter', S.filter); render(); });
-$('setSel').onchange = e => { S.set = e.target.value; ls.set('set', S.set); S.cur = null; render(); };
+$('setSel').onchange = e => { S.set = e.target.value; ls.set('set', S.set); if (!S.exam) S.cur = null; render(); };
 const narrow = window.matchMedia('(max-width:860px)');
 const closeRail = () => { $('rail').classList.remove('open'); $('railBtn').setAttribute('aria-expanded', 'false'); };
 $('railBtn').onclick = e => { e.stopPropagation(); const open = $('rail').classList.toggle('open'); $('railBtn').setAttribute('aria-expanded', String(open)); };
