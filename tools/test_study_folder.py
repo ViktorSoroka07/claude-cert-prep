@@ -33,6 +33,9 @@ class BuildInAStudyFolder(unittest.TestCase):
         (exam_dir / "exam.json").write_text(json.dumps(exam))
         (exam_dir / "mine.json").write_text(json.dumps(bank))
 
+    def add_ukrainian(self, texts):
+        (self.folder / "banks" / "algo" / "mine.ua.json").write_text(json.dumps(texts, ensure_ascii=False))
+
     def test_counts_no_longest_key_among_very_short_options(self):
         self.add_bank(BANK)
         self.assertNotIn("longest option", build(self.folder).stdout)
@@ -68,6 +71,26 @@ class BuildInAStudyFolder(unittest.TestCase):
         result = build(self.folder)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("exam.json: format needs items and minutes", result.stdout)
+
+    def test_adds_the_ukrainian_kept_beside_a_bank(self):
+        question = {**BANK["questions"][0], "analysis": {"B": {"en": "It goes deep first."}}}
+        self.add_bank({**BANK, "questions": [question]})
+        self.add_ukrainian({"m-1": {"why": "Черга зберігає порядок.", "analysis": {"B": "Іде спершу вглиб."}}})
+        result = build(self.folder)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        exam = json.loads((self.folder / "dist" / "site" / "data.json").read_text())["exams"][0]
+        built = exam["banks"][0]["questions"][0]
+        self.assertEqual(built["why"], {"en": "A queue keeps the order of discovery.", "ua": "Черга зберігає порядок."})
+        self.assertEqual(built["analysis"]["B"], {"en": "It goes deep first.", "ua": "Іде спершу вглиб."})
+
+    def test_refuses_ukrainian_for_text_the_bank_does_not_have(self):
+        self.add_bank(BANK)
+        for unknown, name in ({"m-9": {"why": "Черга."}}, "m-9"), ({"m-1": {"concept": "Черга."}}, "m-1: concept"):
+            with self.subTest(name):
+                self.add_ukrainian(unknown)
+                result = build(self.folder)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"mine.ua.json: {name}", result.stderr)
 
     def test_says_where_it_looked_when_the_folder_has_no_exam(self):
         result = build(self.folder)

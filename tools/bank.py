@@ -1,11 +1,13 @@
-"""Load an exam's banks, apply the review overlay, and check every rule the app relies on."""
+"""Load an exam's banks, apply the review and Ukrainian overlays, and check every rule the app relies on."""
 
 import json
+import sys
 from pathlib import Path
 
 STUDY = Path.cwd()
 KEY_STATUSES = {"confirmed", "unverified", "corrected", "ambiguous", "confirmed-rationale-wrong"}
 NOT_BANKS = {"exam.json", "review.json"}
+UKRAINIAN = ".ua.json"
 # Up to this many characters a difference in length is no cue: "7" beside "12" is twice as long.
 SHORT = 12
 
@@ -17,7 +19,7 @@ def too_short_to_compare(options: list) -> bool:
 def load(exam_id: str, include_local: bool):
     exam_dir = STUDY / "banks" / exam_id
     exam = json.loads((exam_dir / "exam.json").read_text())
-    paths = sorted(p for p in exam_dir.glob("*.json") if p.name not in NOT_BANKS)
+    paths = sorted(p for p in exam_dir.glob("*.json") if p.name not in NOT_BANKS and not p.name.endswith(UKRAINIAN))
     if include_local:
         paths += sorted((STUDY / "local").glob("*.json"))
     banks = [json.loads(p.read_text()) for p in paths]
@@ -29,7 +31,23 @@ def load(exam_id: str, include_local: bool):
     for b in banks:
         for q in b["questions"]:
             apply_review(q, review.get(q["id"], {}))
+    questions = {q["id"]: q for b in banks for q in b["questions"]}
+    for path in sorted(exam_dir.glob(f"*{UKRAINIAN}")):
+        for qid, texts in json.loads(path.read_text()).items():
+            if qid not in questions:
+                sys.exit(f"{path.name}: {qid} is in no bank")
+            apply_ukrainian(questions[qid], texts, f"{path.name}: {qid}")
     return exam, banks
+
+
+def apply_ukrainian(target: dict, texts: dict, where: str):
+    for field, text in texts.items():
+        if field not in target:
+            sys.exit(f"{where}: {field} has no English text")
+        if isinstance(text, dict):
+            apply_ukrainian(target[field], text, f"{where} {field}")
+        else:
+            target[field]["ua"] = text
 
 
 def apply_review(q: dict, r: dict):

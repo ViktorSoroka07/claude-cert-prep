@@ -10,6 +10,7 @@ limits are in the [README](../README.md).
 | `banks/<exam>/exam.json` | The blueprint: format, domains, weights, task groups with a one-line focus where the guide gives one, and `bankOrder` |
 | `banks/<exam>/<bank>.json` | A question bank whose licence allows sharing |
 | `banks/<exam>/review.json` | The review overlay: task-group tags and answer-key verdicts, keyed by question id |
+| `banks/<exam>/<bank>.ua.json` | Ukrainian for a bank that is re-parsed from its source, keyed by question id |
 | `local/` | Banks without a redistribution licence. Git-ignored |
 | `local/raw/` | Raw extractions; the build never loads them |
 | `tools/` | The build and validator, parsers, the importer, `shuffle_options.py`, `check_rework.py` |
@@ -57,6 +58,18 @@ keeps the review:
 `corrected` with an `answer` swaps the key and keeps the source's key as
 `suppliedKey`, which the page shows. A reworked bank carries its verdicts itself,
 so its questions need no overlay entries.
+
+## The Ukrainian overlay
+
+A bank written here carries Ukrainian beside the English in each explanation field. A bank
+parsed from someone's PDF keeps it in `<bank>.ua.json`, so a re-parse does not lose it. The
+file repeats the fields it translates, the review's `keyNote` included:
+
+```json
+{"pur-2.3": {"why": "…", "analysis": {"A": "…"}, "keyNote": "…"}}
+```
+
+The build stops when it names a question or a field that has no English text.
 
 ## Updating the artifact
 
