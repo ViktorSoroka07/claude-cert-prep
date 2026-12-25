@@ -843,6 +843,12 @@ function audBar() {
   return add(el('div', 'host-bar'), box, look);
 }
 function saveHost() { const { live, board, ...kept } = S.host; ls.set('host', kept); }
+// The names only this list has, by the two shared names around them: a pair is a correction only where nobody came or went.
+const gaps = (names, others) => {
+  const found = {}; let last = '', run = [];
+  [...names, ''].forEach(n => { if (n && !others.includes(n)) run.push(n); else { found[last + ',' + n] = run; last = n; run = []; } });
+  return found;
+};
 function answersPanel() {
   const h = S.host, panel = add(el('section', 'panel'), el('h2', null, 'How answers come in')), seg = el('div', 'seg');
   seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'How answers come in');
@@ -854,14 +860,15 @@ function answersPanel() {
   panel.appendChild(seg);
   if (h.how !== 'names') return add(panel, el('p', 'note', 'You count the hands for each option. No scores are kept.'));
   const inp = el('input', 'names'), msg = el('p', 'note');
-  const say = () => { msg.textContent = h.names.length + (h.names.length === 1 ? ' player' : ' players') + '. One point for each question answered exactly right. A name written twice counts once; a name corrected in its place keeps its score.'; };
+  const say = () => { msg.textContent = h.names.length + (h.names.length === 1 ? ' player' : ' players') + '. One point for each question answered exactly right. A name written twice counts once; a name typed in place of another takes over its score.'; };
   let before;
   inp.value = h.names.join(', '); inp.placeholder = 'Names, separated by commas'; inp.setAttribute('aria-label', 'Players’ names, separated by commas');
   inp.onfocus = () => { before = { names: h.names, picks: h.picks }; };
   inp.oninput = () => {
     h.names = [...new Set(inp.value.split(',').map(n => n.trim()).filter(Boolean))];
     // Compared with the names as they were before the edit, so picks survive every half-typed state.
-    const fixed = new Map(before.names.length === h.names.length ? before.names.map((was, i) => [was, h.names[i]]).filter(([was, now]) => !h.names.includes(was) && !before.names.includes(now)) : []);
+    const was = gaps(before.names, h.names), now = gaps(h.names, before.names);
+    const fixed = new Map(Object.keys(was).filter(k => now[k] && now[k].length === was[k].length).flatMap(k => was[k].map((n, i) => [n, now[k][i]])));
     const taken = [...fixed.values()];
     h.picks = Object.fromEntries(Object.entries(before.picks).map(([id, by]) =>
       [id, Object.fromEntries(Object.entries(by).filter(([n]) => !taken.includes(n)).map(([n, L]) => [fixed.get(n) || n, L]))]));
