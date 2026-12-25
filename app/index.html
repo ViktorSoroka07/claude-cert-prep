@@ -133,6 +133,58 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
 .missed button{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 12px;cursor:pointer;font-size:14px}
 .copied{color:var(--ok);font-size:14px;align-self:center}
 
+.hosting .rail,.hosting #railBtn,.hosting #timer,.hosting #flag,.hosting .hint:not(.for-host),body:not(.hosting) .for-host{display:none}
+.hosting .shell{grid-template-columns:minmax(0,1fr)}
+.hosting .actions{left:0}
+.hosting .memo{max-width:1320px}
+.hosting .main{padding-top:14px}
+.host-bar,.aud-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;margin-bottom:10px}
+.pick-head,.aud-bar + .panel{margin-top:14px}
+.host-bar .aud-bar{margin:0}
+.aud-bar .warn{color:var(--flag);font-weight:600}
+.host-bar b{font-size:17px;font-variant-numeric:tabular-nums}
+.host-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px 36px;align-items:start}
+.host-cols .verdict{margin:0;padding:8px 16px}
+.host-cols .why{margin:14px 0}
+.host-bar select,.host-bar .timer,.host-bar .secondary{height:38px;min-height:38px}
+.host-bar .timer{min-width:96px}
+.opts li.opt{cursor:default;grid-template-columns:34px 1fr auto}
+.opts li.opt .oan{grid-column:2/-1;margin:0}
+.votes{min-width:1.8em;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.players button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer}
+.players{display:flex;flex-wrap:wrap;gap:6px 22px;max-height:122px;overflow:auto;padding:3px;margin-bottom:10px}
+.players div{display:flex;gap:4px;align-items:center}
+.players b{font-weight:500;font-size:14px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:4px}
+.players button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.names{display:block;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 12px;margin:12px 0 6px}
+.pick-head{position:sticky;top:var(--top-h,61px);z-index:10}
+.picks{list-style:none;margin:0;padding:0}
+.picks label{display:grid;grid-template-columns:20px 26px 1fr;gap:10px;padding:10px 8px;border-top:1px solid var(--line);cursor:pointer}
+.picks label:hover{background:var(--sunk)}
+.picks input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.picks .qn{font-weight:600;color:var(--accent)}
+.picks small{display:block;font-size:13px;color:var(--muted)}
+.picks .start{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px}
+
+.aud{max-width:1600px;margin:0 auto;padding:.9em 4vw;line-height:1.45}
+.aud .stem,.aud .situ,.aud .ask-hint,.aud details.scen summary,.aud details.scen p{font-size:1em;line-height:inherit;margin-bottom:.6em}
+.aud .stem{font-weight:600}
+.aud .ask-hint{margin-top:0;color:var(--flag);font-weight:600}
+.aud .opts li.opt{grid-template-columns:1.6em 1fr auto;padding:.4em .6em}
+.aud .opt .l{width:1.5em;height:1.5em;font-size:1em}
+.aud .opt.ok{outline:3px solid var(--ok)}
+.aud .tag{font-size:.85em;color:var(--ok);white-space:nowrap}
+.aud .timer{float:right;height:auto;font-size:2em;padding:0 .4em;margin:0 0 .2em .5em}
+.aud details.scen{overflow:hidden}
+.aud .votes{display:flex;gap:.4em;align-items:center;min-width:8em}
+.aud .votes span{min-width:1.6em}
+.aud .votes .bar{flex:1;height:.6em}
+.aud .bar i,.places .bar i{background:var(--accent)}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:.4em}
+.places li{display:grid;grid-template-columns:minmax(0,1fr) 40% 2em;gap:1em;align-items:center;overflow-wrap:anywhere}
+.places .bar{height:.6em}
+.otext p,.stem p{margin:0}
+
 @media (max-width:860px){
   .shell{grid-template-columns:1fr}
   .rail{position:fixed;inset:0 auto 0 0;height:100%;width:min(330px,88vw);max-height:none;z-index:30;background:var(--bg);transform:translateX(-102%);transition:transform .2s;padding-top:calc(14px + env(safe-area-inset-top,0px))}
@@ -142,6 +194,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
   .top-in{padding:10px 14px;gap:8px}
   .actions{left:0}
   .hint{display:none}
+  .pick-head{top:0}
   .row{grid-template-columns:minmax(0,1fr) 110px}
 }
 @media (min-width:861px){#railBtn{display:none}}
@@ -155,9 +208,9 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
   <span class="clock" id="clock" hidden></span>
   <select id="examSel" aria-label="Exam" hidden></select>
   <select id="setSel" aria-label="Question set"></select>
-  <select id="langSel" aria-label="Explanation language" hidden></select>
+  <div class="seg" id="langSel" role="group" aria-label="Explanation language" hidden></div>
   <div class="seg" role="group" aria-label="Mode">
-    <button data-mode="practice">Practice</button><button data-mode="exam">Exam</button><button data-mode="stats">Results</button>
+    <button data-mode="practice">Practice</button><button data-mode="exam">Exam</button><button data-mode="stats">Results</button><button data-mode="host">Host</button>
   </div>
 </div></header>
 
@@ -184,7 +237,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
   <button class="secondary" id="flag" aria-pressed="false">Flag</button>
   <button class="primary" id="go">Check answer</button>
   <button class="nav" id="next" aria-label="Next question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-</div><div class="hint">Keys: A–E pick · Enter check / next · ← → move · F flag</div></div>
+</div><div class="hint">Keys: A–E pick · Enter check / next · ← → move · F flag</div><div class="hint for-host">Keys: ← → move · R reveal answer</div></div>
 
 <script id="inline-data" type="application/json"></script>
 <script>
@@ -208,7 +261,7 @@ function prose(text, into) {
   return into;
 }
 const en = o => (o && (o.en || o.ua)) || '';
-const LANGS = { both: 'EN + UA', en: 'English', ua: 'Українська' };
+const LANGS = { en: 'EN', ua: 'UA', both: 'EN + UA' };
 function bi(o, cls) {
   const box = el('div', cls || 'prose');
   if (!o) return box;
@@ -225,7 +278,7 @@ const ls = {
   set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 const SEEN = new Set();
-const S = { answers: {}, flags: {}, exams: [], set: 'all', mode: 'practice', filter: 'all', cur: null, draft: {}, revealed: {}, exam: null, lastResult: null };
+const S = { answers: {}, flags: {}, exams: [], set: 'all', mode: 'practice', filter: 'all', cur: null, draft: {}, revealed: {}, exam: null, lastResult: null, host: null };
 
 function index(data) {
   EXAM = data.exam;
@@ -301,6 +354,7 @@ function renderTop() {
   const p = pool(), done = p.filter(q => S.answers[q.id]), ok = done.filter(q => S.answers[q.id].ok);
   $('sub').textContent = done.length + ' of ' + p.length + ' answered · ' + pct(ok.length, done.length) + '% correct';
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
   document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === S.filter)));
   const sel = $('setSel');
   if (sel.options.length !== BANKS.length + 1) {
@@ -310,7 +364,7 @@ function renderTop() {
     BANKS.forEach(b => { const o = el('option', null, b.title + ' (' + b.questions.length + ')'); o.value = b.id; sel.appendChild(o); });
   }
   sel.value = S.set;
-  sel.disabled = !!S.exam;
+  sel.disabled = !!S.exam || (S.mode === 'host' && S.host.live);
 }
 function renderRail() {
   const ul = $('qlist'); ul.textContent = '';
@@ -368,11 +422,11 @@ function chips(q, inExam) {
   }
   return m;
 }
-function scenarioBox(q) {
+function scenarioBox(q, open) {
   const s = SC[q.scenario]; if (!s) return null;
   const d = el('details', 'scen');
-  d.open = S.mode === 'exam' || !SEEN.has(q.scenario);
-  SEEN.add(q.scenario);
+  d.open = open || S.mode === 'exam' || !SEEN.has(q.scenario);
+  if (!open) SEEN.add(q.scenario);
   add(d, el('summary', null, 'Scenario: ' + s.title), el('p', null, s.text));
   return d;
 }
@@ -408,6 +462,14 @@ function pick(q, L, inExam) {
   if (inExam) saveExam();
   renderView(); renderRail();
 }
+function keyNoteBox(q) {
+  if (!en(q.keyNote)) return null;
+  const title = q.keyStatus === 'corrected' ? 'Key corrected: the source said ' + [].concat(q.suppliedKey).join(', ') + ', current docs say ' + keys(q).join(', ')
+    : q.keyStatus === 'ambiguous' ? 'Disputed key' : q.keyStatus === 'confirmed-rationale-wrong' ? 'The key stands, but the explanation has an error' : 'Note on this key';
+  return add(el('div', 'keynote'), el('h3', null, title), bi(q.keyNote));
+}
+const NOTES = { why: 'Why', whyNot: 'Why not the others', readingTip: 'Reading tip', aside: 'Worth sharing', concept: 'Key concept' };
+const notes = (q, order) => order.filter(k => q[k]).map(k => add(el('section', 'why'), el('h2', null, NOTES[k]), bi(q[k])));
 function renderQuestion(q, inExam) {
   const v = $('view'); v.textContent = '';
   const reveal = !inExam && !!S.revealed[q.id];
@@ -418,18 +480,7 @@ function renderQuestion(q, inExam) {
   if (reveal) {
     const ok = sameSet(picked, keys(q));
     v.appendChild(el('div', 'verdict ' + (ok ? 'ok' : 'bad'), ok ? 'Correct.' : 'Not quite. The answer is ' + keys(q).join(' and ') + '.'));
-    if (q.keyNote && en(q.keyNote)) {
-      const k = el('div', 'keynote');
-      const title = q.keyStatus === 'corrected' ? 'Key corrected: the source said ' + [].concat(q.suppliedKey).join(', ') + ', current docs say ' + keys(q).join(', ')
-        : q.keyStatus === 'ambiguous' ? 'Disputed key' : q.keyStatus === 'confirmed-rationale-wrong' ? 'The key stands, but the explanation has an error' : 'Note on this key';
-      add(k, el('h3', null, title), bi(q.keyNote));
-      v.appendChild(k);
-    }
-    const w = el('section', 'why'); add(w, el('h2', null, 'Why'), bi(q.why)); v.appendChild(w);
-    if (q.whyNot) { const x = el('section', 'why'); add(x, el('h2', null, 'Why not the others'), bi(q.whyNot)); v.appendChild(x); }
-    [['readingTip', 'Reading tip'], ['aside', 'Worth sharing'], ['concept', 'Key concept']].forEach(([k, title]) => {
-      if (q[k]) { const x = el('section', 'why'); add(x, el('h2', null, title), bi(q[k])); v.appendChild(x); }
-    });
+    add(v, keyNoteBox(q), notes(q, ['why', 'whyNot', 'readingTip', 'aside', 'concept']));
     const b = bankOf(q), s = (b && b.source) || {};
     v.appendChild(el('p', 'src', 'Source: ' + (s.author || b.title) + ' · ' + (s.license || 'licence not stated') + (q.keyStatus === 'unverified' || !q.keyStatus ? ' · key not yet checked against docs' : '')));
   }
@@ -498,7 +549,7 @@ function examClock() {
   const left = Math.max(0, Math.round(S.exam.minutes * 60 - (Date.now() - S.exam.startedAt) / 1000));
   c.hidden = false; c.textContent = fmt(left) + ' left';
   c.classList.toggle('low', left < 600);
-  if (left === 0) finishExam();
+  if (left === 0 && S.mode !== 'host') finishExam();
 }
 function renderExamStart() {
   const v = $('view'); v.textContent = '';
@@ -604,6 +655,14 @@ function renderStats() {
   v.appendChild(historyPanel());
   v.appendChild(banksPanel());
 }
+function secondTap(b, run) {
+  const label = b.textContent; let armed = null;
+  b.onclick = () => {
+    if (armed) { clearTimeout(armed); armed = null; b.textContent = label; run(); return; }
+    b.textContent = 'Tap again to clear everything'; armed = setTimeout(() => { armed = null; b.textContent = label; }, 4000);
+  };
+  return b;
+}
 function banksPanel() {
   const panel = el('section', 'panel'); panel.appendChild(el('h2', null, 'Question banks'));
   panel.appendChild(el('p', 'note', 'Add a bank file built by the project\'s tools (JSON for this exam). It stays in this browser only and is never uploaded.'));
@@ -627,15 +686,226 @@ function banksPanel() {
       location.reload();
     } catch (e) { msg.textContent = 'Could not add it: ' + e.message; }
   };
-  const reset = el('button', 'linkish', 'Clear all my answers and exams');
-  let armed = null;
-  reset.onclick = () => {
-    if (armed) { clearTimeout(armed); armed = null; S.answers = {}; S.flags = {}; S.exams = []; S.revealed = {}; S.lastResult = null; persist(); render(); return; }
-    reset.textContent = 'Tap again to clear everything'; armed = setTimeout(() => { armed = null; reset.textContent = 'Clear all my answers and exams'; }, 4000);
-  };
+  const reset = secondTap(el('button', 'linkish', 'Clear all my answers and exams'), () => { S.answers = {}; S.flags = {}; S.exams = []; S.revealed = {}; S.lastResult = null; persist(); render(); });
   add(panel, lab, msg, reset);
   return panel;
 }
+
+// ---------- host: notes on this page, the question alone in a second window ----------
+let aud = null, audNote = 'new';
+const AUD_NOTES = {
+  new: ['The audience window is not open. Share that window only: this page shows the answers.', 'Open the audience window'],
+  lost: ['The audience window was closed or reloaded, so nobody sees the questions now.', 'Open it again'],
+  blocked: ['The browser would not open a second window. Allow pop-ups for this page and try again. Inside claude.ai it may never open: use the page saved as a file instead.', 'Try again']
+};
+function audDoc() {
+  try { if (aud && !aud.closed) return aud.document; } catch (e) { aud.close(); }
+  if (aud) { aud = null; audNote = 'lost'; }
+  return null;
+}
+function openAudience() {
+  aud = window.open('', '', 'popup,width=1280,height=800');
+  const d = audDoc();
+  if (d) {
+    document.querySelectorAll('style,link[rel=stylesheet]').forEach(n => d.head.appendChild(n.cloneNode(true)));
+    d.documentElement.lang = 'en'; d.title = EXAM.code + ' quiz'; d.body.className = 'aud';
+    aud.onresize = d.fonts.onloadingdone = fitAudience;
+  } else audNote = 'blocked';
+  renderAudience(); renderAudBar();
+}
+function asked(q) {
+  return [scenarioBox(q, true), q.situation ? prose(q.situation, el('div', 'situ')) : null, prose(q.text, el('div', 'stem')),
+    keys(q).length > 1 ? el('p', 'ask-hint', 'Choose ' + keys(q).length + '.') : null];
+}
+function card(o, ok) {
+  const text = prose(o.text, el('div', 'otext'));
+  if (ok) text.lastChild.appendChild(el('span', 'tag', '✓ correct'));
+  return add(el('li', 'opt' + (ok ? ' ok' : '')), el('span', 'l', o.label), text);
+}
+// Everyone sees this window: until h.shown nothing here may say or hint which option is right, and the notes never appear.
+function renderAudience() {
+  const d = audDoc(); if (!d) return;
+  const h = S.host, q = h.live && BY[h.cur];
+  d.documentElement.dataset.theme = document.documentElement.dataset.theme || '';
+  if (!q) d.body.replaceChildren(el('p', 'stem', 'The next question will appear here.'));
+  else if (h.board) d.body.replaceChildren(el('p', 'stem', boardTitle()), places());
+  else {
+    const top = Math.max(...q.options.map(o => votes(q, o.label)));
+    const clock = h.limit && !h.shown ? el('div', 'timer') : null;
+    if (clock) clock.id = 'audClock';
+    d.body.replaceChildren(...[clock, ...asked(q)].filter(Boolean),
+      add(el('ul', 'opts'), q.options.map(o => add(card(o, h.shown && keys(q).includes(o.label)),
+        h.shown && top ? add(el('div', 'votes'), share(votes(q, o.label), top), el('span', null, votes(q, o.label))) : null))));
+    renderClock();
+  }
+  fitAudience();
+}
+function fitAudience() {
+  const d = audDoc(); if (!d) return;
+  let px = Math.max(20, Math.min(36, aud.innerWidth * .021));
+  do d.body.style.fontSize = px + 'px'; while (d.scrollingElement.scrollHeight > aud.innerHeight && --px >= 18);
+}
+const share = (n, top) => { const bar = el('div', 'bar'), fill = el('i'); fill.style.width = pct(n, top) + '%'; return add(bar, fill); };
+
+const EVENING = () => ({ ids: [], cur: null, shown: false, names: [], picks: {}, counts: {}, done: {} });
+const picksOf = (id, name) => (S.host.picks[id] || {})[name] || [];
+const votes = (q, L) => S.host.how === 'names' ? S.host.names.filter(n => picksOf(q.id, n).includes(L)).length : (S.host.counts[q.id] || {})[L] || 0;
+// The question being asked never scores before its reveal, even when asked again: the standings would give it away.
+const doneIds = () => Object.keys(S.host.done).filter(id => BY[id] && (S.host.shown || id !== S.host.cur));
+const standings = () => S.host.names.map(name => ({ name, points: doneIds().filter(id => sameSet(picksOf(id, name), keys(BY[id]))).length })).sort((a, b) => b.points - a.points);
+const boardTitle = () => { const n = doneIds().length; return 'Standings after ' + n + (n === 1 ? ' question' : ' questions'); };
+const places = () => add(el('ol', 'places'), standings().map(s => add(el('li'), el('span', null, s.name), share(s.points, doneIds().length), el('b', null, s.points))));
+function answerEntry(q) {
+  const h = S.host, named = h.how === 'names', nums = {}, line = el('span'), board = el('button', 'secondary'), taps = [];
+  const sync = () => {
+    q.options.forEach(o => { nums[o.label].textContent = votes(q, o.label); });
+    taps.forEach(([b, name, L]) => b.setAttribute('aria-pressed', String(picksOf(q.id, name).includes(L))));
+    line.textContent = boardTitle() + ': ' + standings().map(s => s.name + ' ' + s.points).join(', ');
+    board.textContent = h.board ? 'Back to the question' : 'Show the standings to everyone';
+  };
+  const changed = () => { saveHost(); sync(); renderAudience(); };
+  const tool = (label, text, run) => { const b = el('button', null, text); b.setAttribute('aria-label', label); b.onclick = () => { run(); changed(); }; return b; };
+  const count = (L, by) => () => { const c = h.counts[q.id] = h.counts[q.id] || {}; c[L] = Math.max(0, (c[L] || 0) + by); };
+  q.options.forEach(o => { nums[o.label] = el('span', 'votes'); });
+  if (!named) {
+    const rows = q.options.map(({ label: L }) => add(el('div'), el('b', null, L), tool('One fewer for ' + L, '−', count(L, -1)), nums[L], tool('One more for ' + L, '+', count(L, 1))));
+    return { strip: add(el('div', 'players'), rows), nums: {}, sync };
+  }
+  board.onclick = () => { h.board = !h.board; changed(); };
+  const rows = h.names.map(name => {
+    const row = add(el('div'), el('b', null, name)); row.setAttribute('role', 'group'); row.setAttribute('aria-label', name); row.title = name;
+    q.options.forEach(({ label: L }) => {
+      const b = tool(name + ' picked ' + L, L, () => {
+        const cur = picksOf(q.id, name);
+        (h.picks[q.id] = h.picks[q.id] || {})[name] = cur.includes(L) ? cur.filter(x => x !== L) : cur.concat(L).slice(-keys(q).length);
+      });
+      taps.push([b, name, L]); row.appendChild(b);
+    });
+    return row;
+  });
+  const strip = !rows.length ? el('p', 'note', 'No players yet. Add their names under “Change the questions”.')
+    : add(el('div'), add(el('div', 'players'), rows), add(el('div', 'host-bar'), line, board));
+  return { strip, nums, sync };
+}
+
+let countdown = { left: 0, end: 0 };
+const timeLeft = () => countdown.end ? Math.max(0, countdown.end - Date.now()) : countdown.left;
+const pauseClock = () => { countdown = { left: timeLeft(), end: 0 }; };
+const resetClock = () => { countdown = { left: S.host.limit * 1000, end: 0 }; };
+function renderClock() {
+  const left = timeLeft(), d = audDoc();
+  if (!left) pauseClock();
+  [$('hostClock'), d && d.getElementById('audClock')].forEach(n => {
+    if (n) { n.textContent = left ? fmt(Math.ceil(left / 1000)) : 'Time is up'; n.classList.toggle('due', !left); }
+  });
+  if ($('clockGo')) { $('clockGo').textContent = countdown.end ? 'Pause' : 'Start'; $('clockGo').disabled = !left || S.host.shown; }
+}
+function clockTools() {
+  const h = S.host, sel = el('select'); sel.setAttribute('aria-label', 'Time per question');
+  [[0, 'No timer'], [30, '30 s'], [60, '60 s'], [90, '90 s'], [120, '2 min']].forEach(([s, label]) => { const o = el('option', null, label); o.value = s; sel.appendChild(o); });
+  sel.value = h.limit;
+  sel.onchange = () => { h.limit = +sel.value; saveHost(); resetClock(); renderHost(); };
+  if (!h.limit) return [sel];
+  const face = el('span', 'timer'), run = el('button', 'secondary'), again = el('button', 'secondary', 'Reset');
+  face.id = 'hostClock'; run.id = 'clockGo';
+  run.onclick = () => { if (countdown.end) pauseClock(); else countdown.end = Date.now() + countdown.left; renderClock(); };
+  again.onclick = () => { resetClock(); renderClock(); };
+  return [sel, face, run, again];
+}
+function renderAudBar() {
+  const box = $('audBar'); if (!box) return;
+  box.textContent = '';
+  if (audDoc()) { box.appendChild(el('span', 'chip good', 'Audience window open')); return; }
+  const [text, label] = AUD_NOTES[audNote], b = el('button', 'secondary', label);
+  b.onclick = openAudience;
+  add(box, el('span', audNote === 'new' ? 'note' : 'warn', text), b);
+}
+function audBar() {
+  const box = el('div', 'aud-bar'); box.id = 'audBar'; box.setAttribute('role', 'status');
+  return box;
+}
+function saveHost() { const { live, board, ...kept } = S.host; ls.set('host', kept); }
+function answersPanel() {
+  const h = S.host, panel = add(el('section', 'panel'), el('h2', null, 'How answers come in')), seg = el('div', 'seg');
+  seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'How answers come in');
+  [['count', 'Show of hands'], ['names', 'Named players']].forEach(([k, label]) => {
+    const b = el('button', null, label); b.setAttribute('aria-pressed', String(h.how === k));
+    b.onclick = () => { h.how = k; saveHost(); render(); };
+    seg.appendChild(b);
+  });
+  panel.appendChild(seg);
+  if (h.how !== 'names') return add(panel, el('p', 'note', 'You count the hands for each option. No scores are kept.'));
+  const inp = el('input', 'names'), msg = el('p', 'note');
+  const say = () => { msg.textContent = h.names.length + (h.names.length === 1 ? ' player' : ' players') + '. One point for each question answered exactly right. A name written twice counts once.'; };
+  inp.value = h.names.join(', '); inp.placeholder = 'Names, separated by commas'; inp.setAttribute('aria-label', 'Players’ names, separated by commas');
+  inp.oninput = () => { h.names = [...new Set(inp.value.split(',').map(n => n.trim()).filter(Boolean))]; saveHost(); say(); };
+  say();
+  return add(panel, inp, msg);
+}
+function renderHostPick(v) {
+  const h = S.host, p = pool(), nums = new Map();
+  const count = el('b'), start = el('button', 'primary');
+  const sync = () => {
+    saveHost();
+    nums.forEach((n, id) => { n.textContent = h.ids.indexOf(id) + 1 || ''; });
+    const away = h.ids.filter(id => !p.includes(BY[id])).length, at = h.ids.indexOf(h.cur);
+    count.textContent = h.ids.length + ' chosen' + (away ? ', ' + away + ' of them in other sets' : '');
+    start.textContent = at >= 0 ? 'Continue at ' + (at + 1) + ' of ' + h.ids.length : 'Start hosting';
+    start.disabled = !h.ids.length;
+  };
+  start.onclick = () => { if (!h.ids.includes(h.cur)) { h.cur = h.ids[0]; h.shown = false; } h.live = true; h.board = false; saveHost(); resetClock(); render(); window.scrollTo(0, 0); };
+  const fresh = secondTap(el('button', 'secondary', 'Clear for a fresh evening'), () => { Object.assign(h, EVENING()); saveHost(); render(); });
+  const ul = el('ul', 'picks');
+  p.forEach(q => {
+    const box = el('input'), n = el('span', 'qn'), body = el('span');
+    box.type = 'checkbox'; box.checked = h.ids.includes(q.id);
+    box.onchange = () => { h.ids = h.ids.filter(id => id !== q.id).concat(box.checked ? q.id : []); sync(); };
+    nums.set(q.id, n);
+    add(body, el('small', null, q.id + (DOMAIN[q.domain] ? ' · D' + q.domain + ' ' + DOMAIN[q.domain].name : '')), el('span', 'start', q.text));
+    ul.appendChild(add(el('li'), add(el('label'), box, n, body)));
+  });
+  const row = add(el('div', 'btnrow'), start, fresh);
+  start.style.height = '44px';
+  add(v, audBar(), answersPanel(), add(el('section', 'panel pick-head'), el('h2', null, 'Choose the questions to host'),
+    add(el('div', 'host-bar'), count, el('span', 'note', 'Asked in the order you tick them. The evening is saved on this device.')), row), p.length ? ul : el('p', 'empty', 'No questions in this set.'));
+  sync();
+}
+function renderHostQuestion(v, q) {
+  const h = S.host, i = h.ids.indexOf(q.id), back = el('button', 'linkish', 'Change the questions');
+  back.onclick = () => { h.live = false; render(); window.scrollTo(0, 0); };
+  const meta = chips(q);
+  if (!q.keyStatus || q.keyStatus === 'unverified') meta.appendChild(el('span', 'chip warn', 'Key not checked against docs'));
+  const noUa = !(q.why && q.why.ua), missing = [noUa && 'Ukrainian text', !en(q.concept) && 'key concept'].filter(Boolean);
+  if (missing.length) meta.appendChild(el('span', null, 'This question has no ' + missing.join(' and no ') + (noUa ? '; the notes are in English.' : '.')));
+  const entry = answerEntry(q), options = q.options.map(o => {
+    const reason = (q.analysis || {})[o.label];
+    return add(card(o, keys(q).includes(o.label)), entry.nums[o.label], reason ? bi(reason, 'oan prose') : null);
+  });
+  add(v, add(el('div', 'host-bar'), el('b', null, (i + 1) + ' of ' + h.ids.length), back, clockTools(), audBar()), entry.strip, meta,
+    add(el('div', 'host-cols'),
+      add(el('div'), asked(q), add(el('ul', 'opts'), options)),
+      add(el('div'), el('div', 'verdict ok', 'Answer: ' + keys(q).join(' and ')), notes(q, ['why', 'whyNot', 'concept', 'readingTip', 'aside']), keyNoteBox(q))));
+  entry.sync();
+  $('prev').disabled = i <= 0; $('next').disabled = i >= h.ids.length - 1;
+  $('go').disabled = h.shown; $('go').textContent = h.shown ? 'Answer revealed' : 'Reveal answer';
+}
+function renderHost() {
+  const v = $('view'); v.textContent = '';
+  if (S.host.live) renderHostQuestion(v, BY[S.host.cur]); else renderHostPick(v);
+  renderAudBar(); renderClock(); renderAudience();
+}
+function hostStep(delta) {
+  const h = S.host, id = h.ids[h.ids.indexOf(h.cur) + delta]; if (!id) return;
+  h.cur = id; h.shown = h.board = false; resetClock(); saveHost();
+  renderHost(); window.scrollTo(0, 0);
+  if (audDoc()) aud.scrollTo(0, 0);
+}
+function hostReveal() {
+  const h = S.host;
+  h.shown = h.done[h.cur] = true; h.board = false;
+  pauseClock(); saveHost(); renderHost();
+}
+addEventListener('pagehide', () => { if (aud) aud.close(); });
 
 // ---------- navigation and wiring ----------
 let tStart = Date.now();
@@ -644,6 +914,8 @@ function tick() {
   const s = Math.floor((Date.now() - tStart) / 1000);
   $('timer').textContent = fmt(s); $('timer').classList.toggle('due', EXAM && s >= PACE());
   examClock();
+  if (aud && !audDoc()) renderAudBar();
+  if (S.host.live) renderClock();
 }
 function go(id) {
   S.cur = id; tStart = Date.now();
@@ -652,13 +924,17 @@ function go(id) {
   render(); window.scrollTo(0, 0);
 }
 function step(delta) {
+  if (S.mode === 'host') return hostStep(delta);
   const list = S.mode === 'exam' && S.exam ? S.exam.qids : visible().map(q => q.id);
   const i = list.indexOf(S.cur);
   if (i + delta >= 0 && i + delta < list.length) go(list[i + delta]);
 }
 function renderView() {
   const inExam = S.mode === 'exam' && !!S.exam;
-  $('actions').hidden = !(S.mode === 'practice' || inExam);
+  const hosting = S.mode === 'host';
+  document.body.classList.toggle('hosting', hosting);
+  $('actions').hidden = !(S.mode === 'practice' || inExam || (hosting && S.host.live));
+  if (hosting) return renderHost();
   if (S.mode === 'stats') return renderStats();
   if (S.mode === 'exam' && !S.exam) return renderExamStart();
   const list = inExam ? S.exam.qids : visible().map(q => q.id);
@@ -670,6 +946,7 @@ function renderView() {
 function render() { renderTop(); renderRail(); renderView(); }
 
 $('go').onclick = () => {
+  if (S.mode === 'host') return hostReveal();
   const q = BY[S.cur]; if (!q) return;
   if (S.mode === 'exam' && S.exam) { const list = S.exam.qids; if (list.indexOf(q.id) >= list.length - 1) finishExam(); else step(1); return; }
   if (S.revealed[q.id]) { step(1); return; }
@@ -690,7 +967,6 @@ addEventListener('hashchange', () => {
 });
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; if (S.mode === 'practice' && S.cur) S.revealed[S.cur] = S.revealed[S.cur]; render(); });
 document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { S.filter = b.dataset.filter; ls.set('filter', S.filter); render(); });
-$('langSel').onchange = e => { S.lang = e.target.value; ls.set('lang', S.lang); render(); };
 $('setSel').onchange = e => { S.set = e.target.value; ls.set('set', S.set); S.cur = null; render(); };
 const narrow = window.matchMedia('(max-width:860px)');
 const closeRail = () => { $('rail').classList.remove('open'); $('railBtn').setAttribute('aria-expanded', 'false'); };
@@ -700,6 +976,13 @@ const setTopH = () => document.documentElement.style.setProperty('--top-h', docu
 window.addEventListener('resize', setTopH);
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+  if (S.mode === 'host') {
+    if (!S.host.live || e.repeat) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.code === 'KeyR') hostReveal();
+    return;
+  }
   const q = BY[S.cur], active = S.mode === 'practice' || (S.mode === 'exam' && S.exam);
   if (!q || !active) return;
   const k = e.key.toUpperCase();
@@ -733,14 +1016,20 @@ function openExam(x, first) {
   dbRef = null; dirty = false; lastWriteAt = '';
   index(x); SEEN.clear();
   const saved = ls.get('progress', {});
-  Object.assign(S, { answers: saved.answers || {}, flags: saved.flags || {}, exams: saved.exams || [], mode: 'practice', cur: null, draft: {}, revealed: {}, exam: null, lastResult: null });
+  Object.assign(S, { answers: saved.answers || {}, flags: saved.flags || {}, exams: saved.exams || [], mode: 'practice', cur: null, draft: {}, revealed: {}, exam: null, lastResult: null,
+    host: Object.assign({ how: 'count', limit: 0 }, EVENING(), ls.get('host', {}), { live: false, board: false }) });
+  S.host.ids = S.host.ids.filter(id => BY[id]);
   S.set = ls.get('set', 'all'); if (S.set !== 'all' && !BANKS.some(b => b.id === S.set)) S.set = 'all';
   S.filter = ls.get('filter', 'all');
   S.lang = ls.get('lang', 'both'); if (!LANGS[S.lang]) S.lang = 'both';
   const lsel = $('langSel'); lsel.textContent = ''; lsel.hidden = true;
   if (Q.some(q => q.why && q.why.ua)) {
-    Object.entries(LANGS).forEach(([k, label]) => { const o = el('option', null, label); o.value = k; lsel.appendChild(o); });
-    lsel.value = S.lang; lsel.hidden = false;
+    Object.entries(LANGS).forEach(([k, label]) => {
+      const b = el('button', null, label); b.dataset.lang = k;
+      b.onclick = () => { S.lang = k; ls.set('lang', k); render(); };
+      lsel.appendChild(b);
+    });
+    lsel.hidden = false;
   }
   const ex = ls.get('exam', null); if (ex && ex.qids && ex.qids.every(id => BY[id])) { S.exam = ex; S.mode = 'exam'; S.cur = ex.qids.find(id => !(ex.answers[id] || []).length) || ex.qids[0]; }
   if (first) {
@@ -751,7 +1040,7 @@ function openExam(x, first) {
     const hot = window.claude?.hot?.data;
     if (hot && hot.cur && BY[hot.cur]) { S.cur = hot.cur; S.mode = hot.mode || S.mode; S.draft = hot.draft || {}; }
   }
-  setTopH(); render();
+  setTopH(); render(); renderAudience();
   if (!ticking) { setInterval(tick, 500); ticking = true; }
   connect();
 }
