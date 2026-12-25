@@ -183,7 +183,8 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
 .places{list-style:none;margin:0;padding:0;display:grid;gap:.4em}
 .places li{display:grid;grid-template-columns:minmax(0,1fr) 40% 2em;gap:1em;align-items:center;overflow-wrap:anywhere}
 .places .bar{height:.6em}
-.otext p,.stem p{margin:0}
+.otext p,.stem p,.situ p{margin:0}
+:is(.otext,.stem,.situ) p + p{margin-top:.6em}
 
 @media (max-width:860px){
   .shell{grid-template-columns:1fr}
@@ -440,10 +441,10 @@ function optionList(q, picked, reveal, inExam) {
     b.setAttribute('aria-checked', String(isPicked));
     b.disabled = reveal;
     b.appendChild(el('span', 'l', o.label));
-    const body = el('div'), t = el('p', 'otext', o.text);
+    const body = el('div'), t = prose(o.text, el('div', 'otext'));
     if (reveal) {
-      if (isKey) t.appendChild(el('span', 'tag', '✓ correct'));
-      else if (isPicked) t.appendChild(el('span', 'tag', '✗ your pick'));
+      if (isKey) t.lastChild.appendChild(el('span', 'tag', '✓ correct'));
+      else if (isPicked) t.lastChild.appendChild(el('span', 'tag', '✗ your pick'));
     }
     body.appendChild(t);
     if (reveal && q.analysis && q.analysis[o.label]) body.appendChild(bi(q.analysis[o.label], 'oan prose'));
@@ -474,7 +475,7 @@ function renderQuestion(q, inExam) {
   const v = $('view'); v.textContent = '';
   const reveal = !inExam && !!S.revealed[q.id];
   const picked = inExam ? (S.exam.answers[q.id] || []) : (reveal ? (S.answers[q.id] || {}).picked || [] : (S.draft[q.id] || []));
-  add(v, chips(q, inExam), scenarioBox(q), q.situation ? el('p', 'situ', q.situation) : null, el('p', 'stem', q.text));
+  add(v, chips(q, inExam), scenarioBox(q), q.situation ? prose(q.situation, el('div', 'situ')) : null, prose(q.text, el('div', 'stem')));
   if (keys(q).length > 1) v.appendChild(el('p', 'ask-hint', 'Choose ' + keys(q).length + '.'));
   v.appendChild(optionList(q, picked, reveal, inExam));
   if (reveal) {
