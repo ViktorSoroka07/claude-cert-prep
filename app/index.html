@@ -144,25 +144,47 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
 .hosting .memo{max-width:1320px}
 .hosting .main{padding-top:14px}
 .host-bar,.aud-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;margin-bottom:10px}
-.pick-head,.host-bar + .panel{margin-top:14px}
 .host-bar .aud-bar,.host-bar .host-bar{margin:0}
-.aud-bar .warn{color:var(--flag);font-weight:600}
+.aud-bar .warn,.record .warn{color:var(--flag);font-weight:600}
 .host-bar b{font-size:17px;font-variant-numeric:tabular-nums}
-.host-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px 36px;align-items:start}
-.host-cols .verdict{margin:0;padding:8px 16px}
-.host-cols .why{margin:14px 0}
-.host-bar select,.host-bar .timer,.host-bar .secondary{height:38px;min-height:38px}
-.host-bar .timer{min-width:96px}
+.live-bar{position:sticky;top:var(--top-h,61px);z-index:10;background:var(--bg);padding:10px 0;margin:-14px 0 8px;border-bottom:1px solid var(--line)}
+.live-bar .primary{flex:none;height:38px;padding:0 16px}
+.live-bar .chip{display:inline-flex;gap:7px;align-items:center;font-size:14px;padding:5px 12px}
+.host-bar select,.host-bar .timer,.host-bar .secondary,.top .secondary{height:38px;min-height:38px}
+.clock-set{display:inline-flex;gap:8px;align-items:center}
+.clock-set .timer{min-width:84px}
+.menu{position:relative;margin-left:auto}
+.menu summary{display:inline-flex;gap:8px;align-items:center;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{color:var(--muted)}
+.menu-body{position:absolute;right:0;top:calc(100% + 6px);width:min(330px,calc(100vw - 32px));display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 28px rgba(10,15,30,.18)}
+.row-set{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.host-cols{display:grid;gap:22px 40px;align-items:start}
+.host-q .stem{font-size:17px;line-height:1.5;margin-bottom:14px}
+.host-q .scen{padding:9px 14px;margin-bottom:12px}
+.host-q .scen p{font-size:15px;line-height:1.5;margin-top:6px}
+.host-q .opts{gap:8px}
+.host-q li.opt{padding:8px 12px}
+.only-you{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.host-cols .verdict{margin:12px 0;padding:8px 16px}
+.verdict.soon{border:1px solid var(--line);background:var(--surface)}
+.host-cols .why{margin:16px 0}
+.reason h2{display:flex;gap:10px;align-items:center}
+.reason .l{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);background:var(--sunk)}
+.reason .line{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500}
+.record{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 16px;margin-bottom:12px}
+.record summary{cursor:pointer;font-weight:600;font-size:14px;padding:10px 0}
+.record .seg,.record .keynote,.record .meta{margin-bottom:12px}
 .opts li.opt{cursor:default;grid-template-columns:34px 1fr auto}
-.opts li.opt .oan{grid-column:2/-1;margin:0}
 .votes{min-width:1.8em;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
-.players button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer}
-.players{display:flex;flex-wrap:wrap;gap:6px 22px;max-height:122px;overflow:auto;padding:3px;margin-bottom:10px}
+.votes:empty{display:none}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:6px 24px;padding:2px 0 12px}
 .players div{display:flex;gap:4px;align-items:center}
-.players b{font-weight:500;font-size:14px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:4px}
+.players b{flex:1;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.players button{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;cursor:pointer}
 .players button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+body:not(.live) #stopHost,.live #examSel,.live #setSel,.live #sub,.live #modes{display:none}
 .names{display:block;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 12px;margin:12px 0 6px}
-.pick-head{position:sticky;top:var(--top-h,61px);z-index:10}
 .picks{list-style:none;margin:0;padding:0}
 .picks label{display:grid;grid-template-columns:20px 26px 1fr;gap:10px;padding:10px 8px;border-top:1px solid var(--line);cursor:pointer}
 .picks label:hover{background:var(--sunk)}
@@ -200,10 +222,11 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
   .top-in{padding:10px 14px;gap:8px}
   .actions{left:0}
   .hint{display:none}
-  .pick-head{top:0}
+  .live-bar{top:0}
   .row{grid-template-columns:minmax(0,1fr) 110px}
 }
 @media (min-width:861px){#railBtn{display:none}}
+@media (min-width:960px){.host-cols{grid-template-columns:1fr 1fr}.host-q.hold{position:sticky}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -216,7 +239,8 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
   <select id="setSel" aria-label="Question set"></select>
   <span class="ctl" id="langCtl" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><select id="langSel" aria-label="Explanation language"></select></span>
   <span class="ctl"><svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg><select id="themeSel" aria-label="Theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></span>
-  <div class="seg" role="group" aria-label="Mode">
+  <button class="secondary" id="stopHost">Stop hosting</button>
+  <div class="seg" id="modes" role="group" aria-label="Mode">
     <button data-mode="practice">Practice</button><button data-mode="exam">Exam</button><button data-mode="stats">Results</button><button data-mode="host">Host</button>
   </div>
 </div></header>
@@ -251,7 +275,13 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
 {
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-const add = (parent, ...kids) => { kids.flat().forEach(k => k && parent.appendChild(k)); return parent; };
+const icon = d => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');
+  Object.entries({ width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }).forEach(([k, v]) => s.setAttribute(k, v));
+  p.setAttribute('d', d); s.appendChild(p);
+  return s;
+};
+const add = (parent, ...kids) => { kids.flat(2).forEach(k => k && parent.appendChild(k)); return parent; };
 const keys = q => Array.isArray(q.answer) ? q.answer : [q.answer];
 const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 const pct = (c, t) => t ? Math.round(c / t * 100) : 0;
@@ -368,7 +398,9 @@ async function connect() {
 
 // ---------- top bar, rail ----------
 function renderTop() {
-  $('brand').textContent = EXAM.code + ' practice';
+  const live = S.mode === 'host' && S.host.live;
+  document.body.classList.toggle('live', live);
+  $('brand').textContent = live ? 'Hosting ' + EXAM.code : EXAM.code + ' practice';
   const p = pool(), done = p.filter(q => S.answers[q.id]), ok = done.filter(q => S.answers[q.id].ok);
   $('sub').textContent = done.length + ' of ' + p.length + ' answered · ' + pct(ok.length, done.length) + '% correct';
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
@@ -381,7 +413,7 @@ function renderTop() {
     BANKS.forEach(b => { const o = el('option', null, b.title + ' (' + b.questions.length + ')'); o.value = b.id; sel.appendChild(o); });
   }
   sel.value = S.set;
-  sel.disabled = S.mode === 'host' ? S.host.live : !!S.exam;
+  sel.disabled = S.mode !== 'host' && !!S.exam;
 }
 function renderRail() {
   const ul = $('qlist'); ul.textContent = '';
@@ -774,24 +806,28 @@ const doneIds = () => Object.keys(S.host.done).filter(id => BY[id] && (S.host.sh
 const standings = () => S.host.names.map(name => ({ name, points: doneIds().filter(id => sameSet(picksOf(id, name), keys(BY[id]))).length })).sort((a, b) => b.points - a.points);
 const boardTitle = () => { const n = doneIds().length; return 'Standings after ' + n + (n === 1 ? ' question' : ' questions'); };
 const places = () => add(el('ol', 'places'), standings().map(s => add(el('li'), el('span', null, s.name), share(s.points, doneIds().length), el('b', null, s.points))));
-function answerEntry(q) {
-  const h = S.host, named = h.how === 'names', nums = {}, line = el('span'), board = el('button', 'secondary'), taps = [];
+const picksOpen = { asking: false, shown: false };
+function picksPanel(q) {
+  const h = S.host, named = h.how === 'names', at = h.shown ? 'shown' : 'asking', nums = {}, steps = {}, line = el('span'), board = el('button', 'secondary'), taps = [];
+  const panel = el('details', 'record'), sum = el('summary'), standing = add(el('div', 'host-bar'), line, board);
+  panel.open = picksOpen[at]; panel.ontoggle = () => { picksOpen[at] = panel.open; };
   const sync = () => {
-    q.options.forEach(o => { nums[o.label].textContent = votes(q, o.label); });
+    const tally = q.options.map(o => [o.label, votes(q, o.label)]), any = tally.some(([, n]) => n);
+    tally.forEach(([L, n]) => { nums[L].textContent = h.shown && any ? n : ''; if (steps[L]) steps[L].textContent = n; });
     taps.forEach(([b, name, L]) => b.setAttribute('aria-pressed', String(picksOf(q.id, name).includes(L))));
+    sum.textContent = h.shown ? 'Picks: ' + (any ? tally.map(([L, n]) => L + ' ' + n).join(' · ') : 'none recorded')
+      : named ? 'Record picks · ' + h.names.filter(n => picksOf(q.id, n).length).length + ' of ' + h.names.length
+        : 'Count hands · ' + tally.reduce((s, [, n]) => s + n, 0) + ' so far';
+    standing.hidden = !named || !doneIds().length;
     line.textContent = boardTitle() + ': ' + standings().map(s => s.name + ' ' + s.points).join(', ');
     board.textContent = h.board ? 'Back to the question' : 'Show the standings to everyone';
   };
   const changed = () => { saveHost(); sync(); renderAudience(); };
   const tool = (label, text, run) => { const b = el('button', null, text); b.setAttribute('aria-label', label); b.onclick = () => { run(); changed(); }; return b; };
   const count = (L, by) => () => { const c = h.counts[q.id] = h.counts[q.id] || {}; c[L] = Math.max(0, (c[L] || 0) + by); };
-  q.options.forEach(o => { nums[o.label] = el('span', 'votes'); });
-  if (!named) {
-    const rows = q.options.map(({ label: L }) => add(el('div'), el('b', null, L), tool('One fewer for ' + L, '−', count(L, -1)), nums[L], tool('One more for ' + L, '+', count(L, 1))));
-    return { strip: add(el('div', 'players'), rows), nums: {}, sync };
-  }
   board.onclick = () => { h.board = !h.board; changed(); };
-  const rows = h.names.map(name => {
+  q.options.forEach(o => { nums[o.label] = el('span', 'votes'); });
+  const rows = named ? h.names.map(name => {
     const row = add(el('div'), el('b', null, name)); row.setAttribute('role', 'group'); row.setAttribute('aria-label', name); row.title = name;
     q.options.forEach(({ label: L }) => {
       const b = tool(name + ' picked ' + L, L, () => {
@@ -801,10 +837,10 @@ function answerEntry(q) {
       taps.push([b, name, L]); row.appendChild(b);
     });
     return row;
-  });
-  const strip = !rows.length ? el('p', 'note', 'No players yet. Add their names under “Change the questions”.')
-    : add(el('div'), add(el('div', 'players'), rows), add(el('div', 'host-bar'), line, board));
-  return { strip, nums, sync };
+  }) : q.options.map(({ label: L }) => add(el('div'), el('b', null, L), tool('One fewer for ' + L, '−', count(L, -1)), steps[L] = el('span', 'votes'), tool('One more for ' + L, '+', count(L, 1))));
+  add(panel, sum, rows.length ? add(el('div', 'players'), rows) : el('p', 'note', 'No players yet. Stop hosting and add their names under “Answers”.'), standing);
+  sync();
+  return { panel, nums };
 }
 
 let countdown = { left: 0, end: 0 };
@@ -820,36 +856,43 @@ function renderClock() {
   if ($('clockGo')) { $('clockGo').textContent = countdown.end ? 'Pause' : 'Start'; $('clockGo').disabled = !left || S.host.shown; }
 }
 function clockTools() {
-  const h = S.host, sel = el('select'); sel.setAttribute('aria-label', 'Time per question');
-  [[0, 'No timer'], [30, '30 s'], [60, '60 s'], [90, '90 s'], [120, '2 min']].forEach(([s, label]) => { const o = el('option', null, label); o.value = s; sel.appendChild(o); });
-  sel.value = h.limit;
-  sel.onchange = () => { h.limit = +sel.value; saveHost(); resetClock(); renderHost(); };
-  if (!h.limit) return [sel];
-  const face = el('span', 'timer'), run = el('button', 'secondary'), again = el('button', 'secondary', 'Reset');
+  if (!S.host.limit) return null;
+  const face = el('span', 'timer'), run = el('button', 'secondary');
   face.id = 'hostClock'; run.id = 'clockGo';
   run.onclick = () => { if (countdown.end) pauseClock(); else countdown.end = Date.now() + countdown.left; renderClock(); };
-  again.onclick = () => { resetClock(); renderClock(); };
-  return [sel, face, run, again];
+  return add(el('span', 'clock-set'), face, run);
 }
 function renderAudBar() {
   const box = $('audBar'); if (!box) return;
+  const h = S.host, d = audDoc();
   box.textContent = '';
-  const d = audDoc();
-  if (d) {
-    box.appendChild(cutOff(d) ? el('span', 'warn', 'The bottom of the audience window is cut off. Make that window larger, or scroll it.') : el('span', 'chip good', 'Audience window open'));
+  if (!d) {
+    const [text, label] = AUD_NOTES[audNote], b = el('button', 'secondary', label);
+    b.onclick = openAudience;
+    add(box, el('span', 'warn', text), b);
     return;
   }
-  const [text, label] = AUD_NOTES[audNote], b = el('button', 'secondary', label);
-  b.onclick = openAudience;
-  add(box, el('span', audNote === 'new' ? 'note' : 'warn', text), b);
+  const sees = !h.live ? 'a waiting screen' : h.board ? 'the standings' : h.shown ? 'the answer' : 'the question';
+  add(box, cutOff(d) ? el('span', 'warn', 'The bottom of the audience window is cut off. Make that window larger, or scroll it.') : add(el('span', 'chip good'), icon('M4 5h16v11H4zM9 20h6M12 16v4'), el('span', null, 'Audience sees ' + sees)));
+  if (h.board) { const b = el('button', 'secondary', 'Back to the question'); b.onclick = () => { h.board = false; renderHost(); }; box.appendChild(b); }
 }
 function audBar() {
-  const box = el('div', 'aud-bar'), look = el('select'); box.id = 'audBar'; box.setAttribute('role', 'status');
-  look.setAttribute('aria-label', 'Audience window theme');
-  [['light', 'Audience sees light'], ['dark', 'Audience sees dark']].forEach(([k, label]) => { const o = el('option', null, label); o.value = k; look.appendChild(o); });
-  look.value = S.host.look;
-  look.onchange = () => { S.host.look = look.value; saveHost(); renderAudience(); };
-  return add(el('div', 'host-bar'), box, look);
+  const box = el('div', 'aud-bar'); box.id = 'audBar'; box.setAttribute('role', 'status');
+  return box;
+}
+function choice(label, options, value, run) {
+  const row = el('label', 'row-set'), sel = el('select');
+  options.forEach(([k, text]) => { const o = el('option', null, text); o.value = k; sel.appendChild(o); });
+  sel.value = value; sel.onchange = () => run(sel.value);
+  return add(row, el('span', null, label), sel);
+}
+function settingsMenu(...extra) {
+  const h = S.host, menu = el('details', 'menu'), again = el('button', 'secondary', 'Reset the clock');
+  again.onclick = () => { resetClock(); renderClock(); };
+  return add(menu, add(el('summary', 'secondary'), icon('M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5'), el('span', null, 'Settings')), add(el('div', 'menu-body'),
+    choice('Time per question', [[0, 'No timer'], [30, '30 s'], [60, '60 s'], [90, '90 s'], [120, '2 min']], h.limit, s => { h.limit = +s; saveHost(); resetClock(); renderHost(); }),
+    h.live && h.limit ? again : null,
+    choice('Audience window theme', [['light', 'Light'], ['dark', 'Dark']], h.look, look => { h.look = look; saveHost(); renderAudience(); }), extra));
 }
 function saveHost() { const { live, board, ...kept } = S.host; ls.set('host', kept); }
 // The names only this list has, by the two shared names around them: a pair is a correction only where nobody came or went.
@@ -858,8 +901,12 @@ const gaps = (names, others) => {
   [...names, ''].forEach(n => { if (n && !others.includes(n)) run.push(n); else { found[last + ',' + n] = run; last = n; run = []; } });
   return found;
 };
+let answersOpen = false;
 function answersPanel() {
-  const h = S.host, panel = add(el('section', 'panel'), el('h2', null, 'How answers come in')), seg = el('div', 'seg');
+  const h = S.host, panel = el('details', 'record'), sum = el('summary'), seg = el('div', 'seg');
+  const title = () => { sum.textContent = 'Answers: ' + (h.how === 'names' ? h.names.length + (h.names.length === 1 ? ' named player' : ' named players') : 'show of hands'); };
+  panel.open = answersOpen; panel.ontoggle = () => { answersOpen = panel.open; };
+  title(); panel.appendChild(sum);
   seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'How answers come in');
   [['count', 'Show of hands'], ['names', 'Named players']].forEach(([k, label]) => {
     const b = el('button', null, label); b.setAttribute('aria-pressed', String(h.how === k));
@@ -881,7 +928,7 @@ function answersPanel() {
     const taken = [...fixed.values()];
     h.picks = Object.fromEntries(Object.entries(before.picks).map(([id, by]) =>
       [id, Object.fromEntries(Object.entries(by).filter(([n]) => !taken.includes(n)).map(([n, L]) => [fixed.get(n) || n, L]))]));
-    saveHost(); say();
+    saveHost(); say(); title();
   };
   say();
   return add(panel, inp, msg);
@@ -913,30 +960,37 @@ function renderHostPick(v) {
     add(body, el('small', null, q.id + (DOMAIN[q.domain] ? ' · D' + q.domain + ' ' + DOMAIN[q.domain].name : '')), el('span', 'start', q.text));
     ul.appendChild(add(el('li'), add(el('label'), box, n, body)));
   });
-  const row = add(el('div', 'btnrow'), start, fresh);
-  start.style.height = '44px';
-  add(v, audBar(), answersPanel(), add(el('section', 'panel pick-head'), el('h2', null, 'Choose the questions to host'),
-    add(el('div', 'host-bar'), count, el('span', 'note', 'Asked in the order you tick them. The evening is saved on this device.')), row), p.length ? ul : el('p', 'empty', 'No questions in this set.'));
+  add(v, add(el('div', 'host-bar live-bar'), count, start, audBar(), settingsMenu(fresh)), answersPanel(),
+    el('p', 'note', 'Tick the questions in the order you will ask them. The evening is saved on this device.'), p.length ? ul : el('p', 'empty', 'No questions in this set.'));
   sync();
 }
+const KEY_STATE = { confirmed: 'Key checked against docs', corrected: 'Key corrected', ambiguous: 'Key disputed', 'confirmed-rationale-wrong': 'Explanation has an error' };
+// Left is what the audience sees, right is only the host's: the two must not mix, or the host cannot tell what is already public.
 function renderHostQuestion(v, q) {
-  const h = S.host, i = h.ids.indexOf(q.id), back = el('button', 'linkish', 'Change the questions');
-  back.onclick = () => { h.live = false; render(); window.scrollTo(0, 0); };
-  const meta = chips(q);
-  if (!q.keyStatus || q.keyStatus === 'unverified') meta.appendChild(el('span', 'chip warn', 'Key not checked against docs'));
-  const noUa = !(q.why && q.why.ua), missing = [noUa && 'Ukrainian text', !en(q.concept) && 'key concept'].filter(Boolean);
-  if (missing.length) meta.appendChild(el('span', null, 'This question has no ' + missing.join(' and no ') + (noUa ? '; the notes are in English.' : '.')));
-  const entry = answerEntry(q), options = q.options.map(o => {
-    const reason = (q.analysis || {})[o.label];
-    return add(card(o, keys(q).includes(o.label)), entry.nums[o.label], reason ? bi(reason, 'oan prose') : null);
-  });
-  add(v, add(el('div', 'host-bar'), el('b', null, (i + 1) + ' of ' + h.ids.length), back, clockTools(), audBar()), entry.strip, meta,
-    add(el('div', 'host-cols'),
-      add(el('div'), asked(q), add(el('ul', 'opts'), options)),
-      add(el('div'), el('div', 'verdict ok', 'Answer: ' + keys(q).join(' and ')), notes(q, ['why', 'whyNot', 'concept', 'readingTip', 'aside']), keyNoteBox(q))));
-  entry.sync();
-  $('prev').disabled = i <= 0; $('next').disabled = i >= h.ids.length - 1;
-  $('go').disabled = h.shown; $('go').textContent = h.shown ? 'Answer revealed' : 'Reveal answer';
+  const h = S.host, i = h.ids.indexOf(q.id), before = BY[h.ids[i - 1]], last = i >= h.ids.length - 1;
+  const { panel, nums } = picksPanel(q), left = add(el('div', 'host-q'), asked(q), add(el('ul', 'opts'),
+    q.options.map(o => add(card(o, h.shown && keys(q).includes(o.label)), nums[o.label]))));
+  const scene = left.querySelector('.scen');
+  if (scene) { scene.open = !before || before.scenario !== q.scenario; scene.ontoggle = holdQuestion; }
+  const reasons = q.options.filter(o => en((q.analysis || {})[o.label])).map(o => add(el('section', 'why reason'),
+    add(el('h2'), el('span', 'l', o.label), el('span', 'line', o.text.replaceAll('`', ''))), bi(q.analysis[o.label])));
+  const about = add(el('details', 'record'), el('summary', q.keyStatus === 'confirmed' ? null : 'warn', KEY_STATE[q.keyStatus] || 'Key not checked against docs'), chips(q, true), keyNoteBox(q));
+  about.open = !!en(q.keyNote) && q.keyStatus !== 'confirmed';
+  add(v, add(el('div', 'host-bar live-bar'), el('b', null, (i + 1) + ' of ' + h.ids.length), clockTools(), audBar(), settingsMenu()),
+    add(el('div', 'host-cols'), left, add(el('div'), el('p', 'only-you', 'Only you see this'), panel,
+      el('div', 'verdict ' + (h.shown ? 'ok' : 'soon'), 'Answer: ' + keys(q).join(' and ')),
+      q.why && !q.why.ua && S.lang !== 'en' ? el('p', 'note', 'This question has no Ukrainian text; the notes are in English.') : null,
+      notes(q, ['why']), reasons, notes(q, ['whyNot', 'concept', 'readingTip', 'aside']), about)));
+  $('prev').disabled = i <= 0; $('next').disabled = last;
+  $('go').disabled = h.shown && last; $('go').textContent = !h.shown ? 'Reveal answer' : last ? 'That was the last question' : 'Next question';
+  holdQuestion();
+}
+// The question stays put while the notes scroll, but only when it fits: a taller one would hide its own last options.
+function holdQuestion() {
+  const left = document.querySelector('.host-q'); if (!left) return;
+  const top = document.querySelector('.top').offsetHeight + document.querySelector('.live-bar').offsetHeight + 14;
+  left.style.top = top + 'px';
+  left.classList.toggle('hold', left.offsetHeight < innerHeight - top - $('actions').offsetHeight);
 }
 function renderHost() {
   const v = $('view'); v.textContent = '';
@@ -945,15 +999,19 @@ function renderHost() {
 }
 function hostStep(delta) {
   const h = S.host, id = h.ids[h.ids.indexOf(h.cur) + delta]; if (!id) return;
-  h.cur = id; h.shown = h.board = false; resetClock(); saveHost();
+  h.cur = id; h.shown = h.board = picksOpen.shown = false; resetClock(); saveHost();
   renderHost(); window.scrollTo(0, 0);
   if (audDoc()) aud.scrollTo(0, 0);
 }
 function hostReveal() {
   const h = S.host;
-  h.shown = h.done[h.cur] = true; h.board = false;
+  h.shown = h.done[h.cur] = true; h.board = picksOpen.shown = false;
   pauseClock(); saveHost(); renderHost();
 }
+const closeMenus = inside => document.querySelectorAll('.menu[open]').forEach(m => { if (!m.contains(inside)) m.open = false; });
+document.addEventListener('click', e => closeMenus(e.target));
+// A dropdown keeps the keyboard after a choice, and R or an arrow would then go to it instead of the quiz.
+document.addEventListener('change', e => { if (S.mode === 'host' && S.host.live && e.target.tagName === 'SELECT') e.target.blur(); });
 addEventListener('pagehide', () => { if (aud) aud.close(); });
 
 // ---------- navigation and wiring ----------
@@ -992,10 +1050,11 @@ function renderView() {
   if (!inExam && S.answers[S.cur] && S.revealed[S.cur] === undefined) S.revealed[S.cur] = true;
   renderQuestion(BY[S.cur], inExam);
 }
-function render() { renderTop(); renderRail(); renderView(); }
+function render() { renderTop(); setTopH(); renderRail(); renderView(); }
 
-$('go').onclick = () => {
-  if (S.mode === 'host') return hostReveal();
+$('go').onclick = e => {
+  // The button turns from Reveal into Next, so the second half of a double click must not skip the answer.
+  if (S.mode === 'host') { if (e.detail < 2) { if (S.host.shown) step(1); else hostReveal(); } return; }
   const q = BY[S.cur]; if (!q) return;
   if (S.mode === 'exam' && S.exam) { const list = S.exam.qids; if (list.indexOf(q.id) >= list.length - 1) finishExam(); else step(1); return; }
   if (S.revealed[q.id]) { step(1); return; }
@@ -1023,11 +1082,13 @@ const closeRail = () => { $('rail').classList.remove('open'); $('railBtn').setAt
 $('railBtn').onclick = e => { e.stopPropagation(); const open = $('rail').classList.toggle('open'); $('railBtn').setAttribute('aria-expanded', String(open)); };
 document.addEventListener('click', e => { if ($('rail').classList.contains('open') && !$('rail').contains(e.target)) closeRail(); });
 const setTopH = () => document.documentElement.style.setProperty('--top-h', document.querySelector('.top').offsetHeight + 'px');
-window.addEventListener('resize', setTopH);
+window.addEventListener('resize', () => { setTopH(); holdQuestion(); });
+$('stopHost').onclick = () => { S.host.live = false; render(); window.scrollTo(0, 0); };
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
   if (S.mode === 'host') {
     if (!S.host.live || e.repeat) return;
+    if (e.key === 'Escape') closeMenus();
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
     else if (e.code === 'KeyR') hostReveal();
@@ -1086,7 +1147,7 @@ function openExam(x, first) {
     const hot = window.claude?.hot?.data;
     if (hot && hot.cur && BY[hot.cur]) { S.cur = hot.cur; S.mode = hot.mode || S.mode; S.draft = hot.draft || {}; }
   }
-  setTopH(); render(); renderAudience();
+  render(); renderAudience();
   if (!ticking) { setInterval(tick, 500); ticking = true; }
   connect();
 }
