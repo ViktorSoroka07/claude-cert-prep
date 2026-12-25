@@ -2,7 +2,7 @@
 dist/
 
 # Banks parsed from material without a licence that allows redistribution.
-# They stay on this machine; see README "Known limits of the sources".
+# They stay on this machine; see README "Sets".
 local/
 
 __pycache__/

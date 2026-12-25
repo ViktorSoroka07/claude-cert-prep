@@ -1,0 +1,46 @@
+<svg width="100%" viewBox="0 0 960 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The eight stages of add-quiz-source. 1 Source: PDF, screenshots, text or a saved page. 2 Extract: parser code or careful transcription. 3 Validate: the build checks the format. 4 Measure: answer length and spread of letters. 5 Fix: check answers against docs and rework options. 6 Tag: link each question to an exam topic. 7 Practise on the page. 8 Feedback: your weak topics become new questions, which go back to stage 2">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="314" rx="14" fill="#F7F6F3" stroke="#E2E0DB" stroke-width="1"/>
+<text x="26" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#8B877F" text-anchor="start" dominant-baseline="central">FROM RAW MATERIAL TO QUESTIONS WORTH PRACTISING ON</text>
+<rect x="26" y="62" width="200" height="82" rx="8" fill="#ECEEF2" stroke="#6B7280" stroke-width="0.6"/>
+<text x="126" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#3A414D" text-anchor="middle" dominant-baseline="central">1 &#183; Source</text>
+<text x="126" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#5B6472" text-anchor="middle" dominant-baseline="central">PDF, screenshots,</text>
+<text x="126" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#5B6472" text-anchor="middle" dominant-baseline="central">text, a saved page</text>
+<rect x="262" y="62" width="200" height="82" rx="8" fill="#E2F0ED" stroke="#2F7A6F" stroke-width="0.6"/>
+<text x="362" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#1C5A51" text-anchor="middle" dominant-baseline="central">2 &#183; Extract</text>
+<text x="362" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">parser code, or careful</text>
+<text x="362" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">transcription</text>
+<rect x="498" y="62" width="200" height="82" rx="8" fill="#E2F0ED" stroke="#2F7A6F" stroke-width="0.6"/>
+<text x="598" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#1C5A51" text-anchor="middle" dominant-baseline="central">3 &#183; Validate</text>
+<text x="598" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">the build checks</text>
+<text x="598" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">the format</text>
+<rect x="734" y="62" width="200" height="82" rx="8" fill="#E2F0ED" stroke="#2F7A6F" stroke-width="0.6"/>
+<text x="834" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#1C5A51" text-anchor="middle" dominant-baseline="central">4 &#183; Measure</text>
+<text x="834" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">answer length,</text>
+<text x="834" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">spread of letters</text>
+<rect x="734" y="208" width="200" height="82" rx="8" fill="#E2F0ED" stroke="#2F7A6F" stroke-width="0.6"/>
+<text x="834" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#1C5A51" text-anchor="middle" dominant-baseline="central">5 &#183; Fix</text>
+<text x="834" y="252" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">check answers against docs,</text>
+<text x="834" y="269" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">rework options</text>
+<rect x="498" y="208" width="200" height="82" rx="8" fill="#E2F0ED" stroke="#2F7A6F" stroke-width="0.6"/>
+<text x="598" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#1C5A51" text-anchor="middle" dominant-baseline="central">6 &#183; Tag</text>
+<text x="598" y="252" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">link each question</text>
+<text x="598" y="269" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#2F7A6F" text-anchor="middle" dominant-baseline="central">to an exam topic</text>
+<rect x="262" y="208" width="200" height="82" rx="8" fill="#FBEFDC" stroke="#B47B2B" stroke-width="0.6"/>
+<text x="362" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#8A5A1D" text-anchor="middle" dominant-baseline="central">7 &#183; Practise</text>
+<text x="362" y="252" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#8A5A1D" text-anchor="middle" dominant-baseline="central">the page</text>
+<rect x="26" y="208" width="200" height="82" rx="8" fill="#FBEFDC" stroke="#B47B2B" stroke-width="0.6"/>
+<text x="126" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#8A5A1D" text-anchor="middle" dominant-baseline="central">8 &#183; Feedback</text>
+<text x="126" y="252" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#8A5A1D" text-anchor="middle" dominant-baseline="central">your weak topics</text>
+<path d="M230 103 L254 103" fill="none" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M258 249 L234 249" fill="none" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M466 103 L490 103" fill="none" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M494 249 L470 249" fill="none" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M702 103 L726 103" fill="none" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M730 249 L706 249" fill="none" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M834 148 L834 200" fill="none" stroke="#9AA0A8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M126 204 L126 178 L362 178 L362 152" fill="none" stroke="#9AA0A8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<text x="376" y="178" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#807C74" text-anchor="start" dominant-baseline="central">weak topics become new questions</text>
+</svg>

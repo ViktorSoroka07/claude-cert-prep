@@ -1,19 +1,49 @@
 # Learning Skills
 
-A Claude Code plugin for learning a topic by practising it. It has two skills:
+[![Code: MIT](https://img.shields.io/badge/code-MIT-2F7A6F.svg)](LICENSE)
 
-- **`study-session`** keeps your place between study sessions, so the next one starts
-  where you stopped and you do not have to explain again what you already know.
+A Claude Code plugin for learning a topic by practising it. Close the session today, say
+"let's continue" next week, and Claude knows what you have already shown, where you
+stumbled and what comes next.
+
+An invented example, shortened:
+
+> **You:** Let's continue.
+>
+> **Claude:** Last time you finished the LEFT JOIN, and one question is still waiting for
+> you: when a customer has no orders, what does the row hold in the order columns?
+>
+> **You:** NULL?
+>
+> **Claude:** Yes. So how would you keep only the customers who never ordered?
+
+Claude can do that because of a short file in your study folder, plain text and yours to
+edit:
+
+```markdown
+## Stumbled on
+- Put a condition on the right table in WHERE after a LEFT JOIN and lost the rows with no
+  match. It belongs in ON.
+
+## Now
+Customers who never ordered. New idea: look for the rows that found no match.
+Waiting for my answer: what does an unmatched row hold in the order columns?
+```
+
+The plugin has two skills:
+
+- **`study-session`** keeps your place between study sessions, so you do not have to
+  explain again what you already know.
 - **`add-quiz-source`** takes a quiz or study material you found (a PDF, screenshots, a
   saved page) and builds practice questions with a page to answer them on.
+
+![Two skills. study-session takes a topic you want to learn, picks up where you stopped and saves your place in progress.md, where the next session starts. add-quiz-source takes a PDF, screenshots or a saved quiz page and builds a practice page; your weak topics become new questions. A stumble that comes back in a study session can become practice questions too](docs/learning-loop.svg)
 
 I built it while preparing for Claude certifications. The approach is mine: what a
 study session has to remember, what makes a question worth practising, how to check it,
 and what to measure. The implementation was made with Claude. Each question says whether
-its answer was checked against documentation or is a judgement, and the known limits are
-listed below.
-
-![A practice question: the stem, each option with the reason it is right or wrong, and the set picker at the top](docs/app.jpg)
+its answer was checked against documentation or is a judgement, and the
+[known limits](#known-limits) are listed below.
 
 ## Install
 
@@ -32,8 +62,7 @@ Then open Claude Code in the folder where your study material should live.
 
 Claude coaches well when asked, but the next session may know nothing about the last one.
 `study-session` keeps a short `progress.md` in your folder: your goal, how you like to be
-taught, what you solved, where you stumbled, and the next step. It is plain text and
-yours to edit.
+taught, what you solved, where you stumbled, and the next step.
 
 It separates what you showed from what you said. An answer or working code counts as
 understood; "yes, I get it" is written down as something you said, so the gap is still
@@ -56,7 +85,15 @@ accepting correct code written in an unusual way. These are a few scripted
 conversations on one model, with small wording fixes to the skill between them, not a
 benchmark.
 
-## Try the included sets
+## Practice questions
+
+![A practice question: the stem, each option with the reason it is right or wrong, and the set picker at the top](docs/app.jpg)
+
+After you answer, the page shows why the answer is right and why each other option is
+wrong. A green "Key checked against docs" chip means the answer was checked against the
+topic's documentation; without it, the answer is the question writer's judgement.
+
+### Try the included sets
 
 The repository carries the Claude certification sets it was first built for, as a
 worked example. In a clone:
@@ -70,17 +107,14 @@ Then open `dist/local.html` in a browser. Nothing to install beyond Python 3.
 - **Exams:** a fresh copy practises CCDV-P (Claude Certified Developer – Professional).
   The page handles CCAR-F (Claude Certified Architect – Foundations, formerly CCA-F) and
   any other exam set up in `banks/`; once more than one has questions, pick it at the top.
-- **Practice:** answer a question, then see the verdict, why the answer is right, and
-  why each other option is wrong. A green "Key checked against docs" chip means the
-  answer was checked against Anthropic's documentation; without it, the answer is the
-  question writer's judgement.
+- **Practice:** one question at a time, with the explanation after each answer.
 - **Exam:** a timed mock drawn by the exam guide's domain weights, with no answers
   until the end.
 - **Results:** percent correct by domain and by task group, and a "Copy summary for
   Claude" button.
 - Where a set has Ukrainian explanations, a switch shows English, Ukrainian or both.
 
-## Weak spots
+### Weak spots
 
 To find out what to study next, ask Claude to read your results (Results → "Copy
 summary for Claude", or the artifact's saved progress) and write questions for your
@@ -102,20 +136,7 @@ or teaches facts that are no longer true. Two examples measured in this repo:
 So every source goes through the same stages, and each stage ends in a command
 that says whether it is done:
 
-```mermaid
-flowchart LR
-  A["Source<br/>PDF, screenshots,<br/>text, a page"] --> B["Extract<br/>parser code, or<br/>careful transcription"]
-  B --> C["Validate<br/>build checks<br/>the format"]
-  C --> D["Measure<br/>answer length,<br/>letter spread"]
-  D --> E["Fix<br/>check answers vs docs,<br/>rework options"]
-  E --> F["Tag<br/>exam task<br/>statements"]
-  F --> G["Practise<br/>the page"]
-  G --> H["Feedback<br/>weak spots"]
-  H -->|new questions| B
-```
-
-*Each box is one stage of the `add-quiz-source` skill; the arrow from Feedback back
-to Extract is how weak spots turn into new questions.*
+![The eight stages of add-quiz-source. 1 Source: PDF, screenshots, text or a saved page. 2 Extract: parser code or careful transcription. 3 Validate: the build checks the format. 4 Measure: answer length and spread of letters. 5 Fix: check answers against docs and rework options. 6 Tag: link each question to an exam topic. 7 Practise on the page. 8 Feedback: your weak topics become new questions, which go back to stage 2](docs/question-stages.svg)
 
 What holds it together:
 
@@ -142,74 +163,7 @@ What holds it together:
 | CCDV-P | Community field guide, reworked | 70 | A LinkedIn field guide with no licence stated; options and explanations rewritten here | no |
 | CCAR-F | Quiz pages | 61 | Pages the author built to host live CCAR-F quizzes; where their questions first came from is not recorded; options and explanations reworked here. English and Ukrainian | no |
 
-## For maintainers
-
-### Where things are
-
-| Path | What |
-|---|---|
-| `banks/<exam>/exam.json` | The blueprint: format, domains, weights, task groups with a one-line focus where the guide gives one, and `bankOrder` |
-| `banks/<exam>/<bank>.json` | A question bank whose licence allows sharing |
-| `banks/<exam>/review.json` | The review overlay: task-group tags and answer-key verdicts, keyed by question id |
-| `local/` | Banks without a redistribution licence. Git-ignored |
-| `local/raw/` | Raw extractions; the build never loads them |
-| `tools/` | The build and validator, parsers, the importer, `shuffle_options.py`, `check_rework.py` |
-| `app/index.html` | The page template |
-| `skills/study-session/` | The study-session skill, one file |
-| `skills/add-quiz-source/` | The question skill, and the brief its rework agents get |
-| `.claude/skills` | A link to `skills/`, so both also load in a clone |
-| `dist/` | Build output, git-ignored |
-
-### Commands
-
-The tools read and write the folder they are run from; in a clone, that is its root.
-
-```bash
-python3 -m unittest discover tools
-python3 tools/build.py
-python3 tools/parse_purcell.py <purcell.pdf> banks/ccdv-p/purcell.json
-python3 tools/parse_field_guide.py <field-guide.pdf> local/raw/field-guide.json
-python3 tools/import_memo.py local/host-memos.json <saved CCA-F quiz pages>.html
-python3 tools/shuffle_options.py <bank.json> --seed 1
-python3 tools/check_rework.py <part.json>
-```
-
-The parsers need `pdftotext` (poppler). The build validates every bank, the local
-ones included, and stops on any problem. It writes `dist/site/` (`index.html` +
-`data.json`, for the artifact) and `dist/local.html` (the same page in one file).
-Both carry every bank it found, `local/` included.
-
-### Bank format
-
-In [the question skill](skills/add-quiz-source/SKILL.md#bank-format), which
-writes it. `tools/bank.py` checks it on every build.
-
-### The review overlay
-
-`review.json` changes a question without touching its bank, so a re-parsed PDF
-keeps the review:
-
-```json
-{"pur-2.3": {"group": "2.1", "domain": 2, "keyStatus": "corrected", "answer": "A",
-             "keyNote": "Why, with the doc URL that settles it."}}
-```
-
-`corrected` with an `answer` swaps the key and keeps the source's key as
-`suppliedKey`, which the page shows. A reworked bank carries its verdicts itself,
-so its questions need no overlay entries.
-
-### Updating the artifact
-
-The author's copy runs as a private Claude artifact (slug
-`215a274f-7385-486a-8c77-2b38eac5f3eb`). After a build, ask Claude to republish
-`dist/site/index.html` and `data.json` to that slug. The page declares the `db`
-capability, so answers and exam results sync to one document per exam,
-`progress/<exam>`. The artifact carries the `local/` sets too, so keep it private.
-
-A bank can also be loaded into one browser without a rebuild: Results → Question
-banks → "Add a bank".
-
-### Known limits
+## Known limits
 
 - **Answer keys** were checked against current docs only where they rest on a
   product fact; the rest are each author's judgement, and the page says which.
@@ -221,12 +175,17 @@ banks → "Add a bank".
   `cache-001` tests prompt-cache invalidation, which the guide lists as out of scope.
 - **The CCAR-F blueprint** follows exam guide v1.0 (July 2026).
 
+## For maintainers
+
+Where things are, the commands, the review overlay and how the artifact is updated:
+[docs/maintaining.md](docs/maintaining.md).
+
 ## Licence
 
 The code, the skills, the page and the gap set are under the [MIT licence](LICENSE):
 copy them, change them, build on them.
 
 The Purcell practice set is not. Its questions, in `banks/ccdv-p/purcell.json` and
-wherever the page shows them (the picture above included), are Matthew Purcell's under
+wherever the page shows them (the screenshot above included), are Matthew Purcell's under
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): credit him, say what
 you changed, and do not use them commercially.
