@@ -41,7 +41,8 @@ def texts(q):
             yield 'en', v
 
 
-d = json.load(open(sys.argv[1]))
+sys.stdout.reconfigure(encoding="utf-8")
+d = json.load(open(sys.argv[1], encoding="utf-8"))
 problems, longest, shortest, n = [], 0, 0, 0
 for q in d['questions']:
     qid = q.get('id', '?')
@@ -66,7 +67,7 @@ for q in d['questions']:
         L = {o['label']: len(o['text']) for o in q['options']}
         longest += L[keys[0]] == max(L.values()); shortest += L[keys[0]] == min(L.values())
 if len(sys.argv) > 2:
-    before = {q['id']: {o['text'] for o in q['options']} for q in json.load(open(sys.argv[2]))['questions']}
+    before = {q['id']: {o['text'] for o in q['options']} for q in json.load(open(sys.argv[2], encoding="utf-8"))['questions']}
     for q in d['questions']:
         if q.get('id') not in before or 'options' not in q: continue
         old, new = before[q['id']], {o['text'] for o in q['options']}

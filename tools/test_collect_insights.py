@@ -33,7 +33,7 @@ class CollectInsights(unittest.TestCase):
     def add_session(self, name, *rows):
         path = self.projects / f"{name}.jsonl"
         path.parent.mkdir(exist_ok=True)
-        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         written = datetime.fromisoformat(NOW).timestamp()
         os.utime(path, (written, written))
 
@@ -66,7 +66,7 @@ class CollectInsights(unittest.TestCase):
     def test_leaves_out_a_lesson_a_saved_digest_already_showed(self):
         self.add_session("a", row("Rest the dough."), row("Weigh the flour."))
         lesson = re.search(r"\[(\w+)\][^\n]*\nRest the dough", self.collect().stdout).group(1)
-        (self.digests / "2026-03-03.md").write_text(f"## 1. Rest\n<!-- lesson {lesson} -->\n")
+        (self.digests / "2026-03-03.md").write_text(f"## 1. Rest\n<!-- lesson {lesson} -->\n", encoding="utf-8")
         out = self.collect().stdout
         self.assertNotIn("Rest the dough.", out)
         self.assertIn("Weigh the flour.", out)

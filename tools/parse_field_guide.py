@@ -100,6 +100,7 @@ def parse_key(lines):
 
 
 def main(pdf, dest):
+    sys.stdout.reconfigure(encoding="utf-8")
     raw = pdf_lines(Path(pdf))
     author = next((m.group(1) for m in map(FOOTER.match, raw) if m), "not found in the footer")
     lines = drop(raw, NOISE)
@@ -133,7 +134,7 @@ def main(pdf, dest):
         "scenarios": scenarios,
         "questions": questions,
     }
-    Path(dest).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n")
+    Path(dest).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(questions)} questions, {len(scenarios)} scenarios -> {dest}")
 
 
