@@ -111,7 +111,7 @@ topic's documentation; without it, the answer is the question writer's judgement
 
 The same page runs a live quiz: you see the answers, and the window you share does not.
 
-![Host mode. Left, the host's page: which option each player picked, the standings, the answer and its explanation in English and Ukrainian. Right, the window shared with the players after the reveal: the question, the correct option marked, and how many picked each option](docs/host.jpg)
+![Host mode. Left, the host's page: a bar that says what the audience sees, the question as they see it, and beside it the answer, a reason for each option in English and Ukrainian, and the picks folded into one line. Right, the window shared with the players after the reveal: the question, the correct option marked, and how many picked each option](docs/host.jpg)
 
 ### Try the included sets
 
@@ -137,7 +137,7 @@ Then open `dist/local.html` in a browser. Nothing to install beyond Python 3.
   hands or keep score by name, with a timer if you want one. That window is light until
   you make it dark, whatever your own page looks like. Open the page as a file for this:
   claude.ai may refuse the second window.
-- Where a set has Ukrainian explanations, a switch shows English, Ukrainian or both.
+- Where a set has Ukrainian explanations, a menu at the top shows English, Ukrainian or both.
 - The page is light or dark as your computer is, or as you set it at the top.
 
 ### Weak spots
