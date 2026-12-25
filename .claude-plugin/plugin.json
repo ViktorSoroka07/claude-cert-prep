@@ -2,7 +2,7 @@
   "name": "learning-skills",
   "displayName": "Learning Skills",
   "description": "Study over many sessions without explaining again what you know, turn any quiz or study material into checked practice questions to answer alone or host as a live quiz, and be reminded of lessons from your own work.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": { "name": "Viktor Soroka" },
   "repository": "https://github.com/ViktorSoroka07/learning-skills",
   "license": "MIT",
