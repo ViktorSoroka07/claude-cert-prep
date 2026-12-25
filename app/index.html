@@ -167,6 +167,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
 .host-q li.opt{padding:8px 12px}
 .only-you{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
 .host-cols .verdict{margin:12px 0;padding:8px 16px}
+.host-cols .verdict{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
 .verdict.soon{border:1px solid var(--line);background:var(--surface)}
 .host-cols .why{margin:16px 0}
 .reason h2{display:flex;gap:10px;align-items:center}
@@ -825,7 +826,7 @@ function picksPanel(q) {
   const changed = () => { saveHost(); sync(); renderAudience(); };
   const tool = (label, text, run) => { const b = el('button', null, text); b.setAttribute('aria-label', label); b.onclick = () => { run(); changed(); }; return b; };
   const count = (L, by) => () => { const c = h.counts[q.id] = h.counts[q.id] || {}; c[L] = Math.max(0, (c[L] || 0) + by); };
-  board.onclick = () => { h.board = !h.board; changed(); };
+  board.onclick = () => { h.board = !h.board; renderHost(); };
   q.options.forEach(o => { nums[o.label] = el('span', 'votes'); });
   const rows = named ? h.names.map(name => {
     const row = add(el('div'), el('b', null, name)); row.setAttribute('role', 'group'); row.setAttribute('aria-label', name); row.title = name;
@@ -856,7 +857,7 @@ function renderClock() {
   if ($('clockGo')) { $('clockGo').textContent = countdown.end ? 'Pause' : 'Start'; $('clockGo').disabled = !left || S.host.shown; }
 }
 function clockTools() {
-  if (!S.host.limit) return null;
+  if (!S.host.limit || S.host.shown) return null;
   const face = el('span', 'timer'), run = el('button', 'secondary');
   face.id = 'hostClock'; run.id = 'clockGo';
   run.onclick = () => { if (countdown.end) pauseClock(); else countdown.end = Date.now() + countdown.left; renderClock(); };
@@ -944,7 +945,7 @@ function renderHostPick(v) {
     start.textContent = at >= 0 ? 'Continue at ' + (at + 1) + ' of ' + h.ids.length : 'Start hosting';
     start.disabled = !h.ids.length;
   };
-  start.onclick = () => { if (!h.ids.includes(h.cur)) { h.cur = h.ids[0]; h.shown = false; } h.live = true; h.board = false; saveHost(); resetClock(); render(); window.scrollTo(0, 0); };
+  start.onclick = () => { if (!h.ids.includes(h.cur)) { h.cur = h.ids[0]; h.shown = false; } h.live = true; h.board = false; sceneOpen = null; saveHost(); resetClock(); render(); window.scrollTo(0, 0); };
   const fresh = secondTap(el('button', 'secondary', 'Clear for a fresh evening'), () => { Object.assign(h, EVENING()); saveHost(); render(); });
   const ul = el('ul', 'picks');
   p.forEach(q => {
@@ -964,6 +965,7 @@ function renderHostPick(v) {
     el('p', 'note', 'Tick the questions in the order you will ask them. The evening is saved on this device.'), p.length ? ul : el('p', 'empty', 'No questions in this set.'));
   sync();
 }
+let sceneOpen = null;
 const KEY_STATE = { confirmed: 'Key checked against docs', corrected: 'Key corrected', ambiguous: 'Key disputed', 'confirmed-rationale-wrong': 'Explanation has an error' };
 // Left is what the audience sees, right is only the host's: the two must not mix, or the host cannot tell what is already public.
 function renderHostQuestion(v, q) {
@@ -971,18 +973,24 @@ function renderHostQuestion(v, q) {
   const { panel, nums } = picksPanel(q), left = add(el('div', 'host-q'), asked(q), add(el('ul', 'opts'),
     q.options.map(o => add(card(o, h.shown && keys(q).includes(o.label)), nums[o.label]))));
   const scene = left.querySelector('.scen');
-  if (scene) { scene.open = !before || before.scenario !== q.scenario; scene.ontoggle = holdQuestion; }
+  if (scene) {
+    scene.open = sceneOpen ?? (!before || before.scenario !== q.scenario);
+    scene.ontoggle = () => { sceneOpen = scene.open; holdQuestion(); };
+  }
   const reasons = q.options.filter(o => en((q.analysis || {})[o.label])).map(o => add(el('section', 'why reason'),
     add(el('h2'), el('span', 'l', o.label), el('span', 'line', o.text.replaceAll('`', ''))), bi(q.analysis[o.label])));
-  const about = add(el('details', 'record'), el('summary', q.keyStatus === 'confirmed' ? null : 'warn', KEY_STATE[q.keyStatus] || 'Key not checked against docs'), chips(q, true), keyNoteBox(q));
-  about.open = !!en(q.keyNote) && q.keyStatus !== 'confirmed';
+  const state = KEY_STATE[q.keyStatus] || 'Key not checked against docs', sure = q.keyStatus === 'confirmed';
+  const about = add(el('details', 'record'), el('summary', null, sure ? state : 'About this question'), chips(q, true), keyNoteBox(q));
+  about.open = !!en(q.keyNote) && !sure;
+  const final = last && h.how === 'names' && h.names.length && !h.board;
   add(v, add(el('div', 'host-bar live-bar'), el('b', null, (i + 1) + ' of ' + h.ids.length), clockTools(), audBar(), settingsMenu()),
     add(el('div', 'host-cols'), left, add(el('div'), el('p', 'only-you', 'Only you see this'), panel,
-      el('div', 'verdict ' + (h.shown ? 'ok' : 'soon'), 'Answer: ' + keys(q).join(' and ')),
+      add(el('div', 'verdict ' + (h.shown ? 'ok' : 'soon')), el('span', null, 'Answer: ' + keys(q).join(' and ')), sure ? null : el('span', 'chip warn', state)),
       q.why && !q.why.ua && S.lang !== 'en' ? el('p', 'note', 'This question has no Ukrainian text; the notes are in English.') : null,
       notes(q, ['why']), reasons, notes(q, ['whyNot', 'concept', 'readingTip', 'aside']), about)));
   $('prev').disabled = i <= 0; $('next').disabled = last;
-  $('go').disabled = h.shown && last; $('go').textContent = !h.shown ? 'Reveal answer' : last ? 'That was the last question' : 'Next question';
+  $('go').disabled = h.shown && last && !final;
+  $('go').textContent = !h.shown ? 'Reveal answer' : !last ? 'Next question' : final ? 'Show the final standings' : 'That was the last question';
   holdQuestion();
 }
 // The question stays put while the notes scroll, but only when it fits: a taller one would hide its own last options.
@@ -999,12 +1007,20 @@ function renderHost() {
 }
 function hostStep(delta) {
   const h = S.host, id = h.ids[h.ids.indexOf(h.cur) + delta]; if (!id) return;
-  h.cur = id; h.shown = h.board = picksOpen.shown = false; resetClock(); saveHost();
+  h.cur = id; sceneOpen = null; h.shown = h.board = picksOpen.shown = false; resetClock(); saveHost();
   renderHost(); window.scrollTo(0, 0);
   if (audDoc()) aud.scrollTo(0, 0);
 }
+function hostNext() {
+  const h = S.host;
+  if (!h.shown) return hostReveal();
+  if (h.cur !== h.ids.at(-1)) return hostStep(1);
+  h.board = true; renderHost();
+}
 function hostReveal() {
   const h = S.host;
+  // On a small screen an open scenario would push the correct option out of view just as it turns green.
+  if (!document.querySelector('.host-q').classList.contains('hold')) sceneOpen = false;
   h.shown = h.done[h.cur] = true; h.board = picksOpen.shown = false;
   pauseClock(); saveHost(); renderHost();
 }
@@ -1054,7 +1070,7 @@ function render() { renderTop(); setTopH(); renderRail(); renderView(); }
 
 $('go').onclick = e => {
   // The button turns from Reveal into Next, so the second half of a double click must not skip the answer.
-  if (S.mode === 'host') { if (e.detail < 2) { if (S.host.shown) step(1); else hostReveal(); } return; }
+  if (S.mode === 'host') { if (e.detail < 2) { hostNext(); } return; }
   const q = BY[S.cur]; if (!q) return;
   if (S.mode === 'exam' && S.exam) { const list = S.exam.qids; if (list.indexOf(q.id) >= list.length - 1) finishExam(); else step(1); return; }
   if (S.revealed[q.id]) { step(1); return; }
