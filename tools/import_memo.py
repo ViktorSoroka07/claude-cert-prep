@@ -38,11 +38,12 @@ def question(q, domain_of):
 
 
 def main(out_path, pages):
-    exam = json.loads((STUDY / "banks" / "cca-f" / "exam.json").read_text())
+    sys.stdout.reconfigure(encoding="utf-8")
+    exam = json.loads((STUDY / "banks" / "cca-f" / "exam.json").read_text(encoding="utf-8"))
     domain_of = {d["name"]: d["n"] for d in exam["domains"]}
     batches, questions = [], []
     for page in pages:
-        memo = json.loads(DATA.search(Path(page).read_text()).group(1))
+        memo = json.loads(DATA.search(Path(page).read_text(encoding="utf-8")).group(1))
         batches.append(memo["title"])
         questions += [question(q, domain_of) for q in memo["questions"]]
     bank = {
@@ -58,7 +59,7 @@ def main(out_path, pages):
         "scenarios": {},
         "questions": questions,
     }
-    Path(out_path).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n")
+    Path(out_path).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(questions)} questions from {len(pages)} pages -> {out_path}")
 
 

@@ -18,22 +18,22 @@ def too_short_to_compare(options: list) -> bool:
 
 def load(exam_id: str, include_local: bool):
     exam_dir = STUDY / "banks" / exam_id
-    exam = json.loads((exam_dir / "exam.json").read_text())
+    exam = json.loads((exam_dir / "exam.json").read_text(encoding="utf-8"))
     paths = sorted(p for p in exam_dir.glob("*.json") if p.name not in NOT_BANKS and not p.name.endswith(UKRAINIAN))
     if include_local:
         paths += sorted((STUDY / "local").glob("*.json"))
-    banks = [json.loads(p.read_text()) for p in paths]
+    banks = [json.loads(p.read_text(encoding="utf-8")) for p in paths]
     banks = [b for b in banks if b.get("exam") == exam_id]
     order = exam.get("bankOrder", [])
     banks.sort(key=lambda b: order.index(b["id"]) if b["id"] in order else len(order))
     review_path = exam_dir / "review.json"
-    review = json.loads(review_path.read_text()) if review_path.exists() else {}
+    review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
     for b in banks:
         for q in b["questions"]:
             apply_review(q, review.get(q["id"], {}))
     questions = {q["id"]: q for b in banks for q in b["questions"]}
     for path in sorted(exam_dir.glob(f"*{UKRAINIAN}")):
-        for qid, texts in json.loads(path.read_text()).items():
+        for qid, texts in json.loads(path.read_text(encoding="utf-8")).items():
             if qid not in questions:
                 sys.exit(f"{path.name}: {qid} is in no bank")
             apply_ukrainian(questions[qid], texts, f"{path.name}: {qid}")

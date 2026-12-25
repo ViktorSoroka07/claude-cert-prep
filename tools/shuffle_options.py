@@ -25,8 +25,9 @@ def reorder(q, perm):
 
 
 def main(path, seed):
+    sys.stdout.reconfigure(encoding="utf-8")
     rng = random.Random(seed)
-    bank = json.loads(Path(path).read_text())
+    bank = json.loads(Path(path).read_text(encoding="utf-8"))
     cycle = []
     for q in bank["questions"]:
         n = len(q["options"])
@@ -42,7 +43,7 @@ def main(path, seed):
             rng.shuffle(rest)
             perm = rest[:target] + [key] + rest[target:]
         reorder(q, perm)
-    Path(path).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n")
+    Path(path).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     keys = Counter(q["answer"] for q in bank["questions"] if not isinstance(q["answer"], list))
     print(f"{path}: keys now {dict(sorted(keys.items()))}")
 

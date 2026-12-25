@@ -82,6 +82,7 @@ def parse_keys(lines):
 
 
 def main(pdf, dest):
+    sys.stdout.reconfigure(encoding="utf-8")
     lines = drop(pdf_lines(Path(pdf)), FOOTER)
     cut = next(i for i, ln in enumerate(lines) if ln.startswith("Answer Key & Rationales"))
     first = next(i for i, ln in enumerate(lines) if SCENARIO.match(ln))
@@ -115,7 +116,7 @@ def main(pdf, dest):
         "scenarios": scenarios,
         "questions": questions,
     }
-    Path(dest).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n")
+    Path(dest).write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(questions)} questions, {len(scenarios)} scenarios -> {dest}")
 
 

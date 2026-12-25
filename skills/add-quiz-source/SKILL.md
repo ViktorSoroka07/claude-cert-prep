@@ -116,7 +116,7 @@ Done when `python3 <tools>/build.py` lists the exam (with 0 questions if it has 
 
 Pick the route by what the material is, because the cost of an error differs:
 
-- **PDF with a text layer.** `pdftotext -layout file.pdf out.txt`. If the layout repeats
+- **PDF with a text layer.** `pdftotext -enc UTF-8 -layout file.pdf out.txt`. If the layout repeats
   (numbered questions, lettered options, an answer line), write
   `parse_<source>.py` in the study folder on the pattern of `<tools>/parse_purcell.py`,
   using `<tools>/textkit.py`, writing to `local/raw/<id>.json`. Code, not reading by eye: a rerun

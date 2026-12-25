@@ -7,8 +7,8 @@ from pathlib import Path
 
 def pdf_lines(pdf: Path) -> list[str]:
     out = subprocess.run(
-        ["pdftotext", "-layout", str(pdf), "-"],
-        check=True, capture_output=True, text=True,
+        ["pdftotext", "-enc", "UTF-8", "-layout", str(pdf), "-"],
+        check=True, capture_output=True, encoding="utf-8",
     ).stdout
     return out.replace("\f", "\n").splitlines()
 

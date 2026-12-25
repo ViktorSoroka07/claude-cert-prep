@@ -1,6 +1,7 @@
 """Run: python3 -m unittest discover tools"""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -18,7 +19,8 @@ BANK = {"id": "mine", "exam": "algo", "title": "Mine", "scenarios": {},
 
 
 def build(folder):
-    return subprocess.run([sys.executable, str(BUILD)], cwd=folder, capture_output=True, text=True, timeout=60)
+    return subprocess.run([sys.executable, str(BUILD)], cwd=folder, capture_output=True, encoding="utf-8", timeout=60,
+                          env={**os.environ, "PYTHONIOENCODING": "cp1252"})
 
 
 class BuildInAStudyFolder(unittest.TestCase):
@@ -30,11 +32,11 @@ class BuildInAStudyFolder(unittest.TestCase):
     def add_bank(self, bank, exam=EXAM):
         exam_dir = self.folder / "banks" / "algo"
         exam_dir.mkdir(parents=True)
-        (exam_dir / "exam.json").write_text(json.dumps(exam))
-        (exam_dir / "mine.json").write_text(json.dumps(bank))
+        (exam_dir / "exam.json").write_text(json.dumps(exam), encoding="utf-8")
+        (exam_dir / "mine.json").write_text(json.dumps(bank), encoding="utf-8")
 
     def add_ukrainian(self, texts):
-        (self.folder / "banks" / "algo" / "mine.ua.json").write_text(json.dumps(texts, ensure_ascii=False))
+        (self.folder / "banks" / "algo" / "mine.ua.json").write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
 
     def test_counts_no_longest_key_among_very_short_options(self):
         self.add_bank(BANK)
@@ -44,7 +46,7 @@ class BuildInAStudyFolder(unittest.TestCase):
         self.add_bank(BANK)
         result = build(self.folder)
         self.assertEqual(result.returncode, 0, result.stderr)
-        exams = json.loads((self.folder / "dist" / "site" / "data.json").read_text())["exams"]
+        exams = json.loads((self.folder / "dist" / "site" / "data.json").read_text(encoding="utf-8"))["exams"]
         self.assertEqual([x["exam"]["id"] for x in exams], ["algo"])
 
     def test_builds_a_bank_that_has_no_scenarios(self):
@@ -78,10 +80,20 @@ class BuildInAStudyFolder(unittest.TestCase):
         self.add_ukrainian({"m-1": {"why": "Черга зберігає порядок.", "analysis": {"B": "Іде спершу вглиб."}}})
         result = build(self.folder)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        exam = json.loads((self.folder / "dist" / "site" / "data.json").read_text())["exams"][0]
+        exam = json.loads((self.folder / "dist" / "site" / "data.json").read_text(encoding="utf-8"))["exams"][0]
         built = exam["banks"][0]["questions"][0]
         self.assertEqual(built["why"], {"en": "A queue keeps the order of discovery.", "ua": "Черга зберігає порядок."})
         self.assertEqual(built["analysis"]["B"], {"en": "It goes deep first.", "ua": "Іде спершу вглиб."})
+
+    def test_builds_ukrainian_in_a_folder_the_console_cannot_spell(self):
+        self.folder = self.folder / "Навчання"
+        self.add_bank(BANK)
+        self.add_ukrainian({"m-1": {"why": "Черга зберігає порядок."}})
+        result = build(self.folder)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Навчання", result.stdout)
+        for page in "site/data.json", "local.html":
+            self.assertIn("Черга зберігає порядок.", (self.folder / "dist" / page).read_text(encoding="utf-8"))
 
     def test_refuses_ukrainian_for_text_the_bank_does_not_have(self):
         self.add_bank(BANK)

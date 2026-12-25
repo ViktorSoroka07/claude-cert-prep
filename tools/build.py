@@ -47,7 +47,8 @@ def coverage(exam, banks, below=4):
 
 
 def main():
-    template = TEMPLATE.read_text()
+    sys.stdout.reconfigure(encoding="utf-8")
+    template = TEMPLATE.read_text(encoding="utf-8")
     if template.count(SLOT) != 1:
         sys.exit(f"{TEMPLATE} must contain the data slot exactly once")
 
@@ -66,9 +67,9 @@ def main():
 
     site = STUDY / "dist" / "site"
     site.mkdir(parents=True, exist_ok=True)
-    (site / "index.html").write_text(template)
-    (site / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    (STUDY / "dist" / "local.html").write_text(template.replace(SLOT, inline(data)))
+    (site / "index.html").write_text(template, encoding="utf-8")
+    (site / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (STUDY / "dist" / "local.html").write_text(template.replace(SLOT, inline(data)), encoding="utf-8")
 
     for x in exams:
         print(f"{x['exam']['code']}: {sum(len(b['questions']) for b in x['banks'])} questions")

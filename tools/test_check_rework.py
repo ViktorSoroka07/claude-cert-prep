@@ -1,6 +1,7 @@
 """Run: python3 -m unittest discover tools"""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -20,9 +21,10 @@ def run(*parts):
     with tempfile.TemporaryDirectory() as folder:
         paths = [Path(folder) / f"part-{n}.json" for n in range(len(parts))]
         for path, part in zip(paths, parts):
-            path.write_text(json.dumps(part))
+            path.write_text(json.dumps(part, ensure_ascii=False), encoding="utf-8")
         return subprocess.run([sys.executable, str(CHECK), *map(str, paths)],
-                              capture_output=True, text=True, check=True, timeout=60).stdout
+                              capture_output=True, encoding="utf-8", check=True, timeout=60,
+                              env={**os.environ, "PYTHONIOENCODING": "cp1252"}).stdout
 
 
 def check(*option_sets):
@@ -45,6 +47,13 @@ class CheckingOptionLengths(unittest.TestCase):
     def test_uneven_long_options_are_flagged(self):
         options = ["It visits level by level", "It sorts the edges", "It hashes each node once", "It recurses"]
         self.assertIn("spread more than 1.35x", check(options))
+
+
+class CheckingUkrainian(unittest.TestCase):
+    def test_prints_a_ukrainian_finding_where_the_console_encoding_cannot(self):
+        part = question("q-0", ["7", "4", "12", "3"])
+        part["why"]["ua"] = "Варіант B хибний: список порожній."
+        self.assertIn("Варіант B", run({"questions": [part]}))
 
 
 class CheckingAgainstTheOriginal(unittest.TestCase):
