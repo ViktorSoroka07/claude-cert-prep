@@ -105,7 +105,7 @@ class Encoding(unittest.TestCase):
     def test_keeps_the_text_of_a_pdf(self):
         pdf = self.folder / "page.pdf"
         pdf.write_bytes(one_page_pdf())
-        self.assertIn("Ж · —", pdf_lines(pdf))
+        self.assertEqual("".join("".join(pdf_lines(pdf)).split()), "Ж·—")
 
 
 if __name__ == "__main__":
