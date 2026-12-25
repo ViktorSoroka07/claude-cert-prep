@@ -139,8 +139,8 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
 .hosting .memo{max-width:1320px}
 .hosting .main{padding-top:14px}
 .host-bar,.aud-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;margin-bottom:10px}
-.pick-head,.aud-bar + .panel{margin-top:14px}
-.host-bar .aud-bar{margin:0}
+.pick-head,.host-bar + .panel{margin-top:14px}
+.host-bar .aud-bar,.host-bar .host-bar{margin:0}
 .aud-bar .warn{color:var(--flag);font-weight:600}
 .host-bar b{font-size:17px;font-variant-numeric:tabular-nums}
 .host-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px 36px;align-items:start}
@@ -209,6 +209,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
   <span class="clock" id="clock" hidden></span>
   <select id="examSel" aria-label="Exam" hidden></select>
   <select id="setSel" aria-label="Question set"></select>
+  <select id="themeSel" aria-label="Theme"><option value="">System theme</option><option value="light">Light</option><option value="dark">Dark</option></select>
   <div class="seg" id="langSel" role="group" aria-label="Explanation language" hidden></div>
   <div class="seg" role="group" aria-label="Mode">
     <button data-mode="practice">Practice</button><button data-mode="exam">Exam</button><button data-mode="stats">Results</button><button data-mode="host">Host</button>
@@ -278,6 +279,12 @@ const ls = {
   get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
+// Read before index() narrows LS to one exam: the theme belongs to the page, not to an exam.
+const root = document.documentElement, givenTheme = root.dataset.theme || '';
+const setTheme = theme => { root.dataset.theme = theme || givenTheme; };
+$('themeSel').value = ls.get('theme', '');
+setTheme($('themeSel').value);
+$('themeSel').onchange = e => { setTheme(e.target.value); try { localStorage.setItem('certprep:theme', JSON.stringify(e.target.value)); } catch (err) {} };
 const SEEN = new Set();
 const S = { answers: {}, flags: {}, exams: [], set: 'all', mode: 'practice', filter: 'all', cur: null, draft: {}, revealed: {}, exam: null, lastResult: null, host: null };
 
@@ -727,7 +734,7 @@ function card(o, ok) {
 function renderAudience() {
   const d = audDoc(); if (!d) return;
   const h = S.host, q = h.live && BY[h.cur];
-  d.documentElement.dataset.theme = document.documentElement.dataset.theme || '';
+  d.documentElement.dataset.theme = h.look;
   if (!q) d.body.replaceChildren(el('p', 'stem', 'The next question will appear here.'));
   else if (h.board) d.body.replaceChildren(el('p', 'stem', boardTitle()), places());
   else {
@@ -828,8 +835,12 @@ function renderAudBar() {
   add(box, el('span', audNote === 'new' ? 'note' : 'warn', text), b);
 }
 function audBar() {
-  const box = el('div', 'aud-bar'); box.id = 'audBar'; box.setAttribute('role', 'status');
-  return box;
+  const box = el('div', 'aud-bar'), look = el('select'); box.id = 'audBar'; box.setAttribute('role', 'status');
+  look.setAttribute('aria-label', 'Audience window theme');
+  [['light', 'Audience sees light'], ['dark', 'Audience sees dark']].forEach(([k, label]) => { const o = el('option', null, label); o.value = k; look.appendChild(o); });
+  look.value = S.host.look;
+  look.onchange = () => { S.host.look = look.value; saveHost(); renderAudience(); };
+  return add(el('div', 'host-bar'), box, look);
 }
 function saveHost() { const { live, board, ...kept } = S.host; ls.set('host', kept); }
 function answersPanel() {
@@ -1039,7 +1050,7 @@ function openExam(x, first) {
   index(x); SEEN.clear();
   const saved = ls.get('progress', {});
   Object.assign(S, { answers: saved.answers || {}, flags: saved.flags || {}, exams: saved.exams || [], mode: 'practice', cur: null, draft: {}, revealed: {}, exam: null, lastResult: null,
-    host: Object.assign({ how: 'count', limit: 0 }, EVENING(), ls.get('host', {}), { live: false, board: false }) });
+    host: Object.assign({ how: 'count', limit: 0, look: 'light' }, EVENING(), ls.get('host', {}), { live: false, board: false }) });
   S.host.ids = S.host.ids.filter(id => BY[id]);
   S.set = ls.get('set', 'all'); if (S.set !== 'all' && !BANKS.some(b => b.id === S.set)) S.set = 'all';
   S.filter = ls.get('filter', 'all');

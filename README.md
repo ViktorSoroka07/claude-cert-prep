@@ -114,9 +114,11 @@ Then open `dist/local.html` in a browser. Nothing to install beyond Python 3.
   Claude" button.
 - **Host:** run a live quiz. Your page has the answers and explanations; a second window,
   the one you share, shows only the question, then the answer when you reveal it. Count
-  hands or keep score by name, with a timer if you want one. Open the page as a file for
-  this: claude.ai may refuse the second window.
+  hands or keep score by name, with a timer if you want one. That window is light until
+  you make it dark, whatever your own page looks like. Open the page as a file for this:
+  claude.ai may refuse the second window.
 - Where a set has Ukrainian explanations, a switch shows English, Ukrainian or both.
+- The page is light or dark as your computer is, or as you set it at the top.
 
 ### Weak spots
 
