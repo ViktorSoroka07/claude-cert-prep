@@ -13,11 +13,12 @@ limits are in the [README](../README.md).
 | `banks/<exam>/<bank>.ua.json` | Ukrainian for a bank that is re-parsed from its source, keyed by question id |
 | `local/` | Banks without a redistribution licence. Git-ignored |
 | `local/raw/` | Raw extractions; the build never loads them |
-| `tools/` | The build and validator, parsers, the importer, `shuffle_options.py`, `check_rework.py` |
+| `tools/` | The build and validator, parsers, the importer, `shuffle_options.py`, `check_rework.py`, and the digest's `collect_insights.py` |
 | `app/index.html` | The page template |
 | `skills/study-session/` | The study-session skill, one file |
 | `skills/add-quiz-source/` | The question skill, and the brief its rework agents get |
-| `.claude/skills` | A link to `skills/`, so both also load in a clone |
+| `skills/work-digest/` | The digest skill, one file |
+| `.claude/skills` | A link to `skills/`, so they also load in a clone |
 | `docs/` | The README's pictures and this page |
 | `dist/` | Build output, git-ignored |
 
@@ -33,6 +34,7 @@ python3 tools/parse_field_guide.py <field-guide.pdf> local/raw/field-guide.json
 python3 tools/import_memo.py local/host-memos.json <saved CCA-F quiz pages>.html
 python3 tools/shuffle_options.py <bank.json> --seed 1
 python3 tools/check_rework.py <part.json>
+python3 tools/collect_insights.py --days 7
 ```
 
 The parsers need `pdftotext` (poppler). The build validates every bank, the local

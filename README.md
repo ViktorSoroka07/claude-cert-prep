@@ -30,14 +30,16 @@ Customers who never ordered. New idea: look for the rows that found no match.
 Waiting for my answer: what does an unmatched row hold in the order columns?
 ```
 
-The plugin has two skills:
+The plugin has three skills:
 
 - **`study-session`** keeps your place between study sessions, so you do not have to
   explain again what you already know.
 - **`add-quiz-source`** takes a quiz or study material you found (a PDF, screenshots, a
-  saved page) and builds practice questions with a page to answer them on.
+  saved page) and builds practice questions with a page to answer them on, alone or as a
+  live quiz.
+- **`work-digest`** reminds you of three lessons your own recent work already held.
 
-![Two skills. study-session takes a topic you want to learn, picks up where you stopped and saves your place in progress.md, where the next session starts. add-quiz-source takes a PDF, screenshots or a saved quiz page and builds a practice page; your weak topics become new questions. A stumble that comes back in a study session can become practice questions too](docs/learning-loop.svg)
+![Two study skills. study-session takes a topic you want to learn, picks up where you stopped and saves your place in progress.md, where the next session starts. add-quiz-source takes a PDF, screenshots or a saved quiz page and builds a practice page; your weak topics become new questions. A stumble that comes back in a study session can become practice questions too](docs/learning-loop.svg)
 
 I built it while preparing for Claude certifications. The approach is mine: what a
 study session has to remember, what makes a question worth practising, how to check it,
@@ -57,6 +59,7 @@ Then open Claude Code in the folder where your study material should live.
   time, open the same folder and say "let's continue".
 - **To practise on questions:** give it the material and say "make practice questions
   from this". Your questions stay in that folder; the built page is `dist/local.html`.
+- **To look back at your week:** say "what did I learn this week?" in any folder.
 
 ## Study sessions
 
@@ -84,6 +87,19 @@ Four things passed without a skill, so it has no rules for them: resuming from a
 accepting correct code written in an unusual way. These are a few scripted
 conversations on one model, with small wording fixes to the skill between them, not a
 benchmark.
+
+## Work digest
+
+With Claude Code's Explanatory output style on, Claude leaves short Insight notes while it
+works, and most scroll past unread. `work-digest` collects a week of them from all your
+projects and brings back three that would help in a different one: the point, where you met
+it, where else it applies, and a page to read. Say "expand 2" to go deeper. It reminds and
+never tests, and a lesson it has shown does not come back.
+
+A script reads Claude Code's session files on your machine and changes none of them. Claude
+sees the notes the script picked, as it sees anything else in a session, and searches the web
+for the general idea without naming your project. Digests are saved in
+`~/.local/state/learning-skills/digests/`.
 
 ## Practice questions
 
