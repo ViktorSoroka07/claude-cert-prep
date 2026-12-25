@@ -66,22 +66,27 @@
       ],
       "answer": "C",
       "why": {
-        "en": "Tool search lets Claude find tools on demand. Definitions marked defer_loading: true stay out of the context until a search returns them, so the per-request cost falls and the model chooses from a short, relevant list. The search tool itself, and the tools nearly every claim needs, stay loaded."
+        "en": "Tool search lets Claude find tools on demand. Definitions marked defer_loading: true stay out of the context until a search returns them, so the per-request cost falls and the model chooses from a short, relevant list. The search tool itself, and the tools nearly every claim needs, stay loaded.",
+        "ua": "Tool search дає Claude змогу знаходити tools тоді, коли вони потрібні. Визначення з позначкою defer_loading: true не потрапляють у context, доки пошук їх не поверне. Тож вартість кожного запиту падає, а модель вибирає з короткого релевантного списку. Сам search tool і ті tools, що потрібні майже для кожної справи, лишаються завантаженими."
       },
       "analysis": {
         "A": {
-          "en": "Compaction summarises the message history. Tool definitions are sent with every request regardless, so neither the 85,000 tokens nor the crowded choice changes."
+          "en": "Compaction summarises the message history. Tool definitions are sent with every request regardless, so neither the 85,000 tokens nor the crowded choice changes.",
+          "ua": "Compaction стискає в summary історію повідомлень. Визначення tools однаково надсилаються з кожним запитом, тож не міняються ні ці 85,000 tokens, ні захаращений вибір."
         },
         "B": {
-          "en": "One-line descriptions save tokens but strip the detail that separates similar tools, which makes wrong picks more likely, and the catalogue still grows with every server."
+          "en": "One-line descriptions save tokens but strip the detail that separates similar tools, which makes wrong picks more likely, and the catalogue still grows with every server.",
+          "ua": "Описи в один рядок економлять tokens, але прибирають деталі, які відрізняють схожі tools. Помилок вибору стає більше, а каталог і далі росте з кожним server."
         },
         "D": {
-          "en": "An instruction cannot remove definitions from the request. The model still reads, and the company still pays for, all 380."
+          "en": "An instruction cannot remove definitions from the request. The model still reads, and the company still pays for, all 380.",
+          "ua": "Інструкція не може прибрати визначення із запиту. Модель однаково читає всі 380, і компанія однаково за них платить."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API reference: tools marked defer_loading: true load only when the tool search tool (regex or BM25 variant) returns them, and the search tool itself must not be deferred."
+        "en": "Checked against the Claude API reference: tools marked defer_loading: true load only when the tool search tool (regex or BM25 variant) returns them, and the search tool itself must not be deferred.",
+        "ua": "Звірено з довідником Claude API: tools з позначкою defer_loading: true завантажуються лише тоді, коли їх повертає tool search tool (варіант regex або BM25), а сам search tool не можна робити відкладеним."
       }
     },
     {
@@ -111,22 +116,27 @@
       ],
       "answer": "B",
       "why": {
-        "en": "The prompt cache is a prefix match in the order tools, system, messages, so any edit to the top-level system prompt invalidates the cached history behind it. On models that support it, Claude Opus 5.5 among them, a system-role message appended to messages carries operator authority mid-conversation while the prefix stays byte for byte the same. It is also a channel that injected content cannot imitate."
+        "en": "The prompt cache is a prefix match in the order tools, system, messages, so any edit to the top-level system prompt invalidates the cached history behind it. On models that support it, Claude Opus 5.5 among them, a system-role message appended to messages carries operator authority mid-conversation while the prefix stays byte for byte the same. It is also a channel that injected content cannot imitate.",
+        "ua": "Prompt cache працює як збіг префікса в порядку tools, system, messages. Тому будь-яка правка верхньорівневого system prompt робить недійсною всю закешовану історію після нього. На моделях, які це підтримують, зокрема на Claude Opus 5.5, повідомлення з роллю system, дописане в messages, має повноваження оператора посеред розмови, а префікс лишається байт у байт тим самим. Крім того, це канал, який ін'єктований контент не може зімітувати."
       },
       "analysis": {
         "A": {
-          "en": "A user message carries the user's authority, not the operator's, and an instruction dressed as 'SYSTEM:' inside user content is exactly the pattern prompt injection uses."
+          "en": "A user message carries the user's authority, not the operator's, and an instruction dressed as 'SYSTEM:' inside user content is exactly the pattern prompt injection uses.",
+          "ua": "Повідомлення користувача має повноваження користувача, а не оператора. А інструкція, замаскована під 'SYSTEM:' всередині користувацького контенту, — це саме той патерн, який використовує prompt injection."
         },
         "C": {
-          "en": "The system prompt comes before the messages in the cached prefix. Once it changes, nothing after it can be read from cache, wherever the breakpoint sits."
+          "en": "The system prompt comes before the messages in the cached prefix. Once it changes, nothing after it can be read from cache, wherever the breakpoint sits.",
+          "ua": "У закешованому префіксі system prompt стоїть перед повідомленнями. Щойно він змінився, ніщо після нього не прочитається з cache, хоч би де стояв breakpoint."
         },
         "D": {
-          "en": "A fresh conversation starts with a cold cache too, and it drops the claim history the agent still needs."
+          "en": "A fresh conversation starts with a cold cache too, and it drops the claim history the agent still needs.",
+          "ua": "Нова розмова теж починається з холодним cache, і вона губить історію справи, яка агенту ще потрібна."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API docs: prompt caching renders tools, then system, then messages (build-with-claude/prompt-caching); system-role messages inside messages are supported on Claude Opus 5.5 and not on Claude Sonnet 5 (build-with-claude/mid-conversation-system-messages)."
+        "en": "Checked against the Claude API docs: prompt caching renders tools, then system, then messages (build-with-claude/prompt-caching); system-role messages inside messages are supported on Claude Opus 5.5 and not on Claude Sonnet 5 (build-with-claude/mid-conversation-system-messages).",
+        "ua": "Звірено з документацією Claude API: при prompt caching спочатку рендеряться tools, потім system, потім messages (build-with-claude/prompt-caching); повідомлення з роллю system всередині messages підтримуються на Claude Opus 5.5 і не підтримуються на Claude Sonnet 5 (build-with-claude/mid-conversation-system-messages)."
       }
     },
     {
@@ -156,22 +166,27 @@
       ],
       "answer": "D",
       "why": {
-        "en": "Context editing with the clear_tool_uses strategy removes older tool results from the context while user and assistant messages stay as they were. The bulky one-time inputs go, and the audit trail of instructions and conclusions stays verbatim."
+        "en": "Context editing with the clear_tool_uses strategy removes older tool results from the context while user and assistant messages stay as they were. The bulky one-time inputs go, and the audit trail of instructions and conclusions stays verbatim.",
+        "ua": "Context editing зі стратегією clear_tool_uses прибирає з context старіші результати tools, а повідомлення користувача й асистента лишаються як були. Громіздкі одноразові вхідні дані зникають, а слід для аудиту, тобто інструкції й висновки, зберігається дослівно."
       },
       "analysis": {
         "A": {
-          "en": "Compaction replaces earlier history with a summary, so the adjuster's instructions and the agent's conclusions would no longer be kept word for word."
+          "en": "Compaction replaces earlier history with a summary, so the adjuster's instructions and the agent's conclusions would no longer be kept word for word.",
+          "ua": "Compaction замінює ранішу історію на summary, тож інструкції аджастера й висновки агента вже не збережуться слово в слово."
         },
         "B": {
-          "en": "max_tokens caps the length of one response. It does not enlarge the context window or reduce what is already in it."
+          "en": "max_tokens caps the length of one response. It does not enlarge the context window or reduce what is already in it.",
+          "ua": "max_tokens обмежує довжину однієї відповіді. Він не збільшує context window і не зменшує того, що в ньому вже є."
         },
         "C": {
-          "en": "The memory tool persists information across sessions. Results already returned still sit in the transcript, so copying them into memory does not shrink the context."
+          "en": "The memory tool persists information across sessions. Results already returned still sit in the transcript, so copying them into memory does not shrink the context.",
+          "ua": "Memory tool зберігає інформацію між сесіями. Уже повернуті результати так і лишаються в transcript, тож копіювання в memory не зменшує context."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API context-management reference: clear_tool_uses_20250919 (beta context-management-2025-06-27) clears older tool results; compaction (beta compact-2026-01-12) summarises the history."
+        "en": "Checked against the Claude API context-management reference: clear_tool_uses_20250919 (beta context-management-2025-06-27) clears older tool results; compaction (beta compact-2026-01-12) summarises the history.",
+        "ua": "Звірено з довідником Claude API з керування context: clear_tool_uses_20250919 (бета context-management-2025-06-27) очищає старіші результати tools; compaction (бета compact-2026-01-12) стискає історію в summary."
       }
     },
     {
@@ -208,17 +223,21 @@
         "C"
       ],
       "why": {
-        "en": "A long-running agent has to survive a model change the way it survives a restart: from state it can trust. A structured checkpoint makes resumption independent of how a given model reads an old transcript, and replaying real in-progress histories shows how the new model treats conversations it did not start, before any open claim depends on it."
+        "en": "A long-running agent has to survive a model change the way it survives a restart: from state it can trust. A structured checkpoint makes resumption independent of how a given model reads an old transcript, and replaying real in-progress histories shows how the new model treats conversations it did not start, before any open claim depends on it.",
+        "ua": "Агент, який працює довго, має пережити зміну моделі так само, як переживає перезапуск: спираючись на стан, якому можна довіряти. Структурований checkpoint робить відновлення незалежним від того, як конкретна модель читає старий transcript. А прогін реальних незавершених історій показує, як нова модель поводиться з розмовами, які почала не вона, ще до того, як від цього залежатиме якась відкрита справа."
       },
       "analysis": {
         "B": {
-          "en": "Thinking blocks should be passed back unchanged. The API drops, without charge, any block the current model cannot read, so stripping them gains nothing and edits the stored record."
+          "en": "Thinking blocks should be passed back unchanged. The API drops, without charge, any block the current model cannot read, so stripping them gains nothing and edits the stored record.",
+          "ua": "Thinking blocks треба передавати назад без змін. API сам відкидає, без оплати, будь-який block, який поточна модель не може прочитати. Тож вирізати їх нічого не дає, а збережений запис ви при цьому редагуєте."
         },
         "D": {
-          "en": "A switch-everything day is the trial that already failed, applied to all 4,000 claims with no test in between."
+          "en": "A switch-everything day is the trial that already failed, applied to all 4,000 claims with no test in between.",
+          "ua": "Перемкнути все за один день — це та сама пробна спроба, яка вже провалилася, тільки на всіх 4,000 справ і без жодної перевірки між ними."
         },
         "E": {
-          "en": "Effort trades thoroughness for tokens. It does not fix a behaviour difference nobody has measured, and max is the costliest setting."
+          "en": "Effort trades thoroughness for tokens. It does not fix a behaviour difference nobody has measured, and max is the costliest setting.",
+          "ua": "Effort міняє tokens на ретельність. Він не виправляє різницю в поведінці, яку ніхто не виміряв, а max — найдорожче значення."
         }
       },
       "keyStatus": "unverified"
@@ -250,22 +269,27 @@
       ],
       "answer": "A",
       "why": {
-        "en": "Effort controls how much the model thinks and how many tokens it spends overall. The eval shows the routing task gains almost nothing from xhigh, so the lower setting meets the latency target at about the same accuracy. Effort is tuned per route: a value that suits a coding agent rarely suits a classifier."
+        "en": "Effort controls how much the model thinks and how many tokens it spends overall. The eval shows the routing task gains almost nothing from xhigh, so the lower setting meets the latency target at about the same accuracy. Effort is tuned per route: a value that suits a coding agent rarely suits a classifier.",
+        "ua": "Effort керує тим, скільки модель думає і скільки tokens витрачає загалом. Eval показує, що для routing значення xhigh майже нічого не дає, тож нижче значення вкладається в цільову затримку з приблизно такою самою точністю. Effort налаштовують окремо для кожного маршруту: значення, що підходить coding-агенту, рідко підходить класифікатору."
       },
       "analysis": {
         "B": {
-          "en": "On Claude Opus 5.5 thinking cannot be disabled: {type: 'disabled'} returns a 400 error. Effort is the control."
+          "en": "On Claude Opus 5.5 thinking cannot be disabled: {type: 'disabled'} returns a 400 error. Effort is the control.",
+          "ua": "На Claude Opus 5.5 thinking вимкнути не можна: {type: 'disabled'} повертає помилку 400. Керують цим через effort."
         },
         "C": {
-          "en": "Streaming shortens time to first token, but the router needs the whole label before it can act, so total latency stays at 9 seconds."
+          "en": "Streaming shortens time to first token, but the router needs the whole label before it can act, so total latency stays at 9 seconds.",
+          "ua": "Streaming скорочує час до першого token, але router має отримати всю мітку, перш ніж щось робити, тож загальна затримка лишається 9 секунд."
         },
         "D": {
-          "en": "Caching speeds up reading a long repeated prefix. The time here goes into thinking at xhigh, which a cache does not shorten, and a short routing prompt may be below the minimum cacheable length anyway."
+          "en": "Caching speeds up reading a long repeated prefix. The time here goes into thinking at xhigh, which a cache does not shorten, and a short routing prompt may be below the minimum cacheable length anyway.",
+          "ua": "Caching пришвидшує читання довгого префікса, що повторюється. Тут час іде на thinking при xhigh, і cache його не скорочує. До того ж короткий routing prompt може взагалі не дотягувати до мінімальної довжини для кешування."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API reference: on Claude Opus 5.5 thinking cannot be disabled ({type: 'disabled'} and budget_tokens return 400); output_config.effort (low to max) is the control, and its default on that model is medium."
+        "en": "Checked against the Claude API reference: on Claude Opus 5.5 thinking cannot be disabled ({type: 'disabled'} and budget_tokens return 400); output_config.effort (low to max) is the control, and its default on that model is medium.",
+        "ua": "Звірено з довідником Claude API: на Claude Opus 5.5 thinking не можна вимкнути ({type: 'disabled'} і budget_tokens повертають 400); керують через output_config.effort (від low до max), а значення за замовчуванням на цій моделі — medium."
       }
     },
     {
@@ -295,22 +319,27 @@
       ],
       "answer": "C",
       "why": {
-        "en": "Parallel tool use pays off only if the harness runs the calls concurrently and returns every tool_result in a single user message. Splitting the results across messages both serialises the wait and shows the model, in its own history, that parallel calls are not how this conversation works."
+        "en": "Parallel tool use pays off only if the harness runs the calls concurrently and returns every tool_result in a single user message. Splitting the results across messages both serialises the wait and shows the model, in its own history, that parallel calls are not how this conversation works.",
+        "ua": "Parallel tool use окупається лише тоді, коли harness запускає виклики одночасно й повертає всі tool_result в одному повідомленні користувача. Якщо розкидати результати по різних повідомленнях, очікування стає послідовним, а модель бачить у власній історії, що в цій розмові паралельні виклики не роблять."
       },
       "analysis": {
         "A": {
-          "en": "A combined tool couples unrelated systems and fetches data many claims do not need, and the harness would still serialise any other parallel calls."
+          "en": "A combined tool couples unrelated systems and fetches data many claims do not need, and the harness would still serialise any other parallel calls.",
+          "ua": "Об'єднаний tool зв'язує непов'язані системи й тягне дані, які багатьом справам не потрібні, а інші паралельні виклики harness однаково виконував би по черзі."
         },
         "B": {
-          "en": "The model already asks for the lookups in one turn. The delay is in how the harness runs them and how it returns the results."
+          "en": "The model already asks for the lookups in one turn. The delay is in how the harness runs them and how it returns the results.",
+          "ua": "Модель і так запитує всі дані за один turn. Затримка в тому, як harness їх запускає і як повертає результати."
         },
         "D": {
-          "en": "Most of the six seconds is spent waiting on the lookups, not on the model."
+          "en": "Most of the six seconds is spent waiting on the lookups, not on the model.",
+          "ua": "Більшість із цих шести секунд іде на очікування самих запитів даних, а не на модель."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API tool-use reference: results for parallel tool calls go back together in a single user message."
+        "en": "Checked against the Claude API tool-use reference: results for parallel tool calls go back together in a single user message.",
+        "ua": "Звірено з довідником Claude API з tool use: результати паралельних викликів tools повертаються разом в одному повідомленні користувача."
       }
     },
     {
@@ -340,22 +369,27 @@
       ],
       "answer": "B",
       "why": {
-        "en": "Failover is only as good as feature parity on the target platform. Vertex AI does not offer the web fetch tool and has only the basic web search variant, so the same request body is invalid there. Parity has to be checked per service before an outage, and a service whose features are missing gets a planned degraded mode instead of a surprise 400."
+        "en": "Failover is only as good as feature parity on the target platform. Vertex AI does not offer the web fetch tool and has only the basic web search variant, so the same request body is invalid there. Parity has to be checked per service before an outage, and a service whose features are missing gets a planned degraded mode instead of a surprise 400.",
+        "ua": "Failover хороший рівно настільки, наскільки цільова платформа має ті самі можливості. Vertex AI не пропонує web fetch tool і має лише базовий варіант web search, тож те саме тіло запиту там невалідне. Паритет треба перевіряти для кожного сервісу ще до outage. А сервіс, якому чогось бракує, отримує запланований урізаний режим замість несподіваної помилки 400."
       },
       "analysis": {
         "A": {
-          "en": "A 400 means the request itself is not accepted. Retrying an invalid request changes nothing and adds load during an incident."
+          "en": "A 400 means the request itself is not accepted. Retrying an invalid request changes nothing and adds load during an incident.",
+          "ua": "Помилка 400 означає, що сам запит не приймається. Retry невалідного запиту нічого не змінює й лише додає навантаження під час інциденту."
         },
         "C": {
-          "en": "Quota problems return 429 rate-limit errors. These requests were rejected for their content, not their volume."
+          "en": "Quota problems return 429 rate-limit errors. These requests were rejected for their content, not their volume.",
+          "ua": "Проблеми з квотою повертають помилки rate limit з кодом 429. Ці запити відхилили через їхній вміст, а не через обсяг."
         },
         "D": {
-          "en": "A refusal arrives as HTTP 200 with stop_reason 'refusal'. A 400 is a different failure class, and handling it as a refusal hides the parity gap."
+          "en": "A refusal arrives as HTTP 200 with stop_reason 'refusal'. A 400 is a different failure class, and handling it as a refusal hides the parity gap.",
+          "ua": "Відмова приходить як HTTP 200 зі stop_reason 'refusal'. Помилка 400 — це інший клас збоїв, і якщо обробляти її як відмову, розрив у паритеті лишиться прихованим."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API platform notes: on Vertex AI only the basic web_search_20250305 tool is available and web fetch is not offered; refusals return HTTP 200 with stop_reason 'refusal'."
+        "en": "Checked against the Claude API platform notes: on Vertex AI only the basic web_search_20250305 tool is available and web fetch is not offered; refusals return HTTP 200 with stop_reason 'refusal'.",
+        "ua": "Звірено з примітками щодо платформ Claude API: на Vertex AI доступний лише базовий tool web_search_20250305, а web fetch не пропонується; відмови повертають HTTP 200 зі stop_reason 'refusal'."
       }
     },
     {
@@ -385,17 +419,21 @@
       ],
       "answer": "A",
       "why": {
-        "en": "The failure had two parts: a change with no controlled rollout, and outputs nobody could trace to the prompt that produced them. Versioned prompts with the version logged on every request, a gradual rollout and a quick rollback fix both. A gateway in front of the services is a natural place to enforce this."
+        "en": "The failure had two parts: a change with no controlled rollout, and outputs nobody could trace to the prompt that produced them. Versioned prompts with the version logged on every request, a gradual rollout and a quick rollback fix both. A gateway in front of the services is a natural place to enforce this.",
+        "ua": "У цього збою дві частини: зміну випустили без контрольованого rollout, а output ніхто не міг пов'язати з prompt, який його згенерував. Версіоновані prompts із записом версії в log кожного запиту, поступовий rollout і швидкий rollback виправляють обидві. Gateway перед сервісами — природне місце, щоб це забезпечити."
       },
       "analysis": {
         "B": {
-          "en": "More reviewers may catch some mistakes, but the next bad change still reaches all traffic at once and still leaves no record of which version produced which output."
+          "en": "More reviewers may catch some mistakes, but the next bad change still reaches all traffic at once and still leaves no record of which version produced which output.",
+          "ua": "Більше рев'юерів, може, й упіймають частину помилок, але наступна погана зміна так само одразу піде на весь трафік і так само не лишить запису, яка версія дала який output."
         },
         "C": {
-          "en": "Recent Claude models, Claude Opus 5.5 among them, reject sampling parameters such as temperature with a 400 error, and a fixed temperature would not have told anyone which prompt was running."
+          "en": "Recent Claude models, Claude Opus 5.5 among them, reject sampling parameters such as temperature with a 400 error, and a fixed temperature would not have told anyone which prompt was running.",
+          "ua": "Нові моделі Claude, зокрема Claude Opus 5.5, відхиляють sampling-параметри, такі як temperature, з помилкою 400. До того ж фіксована temperature нікому б не сказала, який prompt тоді працював."
         },
         "D": {
-          "en": "One prompt for fourteen different tasks ties every service to every change, which widens the blast radius the incident already showed."
+          "en": "One prompt for fourteen different tasks ties every service to every change, which widens the blast radius the incident already showed.",
+          "ua": "Один prompt на чотирнадцять різних задач прив'язує кожен сервіс до кожної зміни, а це збільшує blast radius, який інцидент уже показав."
         }
       },
       "keyStatus": "unverified"
@@ -427,22 +465,27 @@
       ],
       "answer": "C",
       "why": {
-        "en": "ZDR limits what Anthropic retains, and some features need retained state to work. Managed Agents and message threads are not ZDR eligible, and Claude Fable 5.2 is not available to ZDR organisations without Anthropic's express authorisation. Structural telemetry, with any content kept in the company's own redacted store, gives debuggability without changing what Anthropic keeps."
+        "en": "ZDR limits what Anthropic retains, and some features need retained state to work. Managed Agents and message threads are not ZDR eligible, and Claude Fable 5.2 is not available to ZDR organisations without Anthropic's express authorisation. Structural telemetry, with any content kept in the company's own redacted store, gives debuggability without changing what Anthropic keeps.",
+        "ua": "ZDR обмежує те, що зберігає Anthropic, а деяким можливостям для роботи потрібен збережений стан. Managed Agents і message threads не підпадають під ZDR, а Claude Fable 5.2 недоступна для організацій із ZDR без прямого дозволу Anthropic. Структурна телеметрія, коли будь-який контент лежить у власному сховищі компанії з редагуванням чутливих даних, дає змогу дебажити, не змінюючи того, що зберігає Anthropic."
       },
       "analysis": {
         "A": {
-          "en": "Managed Agents is not currently eligible for zero data retention, so moving a service there would break the arrangement."
+          "en": "Managed Agents is not currently eligible for zero data retention, so moving a service there would break the arrangement.",
+          "ua": "Managed Agents наразі не підпадає під zero data retention, тож перенесення сервісу туди порушило б цю угоду."
         },
         "B": {
-          "en": "Message threads keep the conversation on Anthropic's side for a short time and are not ZDR eligible."
+          "en": "Message threads keep the conversation on Anthropic's side for a short time and are not ZDR eligible.",
+          "ua": "Message threads якийсь короткий час тримають розмову на боці Anthropic і не підпадають під ZDR."
         },
         "D": {
-          "en": "Claude Fable 5.2 requires 30-day retention; requests from an organisation whose retention configuration does not meet that return a 400 error."
+          "en": "Claude Fable 5.2 requires 30-day retention; requests from an organisation whose retention configuration does not meet that return a 400 error.",
+          "ua": "Claude Fable 5.2 вимагає зберігання даних 30 днів; запити від організації, чиї налаштування зберігання цьому не відповідають, повертають помилку 400."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API reference (Nov 2026): Managed Agents and message threads are not ZDR eligible; Claude Fable 5.2 is not available under ZDR unless Anthropic expressly authorises it."
+        "en": "Checked against the Claude API reference (Nov 2026): Managed Agents and message threads are not ZDR eligible; Claude Fable 5.2 is not available under ZDR unless Anthropic expressly authorises it.",
+        "ua": "Звірено з довідником Claude API (листопад 2026): Managed Agents і message threads не підпадають під ZDR; Claude Fable 5.2 недоступна за умов ZDR, якщо Anthropic прямо її не дозволить."
       }
     },
     {
@@ -472,22 +515,27 @@
       ],
       "answer": "B",
       "why": {
-        "en": "Workload Identity Federation replaces stored keys with the workload's own identity. The job presents a token its platform issued, such as a CI OIDC token or a Kubernetes service-account token; a federation rule maps it to the organisation; and the SDK exchanges it for a short-lived access token and refreshes it. No long-lived secret is left to leak or rotate."
+        "en": "Workload Identity Federation replaces stored keys with the workload's own identity. The job presents a token its platform issued, such as a CI OIDC token or a Kubernetes service-account token; a federation rule maps it to the organisation; and the SDK exchanges it for a short-lived access token and refreshes it. No long-lived secret is left to leak or rotate.",
+        "ua": "Workload Identity Federation замінює збережені ключі на власну ідентичність workload. Job пред'являє token, виданий його платформою, наприклад CI OIDC token чи Kubernetes service-account token; federation rule зіставляє його з організацією; а SDK обмінює його на короткоживучий access token і сам його оновлює. Не лишається жодного довгоживучого секрету, який міг би витекти чи потребував би ротації."
       },
       "analysis": {
         "A": {
-          "en": "Monthly rotation shortens the exposure window but keeps a shared long-lived secret in nine places."
+          "en": "Monthly rotation shortens the exposure window but keeps a shared long-lived secret in nine places.",
+          "ua": "Щомісячна ротація скорочує вікно ризику, але лишає спільний довгоживучий секрет у дев'яти місцях."
         },
         "C": {
-          "en": "A secrets manager protects the key at rest, but each job still receives a long-lived key that can leak the same way."
+          "en": "A secrets manager protects the key at rest, but each job still receives a long-lived key that can leak the same way.",
+          "ua": "Secrets manager захищає ключ, поки той лежить у сховищі, але кожен job однаково отримує довгоживучий ключ, який може витекти так само."
         },
         "D": {
-          "en": "Per-repository keys limit the blast radius of a leak, yet each one is still a static secret that needs rotating."
+          "en": "Per-repository keys limit the blast radius of a leak, yet each one is still a static secret that needs rotating.",
+          "ua": "Окремі ключі для кожного репозиторію обмежують blast radius від витоку, але кожен із них — усе ще статичний секрет, який треба ротувати."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Claude API authentication reference: Workload Identity Federation is generally available; the SDKs read ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID and ANTHROPIC_IDENTITY_TOKEN_FILE, exchange the token at /v1/oauth/token and refresh it automatically."
+        "en": "Checked against the Claude API authentication reference: Workload Identity Federation is generally available; the SDKs read ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID and ANTHROPIC_IDENTITY_TOKEN_FILE, exchange the token at /v1/oauth/token and refresh it automatically.",
+        "ua": "Звірено з довідником Claude API з автентифікації: Workload Identity Federation загальнодоступна; SDK читають ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID і ANTHROPIC_IDENTITY_TOKEN_FILE, обмінюють token на /v1/oauth/token і оновлюють його автоматично."
       }
     },
     {
@@ -517,17 +565,21 @@
       ],
       "answer": "D",
       "why": {
-        "en": "The failure was a missing per-tenant control. Metering each employer from response usage data, and enforcing budgets and rate shares before a request is sent, stops one tenant from draining the shared pool. Bulk work that need not be real-time belongs on the Message Batches API, which is asynchronous and half the price."
+        "en": "The failure was a missing per-tenant control. Metering each employer from response usage data, and enforcing budgets and rate shares before a request is sent, stops one tenant from draining the shared pool. Bulk work that need not be real-time belongs on the Message Batches API, which is asynchronous and half the price.",
+        "ua": "Збій стався через те, що не було контролю на рівні tenant. Якщо рахувати споживання кожного роботодавця за даними usage з відповідей і застосовувати бюджети та частки rate limit ще до відправки запиту, один tenant не зможе вичерпати спільний пул. Масовій роботі, якій не потрібен real-time, місце в Message Batches API: він асинхронний і вдвічі дешевший."
       },
       "analysis": {
         "A": {
-          "en": "Shorter responses cut each call slightly but leave one tenant free to make 400,000 of them."
+          "en": "Shorter responses cut each call slightly but leave one tenant free to make 400,000 of them.",
+          "ua": "Коротші відповіді трохи здешевлюють кожен виклик, але один tenant і далі може зробити 400,000 таких."
         },
         "B": {
-          "en": "An organisation-wide alert fires after the money is spent and does not say which employer spent it."
+          "en": "An organisation-wide alert fires after the money is spent and does not say which employer spent it.",
+          "ua": "Alert на всю організацію спрацьовує, коли гроші вже витрачені, і не каже, який роботодавець їх витратив."
         },
         "C": {
-          "en": "A request to call support depends on every employer remembering it, and enforces nothing."
+          "en": "A request to call support depends on every employer remembering it, and enforces nothing.",
+          "ua": "Прохання звертатися в підтримку тримається на тому, що кожен роботодавець про це згадає, і саме по собі нічого не гарантує."
         }
       },
       "keyStatus": "unverified"
@@ -559,17 +611,21 @@
       ],
       "answer": "A",
       "why": {
-        "en": "Questions that need exhaustive, exact and current answers over code suit agentic search: the model runs exact-match searches against the live files and follows references from one file to the next. Vector retrieval returns the passages most similar to the question. That suits broad conceptual questions, but it cannot promise every call site, and it is only as fresh as the last re-embedding."
+        "en": "Questions that need exhaustive, exact and current answers over code suit agentic search: the model runs exact-match searches against the live files and follows references from one file to the next. Vector retrieval returns the passages most similar to the question. That suits broad conceptual questions, but it cannot promise every call site, and it is only as fresh as the last re-embedding.",
+        "ua": "Питання, що потребують вичерпних, точних і актуальних відповідей про код, добре лягають на agentic search: модель шукає точні збіги по живих файлах і йде за посиланнями з файлу у файл. Vector retrieval повертає уривки, найбільш схожі на питання. Це підходить для широких концептуальних питань, але не гарантує, що знайдуться всі місця виклику, а свіжість тут така, як в останнього re-embedding."
       },
       "analysis": {
         "B": {
-          "en": "Hourly re-embedding raises cost and still lags a repository that changes hundreds of times a day, and similarity search still cannot list every caller."
+          "en": "Hourly re-embedding raises cost and still lags a repository that changes hundreds of times a day, and similarity search still cannot list every caller.",
+          "ua": "Щогодинний re-embedding коштує дорожче й однаково відстає від репозиторію, який змінюється сотні разів на день, а пошук за схожістю так і не може перелічити всі місця виклику."
         },
         "C": {
-          "en": "More chunks bring more similar passages, not all the matching ones, and add noise the model has to read past."
+          "en": "More chunks bring more similar passages, not all the matching ones, and add noise the model has to read past.",
+          "ua": "Більше chunks — це більше схожих уривків, а не всі потрібні, плюс шум, крізь який модель мусить продиратися."
         },
         "D": {
-          "en": "Smaller chunks change what each passage contains, not whether retrieval finds all of them or how fresh they are."
+          "en": "Smaller chunks change what each passage contains, not whether retrieval finds all of them or how fresh they are.",
+          "ua": "Менші chunks змінюють те, що містить кожен уривок, а не те, чи retrieval знайде їх усі і наскільки вони свіжі."
         }
       },
       "keyStatus": "unverified"
@@ -608,17 +664,21 @@
         "E"
       ],
       "why": {
-        "en": "The suite has two problems. It is contaminated, since 41 questions are answered by the prompt itself, and it is saturated, scoring near the ceiling so that it no longer separates good releases from bad ones. Removing the leak and protecting a held-out set restores validity; fresh hard cases from real failures restore its power to discriminate."
+        "en": "The suite has two problems. It is contaminated, since 41 questions are answered by the prompt itself, and it is saturated, scoring near the ceiling so that it no longer separates good releases from bad ones. Removing the leak and protecting a held-out set restores validity; fresh hard cases from real failures restore its power to discriminate.",
+        "ua": "У цього набору тестів дві проблеми. Він забруднений, бо на 41 питання відповідає сам prompt. І він насичений: бали біля стелі, тож він уже не відрізняє хороші релізи від поганих. Коли прибрати витік і захистити held-out set, повертається валідність, а свіжі складні кейси зі справжніх збоїв повертають здатність розрізняти."
       },
       "analysis": {
         "A": {
-          "en": "A higher threshold on a contaminated, saturated set mostly makes the gate flaky; it still cannot see failures the set does not contain."
+          "en": "A higher threshold on a contaminated, saturated set mostly makes the gate flaky; it still cannot see failures the set does not contain.",
+          "ua": "Вищий поріг на забрудненому й насиченому наборі здебільшого зробить gate нестабільним; збоїв, яких немає в наборі, він усе одно не побачить."
         },
         "C": {
-          "en": "Averaging reduces run-to-run variance, which is not the problem: the scores are high because the questions are leaked and easy."
+          "en": "Averaging reduces run-to-run variance, which is not the problem: the scores are high because the questions are leaked and easy.",
+          "ua": "Усереднення зменшує розкид між прогонами, а проблема не в ньому: бали високі, бо питання витекли й легкі."
         },
         "D": {
-          "en": "A judge changes how answers are graded, not which questions are asked, so the leak and the missing cases remain."
+          "en": "A judge changes how answers are graded, not which questions are asked, so the leak and the missing cases remain.",
+          "ua": "Judge змінює те, як оцінюють відповіді, а не те, які питання ставлять, тож і витік, і пропущені кейси лишаються."
         }
       },
       "keyStatus": "unverified"
@@ -650,17 +710,21 @@
       ],
       "answer": "D",
       "why": {
-        "en": "The engineers agree with each other, so the task can be graded; the judge disagrees because '1 to 10 helpfulness' leaves it to invent its own standard. Specific criteria with anchored examples give it the engineers' standard, and calibration against their labels shows whether it now agrees before it is trusted to gate anything."
+        "en": "The engineers agree with each other, so the task can be graded; the judge disagrees because '1 to 10 helpfulness' leaves it to invent its own standard. Specific criteria with anchored examples give it the engineers' standard, and calibration against their labels shows whether it now agrees before it is trusted to gate anything.",
+        "ua": "Інженери згодні між собою, отже цю задачу можна оцінювати. А judge розходиться з ними, бо «корисність від 1 до 10» змушує його вигадувати власний стандарт. Конкретні критерії з прикладами-орієнтирами дають йому стандарт інженерів, а калібрування за їхніми оцінками показує, чи він тепер із ними згоден, ще до того, як йому довірять щось пропускати чи блокувати."
       },
       "analysis": {
         "A": {
-          "en": "A larger model may agree a little more, but it is still guessing at a standard nobody wrote down."
+          "en": "A larger model may agree a little more, but it is still guessing at a standard nobody wrote down.",
+          "ua": "Більша модель, можливо, й погоджуватиметься трохи частіше, але вона однаково вгадує стандарт, якого ніхто не записав."
         },
         "B": {
-          "en": "Averaging steadies the judge's scores without making them agree with the engineers. A consistent judge can be consistently wrong."
+          "en": "Averaging steadies the judge's scores without making them agree with the engineers. A consistent judge can be consistently wrong.",
+          "ua": "Усереднення стабілізує бали judge, але не наближає їх до оцінок інженерів. Послідовний judge може послідовно помилятися."
         },
         "C": {
-          "en": "Reasoning before scoring can help, but it does not supply the criteria the engineers are applying."
+          "en": "Reasoning before scoring can help, but it does not supply the criteria the engineers are applying.",
+          "ua": "Міркування перед оцінкою може допомогти, але не дає тих критеріїв, які застосовують інженери."
         }
       },
       "keyStatus": "unverified"
@@ -692,17 +756,21 @@
       ],
       "answer": "B",
       "why": {
-        "en": "The failure is in generation, not retrieval: the right runbook was retrieved and cited, but the answer went beyond it. Groundedness checks each claim against the cited passages, which is what separates a faithful answer from one that merely carries a citation."
+        "en": "The failure is in generation, not retrieval: the right runbook was retrieved and cited, but the answer went beyond it. Groundedness checks each claim against the cited passages, which is what separates a faithful answer from one that merely carries a citation.",
+        "ua": "Збій тут у генерації, а не в retrieval: правильний runbook знайшли, і відповідь на нього посилається, але сама вийшла за його межі. Groundedness перевіряє кожне твердження за уривками, на які вона посилається, і саме це відрізняє відповідь, вірну джерелу, від такої, що просто має посилання."
       },
       "analysis": {
         "A": {
-          "en": "Retrieval precision grades what was fetched. Here the right runbook was fetched; the answer is what went wrong."
+          "en": "Retrieval precision grades what was fetched. Here the right runbook was fetched; the answer is what went wrong.",
+          "ua": "Retrieval precision оцінює те, що дістали. Тут дістали правильний runbook, а пішло не так саме у відповіді."
         },
         "C": {
-          "en": "Citation rate counts whether a citation is present, so an answer with a real citation and invented steps scores perfectly."
+          "en": "Citation rate counts whether a citation is present, so an answer with a real citation and invented steps scores perfectly.",
+          "ua": "Citation rate рахує, чи є посилання, тож відповідь зі справжнім посиланням й вигаданими кроками отримає найвищий бал."
         },
         "D": {
-          "en": "Embedding similarity rewards answers that sound like the reference, including ones with invented steps."
+          "en": "Embedding similarity rewards answers that sound like the reference, including ones with invented steps.",
+          "ua": "Embedding similarity винагороджує відповіді, які звучать як еталонна, зокрема й ті, де є вигадані кроки."
         }
       },
       "keyStatus": "unverified"
@@ -734,21 +802,26 @@
       ],
       "answer": "C",
       "why": {
-        "en": "Burn rate measures how fast the error budget is being used. Pairing a long window with a short one pages only for burns that are both significant and still happening, so blips stop paging, while a slow-burn alert over hours catches a 1.2% degradation that a 5-minute threshold never sees."
+        "en": "Burn rate measures how fast the error budget is being used. Pairing a long window with a short one pages only for burns that are both significant and still happening, so blips stop paging, while a slow-burn alert over hours catches a 1.2% degradation that a 5-minute threshold never sees.",
+        "ua": "Burn rate вимірює, як швидко витрачається error budget. Пара з довгого й короткого вікна викликає чергового лише тоді, коли витрата і значна, і досі триває. Тож короткі сплески перестають будити людей, а alert на повільне вигоряння, порахований за години, ловить деградацію 1,2%, якої 5-хвилинний поріг ніколи не бачить."
       },
       "analysis": {
         "A": {
-          "en": "A higher threshold cuts pages but makes the slow, costly degradation even less visible."
+          "en": "A higher threshold cuts pages but makes the slow, costly degradation even less visible.",
+          "ua": "Вищий поріг зменшує кількість викликів, але робить повільну й дорогу деградацію ще менш помітною."
         },
         "B": {
-          "en": "A daily report finds a fast burn hours after it started, and it is not alerting at all."
+          "en": "A daily report finds a fast burn hours after it started, and it is not alerting at all.",
+          "ua": "Щоденний звіт знаходить швидке вигоряння через кілька годин після початку, і це взагалі не alerting."
         },
         "D": {
-          "en": "Single failures are expected inside a 99.5% SLO, so this pages more often for less."
+          "en": "Single failures are expected inside a 99.5% SLO, so this pages more often for less.",
+          "ua": "У межах SLO 99,5% поодинокі збої очікувані, тож так викликів буде більше, а користі менше."
         }
       },
       "concept": {
-        "en": "Multiwindow, multi-burn-rate alerting is described in the Google SRE Workbook, chapter 'Alerting on SLOs'."
+        "en": "Multiwindow, multi-burn-rate alerting is described in the Google SRE Workbook, chapter 'Alerting on SLOs'.",
+        "ua": "Про alerting за кількома вікнами й кількома швидкостями вигоряння (multiwindow, multi-burn-rate) написано в книзі Google SRE Workbook, у розділі 'Alerting on SLOs'."
       },
       "keyStatus": "unverified"
     },
@@ -779,17 +852,21 @@
       ],
       "answer": "B",
       "why": {
-        "en": "In an incident the first goal is to stop the harm, and rolling back to a known-good version is the fastest proven mitigation. The fix can be tested afterwards without firms waiting on it, evidence can be gathered from the logged traffic after the rollback, and telling the affected firms is part of the response, not an afterthought."
+        "en": "In an incident the first goal is to stop the harm, and rolling back to a known-good version is the fastest proven mitigation. The fix can be tested afterwards without firms waiting on it, evidence can be gathered from the logged traffic after the rollback, and telling the affected firms is part of the response, not an afterthought.",
+        "ua": "Під час інциденту перша мета — зупинити шкоду, і rollback на перевірену хорошу версію — найшвидший надійний спосіб це зробити. Fix можна потім тестувати, не змушуючи фірми чекати, докази можна зібрати з залогованого трафіку вже після rollback, а повідомити постраждалі фірми — частина реагування, а не щось на потім."
       },
       "analysis": {
         "A": {
-          "en": "An untested fix at 100% risks a second incident on top of the first, based on a hypothesis nobody has checked."
+          "en": "An untested fix at 100% risks a second incident on top of the first, based on a hypothesis nobody has checked.",
+          "ua": "Неперевірений fix на 100% трафіку ризикує другим інцидентом поверх першого і спирається на гіпотезу, яку ніхто не перевірив."
         },
         "C": {
-          "en": "Retries add cost and latency, may fail the same way, and hide the size of the problem while it continues."
+          "en": "Retries add cost and latency, may fail the same way, and hide the size of the problem while it continues.",
+          "ua": "Retry додає вартості й затримки, може падати так само й ховає масштаб проблеми, поки вона триває."
         },
         "D": {
-          "en": "Evidence matters, but not ahead of mitigation while firms are losing ledger entries."
+          "en": "Evidence matters, but not ahead of mitigation while firms are losing ledger entries.",
+          "ua": "Докази важливі, але не важливіші за зупинку шкоди, поки фірми втрачають записи в обліковій книзі."
         }
       },
       "keyStatus": "unverified"
@@ -828,17 +905,21 @@
         "E"
       ],
       "why": {
-        "en": "Lasting protection turns the incident into checks that run without anyone having to remember it. The failing invoices become regression cases that block a release like version 42, and a progressive rollout with a per-version monitor limits the blast radius of whatever the suite still misses."
+        "en": "Lasting protection turns the incident into checks that run without anyone having to remember it. The failing invoices become regression cases that block a release like version 42, and a progressive rollout with a per-version monitor limits the blast radius of whatever the suite still misses.",
+        "ua": "Надійний захист перетворює інцидент на перевірки, які працюють без того, щоб хтось мусив про них пам'ятати. Invoices, на яких стався збій, стають regression-кейсами, що блокують реліз на кшталт версії 42. А поступовий rollout із монітором для кожної версії обмежує blast radius від того, що набір тестів усе-таки пропустить."
       },
       "analysis": {
         "A": {
-          "en": "An approver can miss the same thing; approval adds delay without adding a test."
+          "en": "An approver can miss the same thing; approval adds delay without adding a test.",
+          "ua": "Той, хто погоджує, може пропустити те саме; погодження додає затримку, але не додає тесту."
         },
         "B": {
-          "en": "A write-up helps people learn, but nothing in it stops the next bad release."
+          "en": "A write-up helps people learn, but nothing in it stops the next bad release.",
+          "ua": "Опис інциденту допомагає людям вчитися, але ніщо в ньому не зупинить наступний поганий реліз."
         },
         "D": {
-          "en": "A prompt instruction is not enforcement. Structured outputs or schema validation would be, and the release process still needs its own gate."
+          "en": "A prompt instruction is not enforcement. Structured outputs or schema validation would be, and the release process still needs its own gate.",
+          "ua": "Інструкція в prompt — це не гарантія. Гарантію дали б structured outputs або schema validation, а процесу релізу однаково потрібен власний gate."
         }
       },
       "keyStatus": "unverified"
@@ -870,17 +951,21 @@
       ],
       "answer": "C",
       "why": {
-        "en": "This is memory poisoning: untrusted content became a stored instruction that outlived the email that carried it. Recording where every entry came from, and asking the lawyer before content from outside can change who receives mail, cuts the path from injected text to lasting behaviour."
+        "en": "This is memory poisoning: untrusted content became a stored instruction that outlived the email that carried it. Recording where every entry came from, and asking the lawyer before content from outside can change who receives mail, cuts the path from injected text to lasting behaviour.",
+        "ua": "Це memory poisoning: недовірений контент став збереженою інструкцією, яка пережила лист, що її приніс. Якщо записувати, звідки взявся кожен запис, і питати юриста, перш ніж контент іззовні зможе змінити, хто отримує пошту, шлях від ін'єктованого тексту до стійкої поведінки обривається."
       },
       "analysis": {
         "A": {
-          "en": "Encryption at rest protects against stolen storage, not against the assistant itself writing a poisoned entry."
+          "en": "Encryption at rest protects against stolen storage, not against the assistant itself writing a poisoned entry.",
+          "ua": "Encryption at rest захищає на випадок, якщо сховище викрадуть, а не від того, що асистент сам збереже отруєний запис."
         },
         "B": {
-          "en": "Turning memory off removes the feature for everyone to stop one kind of write that provenance and confirmation can control."
+          "en": "Turning memory off removes the feature for everyone to stop one kind of write that provenance and confirmation can control.",
+          "ua": "Вимкнути memory — значить забрати функцію в усіх, щоб зупинити один вид запису, який можна контролювати через походження та підтвердження."
         },
         "D": {
-          "en": "An instruction helps but is not enforcement. Injected text is written to look like a legitimate preference, and the next one will be phrased differently."
+          "en": "An instruction helps but is not enforcement. Injected text is written to look like a legitimate preference, and the next one will be phrased differently.",
+          "ua": "Інструкція допомагає, але це не гарантія. Ін'єктований текст пишуть так, щоб він виглядав як законне побажання, і наступний буде сформульований інакше."
         }
       },
       "keyStatus": "unverified"
@@ -912,17 +997,21 @@
       ],
       "answer": "A",
       "why": {
-        "en": "The assistant combines private data, untrusted input and the ability to communicate externally, the combination that turns prompt injection into data exfiltration. A useful red team attacks those paths through the content the assistant actually reads, and keeping the attacks as regression tests stops a later change from reopening a closed path. The OWASP Top 10 for LLM Applications and the NIST AI RMF Generative AI Profile give the categories to cover."
+        "en": "The assistant combines private data, untrusted input and the ability to communicate externally, the combination that turns prompt injection into data exfiltration. A useful red team attacks those paths through the content the assistant actually reads, and keeping the attacks as regression tests stops a later change from reopening a closed path. The OWASP Top 10 for LLM Applications and the NIST AI RMF Generative AI Profile give the categories to cover.",
+        "ua": "Асистент поєднує приватні дані, недовірений input і можливість комунікувати назовні, а саме це поєднання перетворює prompt injection на data exfiltration. Корисний red team атакує ці шляхи через той контент, який асистент справді читає, а якщо лишити атаки як regression-тести, пізніша зміна не відкриє знову вже закритий шлях. Категорії, які треба покрити, дають OWASP Top 10 for LLM Applications і NIST AI RMF Generative AI Profile."
       },
       "analysis": {
         "B": {
-          "en": "A conventional penetration test examines the application's code and infrastructure, not what the agent does with hostile content."
+          "en": "A conventional penetration test examines the application's code and infrastructure, not what the agent does with hostile content.",
+          "ua": "Звичайний penetration test перевіряє код та інфраструктуру застосунку, а не те, що агент робить із ворожим контентом."
         },
         "C": {
-          "en": "Typed-in attacks are direct injection. The real exposure here is indirect: instructions hidden in mail and attachments from outsiders."
+          "en": "Typed-in attacks are direct injection. The real exposure here is indirect: instructions hidden in mail and attachments from outsiders.",
+          "ua": "Атаки, набрані вручну, — це пряма ін'єкція. Справжня загроза тут непряма: інструкції, сховані в листах і вкладеннях від сторонніх."
         },
         "D": {
-          "en": "Training reduces the risk, but no vendor claims it prevents injection, and a reminder in the prompt is not enforcement; the deployment still needs its own defences and tests."
+          "en": "Training reduces the risk, but no vendor claims it prevents injection, and a reminder in the prompt is not enforcement; the deployment still needs its own defences and tests.",
+          "ua": "Навчання моделі знижує ризик, але жоден вендор не стверджує, що воно запобігає ін'єкціям, а нагадування в prompt саме нічого не блокує; системі, яку ви розгортаєте, однаково потрібні власний захист і тести."
         }
       },
       "keyStatus": "unverified"
@@ -954,17 +1043,21 @@
       ],
       "answer": "D",
       "why": {
-        "en": "Both kinds of error cost something here: false positives push lawyers around the control entirely, and false negatives leak client data. Tuning starts by measuring each per pattern on labelled data, then fixing the known false-positive source, closing the attachment gap, and giving borderline cases a cheaper path than a hard block."
+        "en": "Both kinds of error cost something here: false positives push lawyers around the control entirely, and false negatives leak client data. Tuning starts by measuring each per pattern on labelled data, then fixing the known false-positive source, closing the attachment gap, and giving borderline cases a cheaper path than a hard block.",
+        "ua": "Тут обидва види помилок мають свою ціну: false positives штовхають юристів узагалі обходити контроль, а false negatives зливають дані клієнтів. Налаштування починається з того, щоб виміряти обидва для кожного патерну на розміченому наборі, потім виправити відоме джерело false positives, закрити дірку з вкладеннями й дати спірним випадкам дешевший шлях, ніж жорсткий блок."
       },
       "analysis": {
         "A": {
-          "en": "Loosening without measurement trades visible complaints for invisible leaks."
+          "en": "Loosening without measurement trades visible complaints for invisible leaks.",
+          "ua": "Послаблювати без вимірювання — значить міняти видимі скарги на невидимі витоки."
         },
         "B": {
-          "en": "The workaround means the control already fails: drafts sent from a personal mail client skip it entirely."
+          "en": "The workaround means the control already fails: drafts sent from a personal mail client skip it entirely.",
+          "ua": "Обхідний шлях означає, що контроль уже не працює: чернетки, надіслані з особистої пошти, проходять повз нього повністю."
         },
         "C": {
-          "en": "A classifier may help, but without a labelled set nobody can say whether it is better, and the attachment gap remains."
+          "en": "A classifier may help, but without a labelled set nobody can say whether it is better, and the attachment gap remains.",
+          "ua": "Класифікатор, може, й допоможе, але без розміченого набору ніхто не скаже, чи він кращий, а дірка з вкладеннями лишається."
         }
       },
       "keyStatus": "unverified"
@@ -996,22 +1089,27 @@
       ],
       "answer": "D",
       "why": {
-        "en": "Managed settings sit at the top of the precedence order, above command-line, project-local, shared project and user settings, and they reach every session on every machine they are deployed to, whatever folder it starts in. Rules that must hold whatever the repository or the user belong there; repository files suit team defaults, not organisation policy."
+        "en": "Managed settings sit at the top of the precedence order, above command-line, project-local, shared project and user settings, and they reach every session on every machine they are deployed to, whatever folder it starts in. Rules that must hold whatever the repository or the user belong there; repository files suit team defaults, not organisation policy.",
+        "ua": "Managed settings стоять на вершині порядку пріоритетів, вище за налаштування з командного рядка, локальні й спільні налаштування проєкту та налаштування користувача. І вони діють на кожну сесію на кожній машині, куди їх розгорнули, хоч би в якій папці вона стартувала. Правилам, які мають діяти незалежно від репозиторію чи користувача, місце саме там; файли в репозиторії підходять для командних значень за замовчуванням, а не для політики організації."
       },
       "analysis": {
         "A": {
-          "en": "CLAUDE.md is guidance the model reads, not a permission rule the harness enforces, so a session can still run the command."
+          "en": "CLAUDE.md is guidance the model reads, not a permission rule the harness enforces, so a session can still run the command.",
+          "ua": "CLAUDE.md — це настанови, які модель читає, а не permission rule, виконання якого забезпечує harness, тож сесія все одно може виконати команду."
         },
         "B": {
-          "en": "A file each engineer owns is a file each engineer can change, and nothing ensures they copied it."
+          "en": "A file each engineer owns is a file each engineer can change, and nothing ensures they copied it.",
+          "ua": "Файл, що належить інженеру, інженер може й змінити, і ніщо не гарантує, що він його скопіював."
         },
         "C": {
-          "en": "Repository files cover only sessions started inside those repositories, so scratch folders and new repositories stay uncovered."
+          "en": "Repository files cover only sessions started inside those repositories, so scratch folders and new repositories stay uncovered.",
+          "ua": "Файли в репозиторії покривають лише сесії, запущені всередині цих репозиторіїв, тож тимчасові папки й нові репозиторії лишаються без захисту."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against code.claude.com/docs/en/settings (Settings precedence): managed settings, then command line, project local, shared project, user; 'Nothing in your own settings files or --settings overrides a managed key.'"
+        "en": "Checked against code.claude.com/docs/en/settings (Settings precedence): managed settings, then command line, project local, shared project, user; 'Nothing in your own settings files or --settings overrides a managed key.'",
+        "ua": "Звірено з code.claude.com/docs/en/settings (розділ про пріоритет налаштувань, Settings precedence): спочатку managed settings, потім командний рядок, локальні налаштування проєкту, спільні налаштування проєкту, користувацькі; «ніщо у ваших власних файлах налаштувань чи в --settings не перекриває managed-ключ»."
       }
     },
     {
@@ -1041,22 +1139,27 @@
       ],
       "answer": "B",
       "why": {
-        "en": "allowedMcpServers can be set in any settings scope and the lists merge, so without allowManagedMcpServersOnly users can widen the managed list from their own files. And serverName matches the label a user chooses, not the server itself, so it is no security control; serverUrl and serverCommand entries match what actually runs."
+        "en": "allowedMcpServers can be set in any settings scope and the lists merge, so without allowManagedMcpServersOnly users can widen the managed list from their own files. And serverName matches the label a user chooses, not the server itself, so it is no security control; serverUrl and serverCommand entries match what actually runs.",
+        "ua": "allowedMcpServers можна задати в будь-якому scope налаштувань, і списки зливаються. Тож без allowManagedMcpServersOnly користувачі можуть розширити managed-список зі своїх файлів. А serverName звіряється з міткою, яку обирає користувач, а не з самим server, тож це не security-контроль; записи serverUrl і serverCommand звіряються з тим, що насправді запускається."
       },
       "analysis": {
         "A": {
-          "en": ".mcp.json is a source the engineers control, and servers added in user scope would still load."
+          "en": ".mcp.json is a source the engineers control, and servers added in user scope would still load.",
+          "ua": ".mcp.json — це джерело, яке контролюють інженери, а servers, додані в user scope, однаково завантажувалися б."
         },
         "C": {
-          "en": "Denying the servers already found blocks those few and nothing new; the allowlist is the control that blocks what nobody has reviewed."
+          "en": "Denying the servers already found blocks those few and nothing new; the allowlist is the control that blocks what nobody has reviewed.",
+          "ua": "Заборона вже знайдених servers блокує ці кілька й нічого нового; те, чого ніхто не перевіряв, блокує саме allowlist."
         },
         "D": {
-          "en": "Matching by name is the weakness. Better names make it easier, not harder, to slip a server through."
+          "en": "Matching by name is the weakness. Better names make it easier, not harder, to slip a server through.",
+          "ua": "Слабке місце якраз у зіставленні за назвою. Кращі назви не ускладнюють, а полегшують спробу протягнути server."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against code.claude.com/docs/en/managed-mcp: without allowManagedMcpServersOnly 'users can broaden your allowlist from any settings file'; 'A serverName entry, in either list, is not a security control.'"
+        "en": "Checked against code.claude.com/docs/en/managed-mcp: without allowManagedMcpServersOnly 'users can broaden your allowlist from any settings file'; 'A serverName entry, in either list, is not a security control.'",
+        "ua": "Звірено з code.claude.com/docs/en/managed-mcp: без allowManagedMcpServersOnly «користувачі можуть розширити ваш allowlist із будь-якого файлу налаштувань»; «запис serverName, в будь-якому зі списків, не є security-контролем»."
       }
     },
     {
@@ -1086,22 +1189,27 @@
       ],
       "answer": "A",
       "why": {
-        "en": "Sharing at scale needs an owner, a bar and a channel. A marketplace gives one versioned source that teams install from and update, a review against a written bar catches unsafe pre-approvals before they spread, and a managed allowlist of marketplace sources (strictKnownMarketplaces) keeps unreviewed sources out."
+        "en": "Sharing at scale needs an owner, a bar and a channel. A marketplace gives one versioned source that teams install from and update, a review against a written bar catches unsafe pre-approvals before they spread, and a managed allowlist of marketplace sources (strictKnownMarketplaces) keeps unreviewed sources out.",
+        "ua": "Коли Skills ходять між багатьма командами, потрібні власник, планка якості й канал. Marketplace дає одне версіоноване джерело, з якого команди встановлюють і оновлюють. Review за записаною планкою ловить небезпечні попередні дозволи, перш ніж вони розійдуться. А managed allowlist джерел marketplace (strictKnownMarketplaces) не пускає неперевірені джерела."
       },
       "analysis": {
         "B": {
-          "en": "A ban loses the reuse that made sharing worthwhile, and copies spread anyway."
+          "en": "A ban loses the reuse that made sharing worthwhile, and copies spread anyway.",
+          "ua": "Заборона позбавляє повторного використання, заради якого ділитися й мало сенс, а копії однаково розповзаються."
         },
         "C": {
-          "en": "A name on a copy says who wrote it, not whether it is safe or current."
+          "en": "A name on a copy says who wrote it, not whether it is safe or current.",
+          "ua": "Ім'я на копії каже, хто її написав, а не те, чи вона безпечна й актуальна."
         },
         "D": {
-          "en": "One repository fixes the version sprawl but not the bar: anyone can still push a Skill that pre-approves broad access."
+          "en": "One repository fixes the version sprawl but not the bar: anyone can still push a Skill that pre-approves broad access.",
+          "ua": "Один репозиторій вирішує проблему розмаїття версій, але не планки якості: будь-хто все ще може запушити Skill, який наперед дозволяє широкий доступ."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against code.claude.com/docs/en/plugins/org: strictKnownMarketplaces is a managed allowlist of marketplace sources (an empty list blocks every source); extraKnownMarketplaces with enabledPlugins rolls plugins out to the whole fleet."
+        "en": "Checked against code.claude.com/docs/en/plugins/org: strictKnownMarketplaces is a managed allowlist of marketplace sources (an empty list blocks every source); extraKnownMarketplaces with enabledPlugins rolls plugins out to the whole fleet.",
+        "ua": "Звірено з code.claude.com/docs/en/plugins/org: strictKnownMarketplaces — це managed allowlist джерел marketplace (порожній список блокує всі джерела); extraKnownMarketplaces разом з enabledPlugins розгортає plugins на весь fleet машин."
       }
     },
     {
@@ -1131,22 +1239,27 @@
       ],
       "answer": "C",
       "why": {
-        "en": "Once telemetry is enabled, Claude Code exports metrics such as claude_code.cost.usage and claude_code.token.usage over OpenTelemetry, and resource attributes such as team.id label every data point, which gives finance its per-team split. ANTHROPIC_BASE_URL points Claude Code at the gateway. Delivering both through managed settings makes them apply to the whole fleet instead of one repository at a time."
+        "en": "Once telemetry is enabled, Claude Code exports metrics such as claude_code.cost.usage and claude_code.token.usage over OpenTelemetry, and resource attributes such as team.id label every data point, which gives finance its per-team split. ANTHROPIC_BASE_URL points Claude Code at the gateway. Delivering both through managed settings makes them apply to the whole fleet instead of one repository at a time.",
+        "ua": "Коли телеметрію ввімкнено, Claude Code експортує через OpenTelemetry метрики на кшталт claude_code.cost.usage і claude_code.token.usage, а resource attributes, такі як team.id, позначають кожну точку даних, і фінанси отримують розбивку по командах. ANTHROPIC_BASE_URL спрямовує Claude Code на gateway. Якщо задати і те, і те через managed settings, вони діятимуть на весь fleet, а не на кожен репозиторій окремо."
       },
       "analysis": {
         "A": {
-          "en": "Monthly manual exports are late and inconsistent, and they give security nothing."
+          "en": "Monthly manual exports are late and inconsistent, and they give security nothing.",
+          "ua": "Щомісячні ручні вивантаження запізнюються й виходять непослідовними, а security не дають нічого."
         },
         "B": {
-          "en": "Telemetry export variables in a project's env block do not take effect, and a repository file covers only sessions started inside that repository."
+          "en": "Telemetry export variables in a project's env block do not take effect, and a repository file covers only sessions started inside that repository.",
+          "ua": "Змінні експорту телеметрії в env-блоці проєкту не діють, а файл у репозиторії покриває лише сесії, запущені всередині цього репозиторію."
         },
         "D": {
-          "en": "Prompt text is redacted by default for good reason, and cost already arrives as metrics without any prompt content."
+          "en": "Prompt text is redacted by default for good reason, and cost already arrives as metrics without any prompt content.",
+          "ua": "Текст prompt за замовчуванням прихований не просто так, а вартість і без жодного вмісту prompt уже приходить як метрики."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against code.claude.com/docs/en/monitoring-usage (CLAUDE_CODE_ENABLE_TELEMETRY, OTEL_RESOURCE_ATTRIBUTES, OTEL_LOG_USER_PROMPTS off by default), code.claude.com/docs/en/settings (telemetry export variables in a project env block do not take effect) and code.claude.com/docs/en/llm-gateway (ANTHROPIC_BASE_URL)."
+        "en": "Checked against code.claude.com/docs/en/monitoring-usage (CLAUDE_CODE_ENABLE_TELEMETRY, OTEL_RESOURCE_ATTRIBUTES, OTEL_LOG_USER_PROMPTS off by default), code.claude.com/docs/en/settings (telemetry export variables in a project env block do not take effect) and code.claude.com/docs/en/llm-gateway (ANTHROPIC_BASE_URL).",
+        "ua": "Звірено з code.claude.com/docs/en/monitoring-usage (змінні CLAUDE_CODE_ENABLE_TELEMETRY, OTEL_RESOURCE_ATTRIBUTES, а OTEL_LOG_USER_PROMPTS за замовчуванням вимкнено), з code.claude.com/docs/en/settings (якщо задати змінні експорту телеметрії в env-блоці налаштувань проєкту, вони не мають жодної дії) та з code.claude.com/docs/en/llm-gateway (про змінну ANTHROPIC_BASE_URL)."
       }
     },
     {
@@ -1183,21 +1296,26 @@
         "C"
       ],
       "why": {
-        "en": "Parallel agents need isolation and a split in which no two of them own the same file. Worktrees give each agent its own working directory and branch on one repository, so edits and builds stay apart. A shared contract, here the wrapper, is settled once before the fan-out, so every per-service task builds on the same interface instead of inventing its own."
+        "en": "Parallel agents need isolation and a split in which no two of them own the same file. Worktrees give each agent its own working directory and branch on one repository, so edits and builds stay apart. A shared contract, here the wrapper, is settled once before the fan-out, so every per-service task builds on the same interface instead of inventing its own.",
+        "ua": "Паралельним агентам потрібні ізоляція й такий поділ роботи, щоб жодні два з них не володіли тим самим файлом. Worktrees дають кожному агенту власну робочу директорію й branch в одному репозиторії, тож правки й builds не перетинаються. Спільний контракт, тут це wrapper, узгоджують один раз перед fan-out, і кожна задача для окремого сервісу будується на тому самому інтерфейсі, а не вигадує свій."
       },
       "analysis": {
         "B": {
-          "en": "A prompt is not a boundary: builds, lockfiles and test runs are shared across the checkout, and one agent's half-finished edit breaks the others' runs."
+          "en": "A prompt is not a boundary: builds, lockfiles and test runs are shared across the checkout, and one agent's half-finished edit breaks the others' runs.",
+          "ua": "Prompt — це не межа: builds, lockfiles і прогони тестів спільні на весь checkout, і недороблена правка одного агента ламає прогони іншим."
         },
         "D": {
-          "en": "Two incompatible designs of one interface are not a merge conflict but a design decision, and it surfaces only after both have been built on."
+          "en": "Two incompatible designs of one interface are not a merge conflict but a design decision, and it surfaces only after both have been built on.",
+          "ua": "Два несумісні дизайни одного інтерфейсу — це не merge-конфлікт, а проєктне рішення, і спливає воно лише тоді, коли на обох уже щось побудували."
         },
         "E": {
-          "en": "One agent avoids conflicts by giving up the parallelism that made the fan-out worthwhile."
+          "en": "One agent avoids conflicts by giving up the parallelism that made the fan-out worthwhile.",
+          "ua": "Один агент уникає конфліктів ціною паралельності, заради якої fan-out і мав сенс."
         }
       },
       "concept": {
-        "en": "Claude Code supports this directly: claude --worktree <name> starts a session in its own worktree under .claude/worktrees/, and a custom subagent with isolation: worktree in its frontmatter runs in one (code.claude.com/docs/en/worktrees)."
+        "en": "Claude Code supports this directly: claude --worktree <name> starts a session in its own worktree under .claude/worktrees/, and a custom subagent with isolation: worktree in its frontmatter runs in one (code.claude.com/docs/en/worktrees).",
+        "ua": "У Claude Code це є з коробки: команда claude --worktree <name> запускає сесію у власному worktree в папці .claude/worktrees/, а власний subagent, у якого у frontmatter написано isolation: worktree, теж працює в окремому worktree (про це є сторінка code.claude.com/docs/en/worktrees)."
       },
       "keyStatus": "unverified"
     },
@@ -1228,17 +1346,21 @@
       ],
       "answer": "B",
       "why": {
-        "en": "A systemic cause shows up in aggregate, not in single runs. One cohort, such as repositories with a pinned build image, may account for most failures while each transcript reads as a one-off. Comparing cohorts over fleet telemetry finds the cause and sizes it, and a sample of transcripts from that cohort then explains it."
+        "en": "A systemic cause shows up in aggregate, not in single runs. One cohort, such as repositories with a pinned build image, may account for most failures while each transcript reads as a one-off. Comparing cohorts over fleet telemetry finds the cause and sizes it, and a sample of transcripts from that cohort then explains it.",
+        "ua": "Системну причину видно в сукупності, а не в окремих прогонах. Одна когорта, наприклад репозиторії із закріпленим build image, може давати більшість падінь, хоча кожен transcript читається як разовий випадок. Порівняння когорт за телеметрією всього fleet знаходить причину й показує її масштаб, а вибірка transcripts із цієї когорти потім її пояснює."
       },
       "analysis": {
         "A": {
-          "en": "A dozen transcripts out of hundreds is a small, biased sample, and single traces hide patterns that show only in aggregate."
+          "en": "A dozen transcripts out of hundreds is a small, biased sample, and single traces hide patterns that show only in aggregate.",
+          "ua": "Дюжина transcripts із сотень — це мала й упереджена вибірка, а окремі traces ховають патерни, які видно лише в сукупності."
         },
         "C": {
-          "en": "Higher effort is a guess that raises cost across the fleet without knowing what fails."
+          "en": "Higher effort is a guess that raises cost across the fleet without knowing what fails.",
+          "ua": "Вищий effort — це здогад, який піднімає вартість на весь fleet, коли ще невідомо, що саме падає."
         },
         "D": {
-          "en": "Retrying hides the failure rate, burns CI and tokens, and may merge flaky fixes."
+          "en": "Retrying hides the failure rate, burns CI and tokens, and may merge flaky fixes.",
+          "ua": "Retry ховає частку падінь, палить CI і tokens та може змерджити flaky fixes."
         }
       },
       "keyStatus": "unverified"
@@ -1270,17 +1392,21 @@
       ],
       "answer": "D",
       "why": {
-        "en": "Shadow mode measures the reviewer on real traffic without affecting anyone: its findings are recorded and compared with what human reviewers decided. Calibration shows which finding types it gets right often enough to gate on, so blocking starts with those and widens only as the measurements support it."
+        "en": "Shadow mode measures the reviewer on real traffic without affecting anyone: its findings are recorded and compared with what human reviewers decided. Calibration shows which finding types it gets right often enough to gate on, so blocking starts with those and widens only as the measurements support it.",
+        "ua": "Shadow mode вимірює рев'юера на реальному трафіку, нікого не зачіпаючи: його findings записують і порівнюють із тим, що вирішили люди-рев'юери. Калібрування показує, які типи findings він визначає правильно досить часто, щоб за ними блокувати. Тож блокування починають із них і розширюють лише тоді, коли це підтверджують вимірювання."
       },
       "analysis": {
         "A": {
-          "en": "Blocking before calibration means its false positives land on developers from day one, and routine overrides teach everyone to ignore it."
+          "en": "Blocking before calibration means its false positives land on developers from day one, and routine overrides teach everyone to ignore it.",
+          "ua": "Якщо блокувати до калібрування, false positives сиплються на девелоперів із першого дня, а звичні обходи вчать усіх ігнорувати рев'юера."
         },
         "B": {
-          "en": "Silence is not a measure of precision, and a week in one repository may never meet the finding types that matter."
+          "en": "Silence is not a measure of precision, and a week in one repository may never meet the finding types that matter.",
+          "ua": "Мовчання — не міра точності, а за тиждень в одному репозиторії важливі типи findings можуть не трапитися жодного разу."
         },
         "C": {
-          "en": "Comment-only is a reasonable phase, but stopping there gives up gating without measuring whether the reviewer has earned it."
+          "en": "Comment-only is a reasonable phase, but stopping there gives up gating without measuring whether the reviewer has earned it.",
+          "ua": "Режим лише з коментарями — розумна фаза, але зупинитися на ній означає відмовитися від блокування, так і не вимірявши, чи рев'юер на нього заслужив."
         }
       },
       "keyStatus": "unverified"
@@ -1312,17 +1438,21 @@
       ],
       "answer": "A",
       "why": {
-        "en": "When generation outpaces review, uniform review turns into rubber-stamping. Oversight has to be designed: human attention goes where a mistake is costly, automation covers the rest, and agent throughput is capped at what reviewers can actually review."
+        "en": "When generation outpaces review, uniform review turns into rubber-stamping. Oversight has to be designed: human attention goes where a mistake is costly, automation covers the rest, and agent throughput is capped at what reviewers can actually review.",
+        "ua": "Коли генерація випереджає review, однаковий review для всього перетворюється на формальний штамп. Нагляд треба спроєктувати: людська увага йде туди, де помилка дорога, решту покриває автоматика, а обсяг роботи агентів обмежують тим, що рев'юери реально встигають переглянути."
       },
       "analysis": {
         "B": {
-          "en": "Two hurried approvals are no better than one; the problem is attention per change, not the number of approvers."
+          "en": "Two hurried approvals are no better than one; the problem is attention per change, not the number of approvers.",
+          "ua": "Два поспішні approvals не кращі за один; проблема в увазі на кожну зміну, а не в кількості тих, хто погоджує."
         },
         "C": {
-          "en": "Longer descriptions add reading to a queue that is already too long, and an agent's description of its change is not a review of it."
+          "en": "Longer descriptions add reading to a queue that is already too long, and an agent's description of its change is not a review of it.",
+          "ua": "Довші описи додають читання до черги, яка вже задовга, а опис зміни, написаний агентом, — це не review цієї зміни."
         },
         "D": {
-          "en": "Stopping gives up the gain entirely when the problem is how review is allocated."
+          "en": "Stopping gives up the gain entirely when the problem is how review is allocated.",
+          "ua": "Якщо зупинитися, увесь виграш пропаде, а проблема ж у тому, як розподіляють review."
         }
       },
       "keyStatus": "unverified"
@@ -1354,17 +1484,21 @@
       ],
       "answer": "A",
       "why": {
-        "en": "An event-driven responder starts when the event happens, works with the least privilege the task needs, leaves a trail of findings others can pick up, and has explicit limits and an escalation path. Opening a pull request instead of pushing keeps a human decision on what reaches main."
+        "en": "An event-driven responder starts when the event happens, works with the least privilege the task needs, leaves a trail of findings others can pick up, and has explicit limits and an escalation path. Opening a pull request instead of pushing keeps a human decision on what reaches main.",
+        "ua": "Responder, керований подіями, стартує, коли подія стається, працює з мінімальними потрібними для задачі правами, лишає слід із findings, які можуть підхопити інші, і має чіткі ліміти та шлях escalation. Коли він відкриває pull request замість push, рішення, що потрапить у main, лишається за людиною."
       },
       "analysis": {
         "B": {
-          "en": "Administrator rights let an unattended agent change protected history at night with nobody watching; a mistake becomes a second incident."
+          "en": "Administrator rights let an unattended agent change protected history at night with nobody watching; a mistake becomes a second incident.",
+          "ua": "Права адміністратора дають агенту без нагляду змогу вночі міняти захищену історію, коли ніхто не дивиться; помилка стає другим інцидентом."
         },
         "C": {
-          "en": "Polling adds up to an hour of delay and runs when nothing is broken; the failure event is the natural trigger."
+          "en": "Polling adds up to an hour of delay and runs when nothing is broken; the failure event is the natural trigger.",
+          "ua": "Опитування за розкладом додає до години затримки й запускається, коли нічого не зламано; природний тригер — це сама подія падіння."
         },
         "D": {
-          "en": "Re-running until green hides real failures behind flaky passes and closes the alert with the cause unknown."
+          "en": "Re-running until green hides real failures behind flaky passes and closes the alert with the cause unknown.",
+          "ua": "Перезапуски до зеленого ховають справжні падіння за flaky-проходами й закривають alert, так і не з'ясувавши причину."
         }
       },
       "keyStatus": "unverified"
@@ -1403,17 +1537,21 @@
         "D"
       ],
       "why": {
-        "en": "Unattended work has to survive interruption and stop when it is stuck. A checkpoint after each unit of work means a restart resumes instead of repeating, and a per-item budget with a notification turns a silent four-hour loop into an escalation the right team can act on."
+        "en": "Unattended work has to survive interruption and stop when it is stuck. A checkpoint after each unit of work means a restart resumes instead of repeating, and a per-item budget with a notification turns a silent four-hour loop into an escalation the right team can act on.",
+        "ua": "Робота без нагляду має переживати переривання й зупинятися, коли застрягла. Checkpoint після кожної одиниці роботи означає, що після перезапуску вона продовжується, а не повторюється. А бюджет на кожен елемент із повідомленням перетворює тихий чотиригодинний цикл на escalation, з якою може щось зробити потрібна команда."
       },
       "analysis": {
         "A": {
-          "en": "A longer limit only delays the problem: the run still restarts from the beginning and can still loop."
+          "en": "A longer limit only delays the problem: the run still restarts from the beginning and can still loop.",
+          "ua": "Довший ліміт лише відкладає проблему: запуск однаково стартує з початку й однаково може зациклитися."
         },
         "C": {
-          "en": "Skipping silently hides blockers from the teams that need to fix them, and the blockers pile up."
+          "en": "Skipping silently hides blockers from the teams that need to fix them, and the blockers pile up.",
+          "ua": "Тихий пропуск ховає блокери від команд, які мають їх виправити, і блокери накопичуються."
         },
         "E": {
-          "en": "Random starts spread the misses around instead of removing them, and do nothing about the loop."
+          "en": "Random starts spread the misses around instead of removing them, and do nothing about the loop.",
+          "ua": "Випадковий старт розмазує пропуски, а не прибирає їх, і нічого не робить із циклом."
         }
       },
       "keyStatus": "unverified"
@@ -1445,17 +1583,21 @@
       ],
       "answer": "C",
       "why": {
-        "en": "Failures are rare, so uniform sampling throws most of them away. Tail-based sampling decides after the outcome is known: it keeps every trace with a failure signal and a uniform sample of the rest as a baseline. Recording each trace's sampling weight lets the team still estimate true rates across all traffic."
+        "en": "Failures are rare, so uniform sampling throws most of them away. Tail-based sampling decides after the outcome is known: it keeps every trace with a failure signal and a uniform sample of the rest as a baseline. Recording each trace's sampling weight lets the team still estimate true rates across all traffic.",
+        "ua": "Збої рідкісні, тож рівномірне семплювання викидає більшість із них. Tail-based sampling вирішує, коли результат уже відомий: лишає кожен trace із сигналом збою та рівномірну вибірку решти як базу для порівняння. А якщо записувати вагу семплювання кожного trace, команда все одно може оцінити справжні частки по всьому трафіку."
       },
       "analysis": {
         "A": {
-          "en": "Two and a half times the budget buys about 100 traces of the failure a month, still thin, and most of the extra storage goes on ordinary conversations."
+          "en": "Two and a half times the budget buys about 100 traces of the failure a month, still thin, and most of the extra storage goes on ordinary conversations.",
+          "ua": "Бюджет у два з половиною рази більший дасть близько 100 traces цього збою на місяць — це все ще мало, а більшість додаткового сховища йде на звичайні розмови."
         },
         "B": {
-          "en": "A decision taken when a conversation starts cannot know how it will end, so failures are kept at the same low rate as everything else."
+          "en": "A decision taken when a conversation starts cannot know how it will end, so failures are kept at the same low rate as everything else.",
+          "ua": "Рішення, ухвалене на старті розмови, не може знати, чим вона закінчиться, тож збої зберігаються з тією самою низькою часткою, що й усе інше."
         },
         "D": {
-          "en": "Without successful traces there is no baseline: the team cannot tell which attributes are more common in failures than in normal traffic, or what the failure rate is."
+          "en": "Without successful traces there is no baseline: the team cannot tell which attributes are more common in failures than in normal traffic, or what the failure rate is.",
+          "ua": "Без успішних traces немає бази для порівняння: команда не може сказати, які ознаки частіші у збоях, ніж у звичайному трафіку, і яка взагалі частка збоїв."
         }
       },
       "keyStatus": "unverified"
@@ -1487,17 +1629,21 @@
       ],
       "answer": "A",
       "why": {
-        "en": "A systemic shift that no single trace shows is found by aggregation: break the rate down by cohort and look for where the change is concentrated. Once a cohort stands out, a small sample of its traces explains the mechanism."
+        "en": "A systemic shift that no single trace shows is found by aggregation: break the rate down by cohort and look for where the change is concentrated. Once a cohort stands out, a small sample of its traces explains the mechanism.",
+        "ua": "Системний зсув, якого не показує жоден окремий trace, знаходять агрегацією: розкладіть цей показник по когортах і подивіться, де зосереджена зміна. Щойно когорта виділилася, невелика вибірка її traces пояснює механізм."
       },
       "analysis": {
         "B": {
-          "en": "Reading hand-offs alone cannot show what changed, because there is nothing to compare them with, and 200 out of thousands is a small sample."
+          "en": "Reading hand-offs alone cannot show what changed, because there is nothing to compare them with, and 200 out of thousands is a small sample.",
+          "ua": "Читання самих лише переданих розмов не покаже, що змінилося, бо їх нема з чим порівняти, а 200 із тисяч — мала вибірка."
         },
         "C": {
-          "en": "Rolling back on a guess may undo a good change and leave the real cause in place; the data can say which change matters."
+          "en": "Rolling back on a guess may undo a good change and leave the real cause in place; the data can say which change matters.",
+          "ua": "Rollback навмання може скасувати добру зміну й лишити справжню причину на місці; дані можуть сказати, яка зміна має значення."
         },
         "D": {
-          "en": "Self-reported reasons describe how the model frames its choice, not what changed in the traffic, and they arrive a week late."
+          "en": "Self-reported reasons describe how the model frames its choice, not what changed in the traffic, and they arrive a week late.",
+          "ua": "Причини, які модель називає сама, описують, як вона пояснює свій вибір, а не що змінилося в трафіку, і приходять із запізненням на тиждень."
         }
       },
       "keyStatus": "unverified"
@@ -1529,17 +1675,21 @@
       ],
       "answer": "D",
       "why": {
-        "en": "The metric has to match the task. For refunds, what matters is whether the case was resolved correctly under policy, and thumbs-up does not measure that: a customer who gets a refund they should not have is happy. Grading sampled conversations against the policy, with guardrail metrics and a test sized for statistical power over full weekly cycles, measures the decision that is actually being made."
+        "en": "The metric has to match the task. For refunds, what matters is whether the case was resolved correctly under policy, and thumbs-up does not measure that: a customer who gets a refund they should not have is happy. Grading sampled conversations against the policy, with guardrail metrics and a test sized for statistical power over full weekly cycles, measures the decision that is actually being made.",
+        "ua": "Метрика має відповідати задачі. Для refunds важить, чи справу вирішено правильно за політикою, а thumbs-up цього не вимірює: клієнт, який отримав refund, що йому не належав, задоволений. Якщо оцінювати вибірку розмов за політикою, додати guardrail-метрики й розрахувати тест на достатню статистичну потужність і повні тижневі цикли, ви виміряєте саме те рішення, яке справді ухвалюють."
       },
       "analysis": {
         "A": {
-          "en": "A longer test gives a more precise answer to the wrong question, since thumbs-up rewards generous refunds."
+          "en": "A longer test gives a more precise answer to the wrong question, since thumbs-up rewards generous refunds.",
+          "ua": "Довший тест дає точнішу відповідь на неправильне питання, бо thumbs-up винагороджує щедрі refunds."
         },
         "B": {
-          "en": "A single day misses weekly patterns, and half of traffic on an untested prompt is a large blast radius."
+          "en": "A single day misses weekly patterns, and half of traffic on an untested prompt is a large blast radius.",
+          "ua": "Один день не ловить тижневих патернів, а половина трафіку на неперевіреному prompt — це великий blast radius."
         },
         "C": {
-          "en": "An offline set misses the live distribution that online testing exists to measure; it can complement the experiment, not replace it."
+          "en": "An offline set misses the live distribution that online testing exists to measure; it can complement the experiment, not replace it.",
+          "ua": "Офлайн-набір не бачить живого розподілу, заради вимірювання якого й існує онлайн-тестування; він може доповнити експеримент, а не замінити його."
         }
       },
       "keyStatus": "unverified"
@@ -1571,17 +1721,21 @@
       ],
       "answer": "B",
       "why": {
-        "en": "Explicit feedback is sparse and self-selected, so its average describes the customers who chose to rate, not the traffic. A random sample graded by a calibrated judge measures the whole distribution, human spot checks keep the judge honest, and implicit signals such as a customer coming back within a week catch failures nobody rated."
+        "en": "Explicit feedback is sparse and self-selected, so its average describes the customers who chose to rate, not the traffic. A random sample graded by a calibrated judge measures the whole distribution, human spot checks keep the judge honest, and implicit signals such as a customer coming back within a week catch failures nobody rated.",
+        "ua": "Явний feedback рідкісний, і люди самі вирішують, чи його лишати, тож його середнє описує тих клієнтів, які захотіли поставити оцінку, а не весь трафік. Випадкова вибірка, яку оцінює калібрований judge, вимірює весь розподіл, вибіркові перевірки людьми не дають judge збитися, а непрямі сигнали, як-от клієнт, що повернувся протягом тижня, ловлять збої, які ніхто не оцінив."
       },
       "analysis": {
         "A": {
-          "en": "Three percent of conversations, mostly from unhappy customers, gives a biased number that moves with who chooses to answer."
+          "en": "Three percent of conversations, mostly from unhappy customers, gives a biased number that moves with who chooses to answer.",
+          "ua": "Три відсотки розмов, переважно від незадоволених клієнтів, дають упереджену цифру, яка міняється залежно від того, хто захотів відповісти."
         },
         "C": {
-          "en": "More prompts raise the response rate a little but not the self-selection, and they add friction to every conversation."
+          "en": "More prompts raise the response rate a little but not the self-selection, and they add friction to every conversation.",
+          "ua": "Більше прохань трохи піднімає частку відповідей, але не прибирає самовідбір, і додає незручностей у кожну розмову."
         },
         "D": {
-          "en": "A judge that is never checked against humans can drift unnoticed, and the number would inherit its blind spots."
+          "en": "A judge that is never checked against humans can drift unnoticed, and the number would inherit its blind spots.",
+          "ua": "Judge, якого ніколи не звіряють із людьми, може непомітно поплисти, і цифра успадкує його сліпі зони."
         }
       },
       "keyStatus": "unverified"
@@ -1613,22 +1767,27 @@
       ],
       "answer": "A",
       "why": {
-        "en": "The binding constraint is the real-time rate limit, and the work has no need for real-time answers. The Message Batches API processes requests asynchronously at half the price. A batch holds at most 100,000 requests or 256 MB, so 600,000 transcripts go in several batches. Most batches finish within an hour, and a batch that has not finished within 24 hours expires, so submitting on Friday leaves margin."
+        "en": "The binding constraint is the real-time rate limit, and the work has no need for real-time answers. The Message Batches API processes requests asynchronously at half the price. A batch holds at most 100,000 requests or 256 MB, so 600,000 transcripts go in several batches. Most batches finish within an hour, and a batch that has not finished within 24 hours expires, so submitting on Friday leaves margin.",
+        "ua": "Вузьке місце тут — real-time rate limit, а самій роботі real-time відповіді не потрібні. Message Batches API обробляє запити асинхронно за пів ціни. У batch поміщається щонайбільше 100,000 запитів або 256 MB, тож 600,000 transcripts ідуть кількома batches. Більшість batches завершуються протягом години, а batch, який не завершився за 24 години, спливає, тому відправка в п'ятницю лишає запас."
       },
       "analysis": {
         "B": {
-          "en": "More concurrency against a rate limit produces more 429s, not more throughput; the limit is the constraint."
+          "en": "More concurrency against a rate limit produces more 429s, not more throughput; the limit is the constraint.",
+          "ua": "Більше паралельності проти rate limit дає більше помилок 429, а не більшу пропускну здатність; обмеження тут — сам ліміт."
         },
         "C": {
-          "en": "A higher limit might meet the deadline, but the job would still pay real-time prices for work that does not need to be real-time."
+          "en": "A higher limit might meet the deadline, but the job would still pay real-time prices for work that does not need to be real-time.",
+          "ua": "Вищий ліміт, може, й дав би вкластися в дедлайн, але job однаково платив би real-time ціну за роботу, якій real-time не потрібен."
         },
         "D": {
-          "en": "Truncation throws away content the summaries need, and the job still pays real-time prices for work that does not need them."
+          "en": "Truncation throws away content the summaries need, and the job still pays real-time prices for work that does not need them.",
+          "ua": "Обрізання викидає вміст, потрібний для summaries, а job однаково платить real-time ціну за роботу, якій вона не потрібна."
         }
       },
       "keyStatus": "confirmed",
       "keyNote": {
-        "en": "Checked against the Message Batches API docs (platform.claude.com, read 2026-12-18): 50% of standard prices; a batch holds at most 100,000 requests or 256 MB; most batches finish within an hour and expire after 24 hours."
+        "en": "Checked against the Message Batches API docs (platform.claude.com, read 2026-12-18): 50% of standard prices; a batch holds at most 100,000 requests or 256 MB; most batches finish within an hour and expire after 24 hours.",
+        "ua": "Звірено з документацією Message Batches API (platform.claude.com, прочитано 2026-12-18): 50% від стандартних цін; у batch щонайбільше 100,000 запитів або 256 MB; більшість batches завершуються протягом години, а спливають через 24 години."
       }
     },
     {
@@ -1658,17 +1817,21 @@
       ],
       "answer": "C",
       "why": {
-        "en": "Shared limits need isolation at admission. Per-brand queues with fair shares stop one tenant's surge from consuming everyone's capacity, and backpressure turns overload into a controlled delay instead of a storm of failures. Retries that wait for retry-after, with backoff and jitter, stop the client from amplifying the overload it is reacting to."
+        "en": "Shared limits need isolation at admission. Per-brand queues with fair shares stop one tenant's surge from consuming everyone's capacity, and backpressure turns overload into a controlled delay instead of a storm of failures. Retries that wait for retry-after, with backoff and jitter, stop the client from amplifying the overload it is reacting to.",
+        "ua": "Спільні ліміти вимагають ізоляції ще на вході. Черги для кожного бренду з чесними частками не дають сплеску одного tenant з'їсти ємність усіх, а backpressure перетворює перевантаження на керовану затримку замість зливи збоїв. Retries, які чекають retry-after, з backoff і jitter, не дають клієнту підсилювати те перевантаження, на яке він реагує."
       },
       "analysis": {
         "A": {
-          "en": "Immediate retries multiply the load at the moment the limit is already exceeded, which is how one brand's surge became everyone's outage."
+          "en": "Immediate retries multiply the load at the moment the limit is already exceeded, which is how one brand's surge became everyone's outage.",
+          "ua": "Негайні retries множать навантаження саме тоді, коли ліміт уже перевищено, і так сплеск одного бренду став outage для всіх."
         },
         "B": {
-          "en": "Pausing a paying brand on its busiest day trades one outage for another; a fair share lets it keep its portion."
+          "en": "Pausing a paying brand on its busiest day trades one outage for another; a fair share lets it keep its portion.",
+          "ua": "Поставити на паузу бренд, який платить, у його найгарячіший день — це поміняти один outage на інший; чесна частка дає йому зберегти свою порцію."
         },
         "D": {
-          "en": "Provisioning for every peak at once is costly and still unbounded, since the next surge can be larger; isolation protects tenants whatever the size of the surge."
+          "en": "Provisioning for every peak at once is costly and still unbounded, since the next surge can be larger; isolation protects tenants whatever the size of the surge.",
+          "ua": "Запас під усі піки одночасно коштує дорого й однаково не має межі, бо наступний сплеск може бути більшим; ізоляція захищає tenants за будь-якого розміру сплеску."
         }
       },
       "keyStatus": "unverified"
@@ -1700,17 +1863,21 @@
       ],
       "answer": "B",
       "why": {
-        "en": "The traces show that most claims need no model-driven choices: three fixed sequences cover 94%. A workflow runs those predictably at a fraction of the cost, and the agent stays where it earns its place, on the claims that need open-ended decisions. Architecture follows production data, in either direction."
+        "en": "The traces show that most claims need no model-driven choices: three fixed sequences cover 94%. A workflow runs those predictably at a fraction of the cost, and the agent stays where it earns its place, on the claims that need open-ended decisions. Architecture follows production data, in either direction.",
+        "ua": "Traces показують, що більшості справ не потрібні рішення на розсуд моделі: три фіксовані послідовності покривають 94%. Workflow проганяє їх передбачувано за частку вартості, а агент лишається там, де він себе виправдовує, — на справах, які потребують відкритих рішень. Архітектура йде за даними з production, хоч в один бік, хоч в інший."
       },
       "analysis": {
         "A": {
-          "en": "Describing fixed paths in a prompt keeps paying agent prices and accepting agent variability for work with a known sequence."
+          "en": "Describing fixed paths in a prompt keeps paying agent prices and accepting agent variability for work with a known sequence.",
+          "ua": "Описати фіксовані шляхи в prompt — значить і далі платити за агента й миритися з його непередбачуваністю там, де послідовність відома."
         },
         "C": {
-          "en": "Dropping the agent entirely pushes the 6% of hard claims back to manual handling."
+          "en": "Dropping the agent entirely pushes the 6% of hard claims back to manual handling.",
+          "ua": "Якщо повністю прибрати агента, 6% складних справ повернуться в ручну обробку."
         },
         "D": {
-          "en": "A cheaper model cuts cost but keeps the unpredictable paths behind the 3% failures, and may make them more common."
+          "en": "A cheaper model cuts cost but keeps the unpredictable paths behind the 3% failures, and may make them more common.",
+          "ua": "Дешевша модель зменшує вартість, але лишає непередбачувані шляхи, які стоять за 3% збоїв, і може зробити їх частішими."
         }
       },
       "keyStatus": "unverified"
@@ -1742,17 +1909,21 @@
       ],
       "answer": "D",
       "why": {
-        "en": "A standard is adopted when it is the easiest path. One supported harness per kind of agent, with tracing, retries and approval gates built in, makes new agents consistent and lets on-call learn one system. Existing agents move when they next change, which avoids a rewrite with no benefit to users, and a reviewed exception keeps room for real needs."
+        "en": "A standard is adopted when it is the easiest path. One supported harness per kind of agent, with tracing, retries and approval gates built in, makes new agents consistent and lets on-call learn one system. Existing agents move when they next change, which avoids a rewrite with no benefit to users, and a reviewed exception keeps room for real needs.",
+        "ua": "Стандарт приймають, коли це найлегший шлях. Один підтримуваний harness на кожен тип агента, з уже вбудованими tracing, retries та approval gates, робить нових агентів однаковими й дає черговим вивчати одну систему. Наявні агенти переходять, коли їх наступного разу змінюють, тож не доводиться переписувати без користі для користувачів, а виняток після review лишає місце для справжніх потреб."
       },
       "analysis": {
         "A": {
-          "en": "The cost of five loops falls on on-call and on every shared concern, not on the teams that chose them."
+          "en": "The cost of five loops falls on on-call and on every shared concern, not on the teams that chose them.",
+          "ua": "Ціна п'яти циклів лягає на чергових і на все, що в агентів спільне, а не на команди, які ці цикли обрали."
         },
         "B": {
-          "en": "A freeze-and-rewrite spends a quarter rebuilding working systems, with migration risk and no gain users can see."
+          "en": "A freeze-and-rewrite spends a quarter rebuilding working systems, with migration risk and no gain users can see.",
+          "ua": "Заморозка з переписуванням витрачає квартал на перебудову робочих систем, із ризиком міграції й без жодного виграшу, який побачать користувачі."
         },
         "C": {
-          "en": "Guidance without shared code leaves five implementations of the same practice, each with its own bugs."
+          "en": "Guidance without shared code leaves five implementations of the same practice, each with its own bugs.",
+          "ua": "Настанови без спільного коду лишають п'ять реалізацій тієї самої практики, кожна зі своїми багами."
         }
       },
       "keyStatus": "unverified"
@@ -1784,17 +1955,21 @@
       ],
       "answer": "A",
       "why": {
-        "en": "An unattended agent optimises the goal it is given, so the goal must be one that cannot be met by gaming it. Coverage alone rewards tests that run code without checking it; a mutation-score floor measures whether the tests catch faults. Daily checkpoints with a human sample catch drift early, while it is cheap to correct."
+        "en": "An unattended agent optimises the goal it is given, so the goal must be one that cannot be met by gaming it. Coverage alone rewards tests that run code without checking it; a mutation-score floor measures whether the tests catch faults. Daily checkpoints with a human sample catch drift early, while it is cheap to correct.",
+        "ua": "Агент без нагляду оптимізує ту мету, яку йому дали, тож мета має бути такою, щоб її не можна було досягти хитрощами. Coverage сам по собі винагороджує тести, які запускають код і нічого не перевіряють; нижня межа mutation score вимірює, чи тести ловлять дефекти. Щоденні checkpoints, де людина дивиться вибірку, ловлять відхилення рано, поки виправити дешево."
       },
       "analysis": {
         "B": {
-          "en": "A higher target rewards more of the same shallow tests."
+          "en": "A higher target rewards more of the same shallow tests.",
+          "ua": "Вища ціль винагороджує ще більше таких самих поверхневих тестів."
         },
         "C": {
-          "en": "A prompt instruction is not a check, and without checkpoints the drift runs for the whole week."
+          "en": "A prompt instruction is not a check, and without checkpoints the drift runs for the whole week.",
+          "ua": "Інструкція в prompt — це не перевірка, а без checkpoints відхилення триває весь тиждень."
         },
         "D": {
-          "en": "A second agent at the end finds the problem only after a week of work built on it, and it has no better definition of done than the first."
+          "en": "A second agent at the end finds the problem only after a week of work built on it, and it has no better definition of done than the first.",
+          "ua": "Другий агент наприкінці знаходить проблему лише після тижня роботи, побудованої на ній, і визначення готовності в нього не краще, ніж у першого."
         }
       },
       "keyStatus": "unverified"
@@ -1826,17 +2001,21 @@
       ],
       "answer": "C",
       "why": {
-        "en": "Notification design decides whether anyone acts. Routing by owner and severity puts each finding in front of the people who can fix it, paging is kept for what cannot wait, a daily digest carries the rest, and escalation catches the page nobody answered."
+        "en": "Notification design decides whether anyone acts. Routing by owner and severity puts each finding in front of the people who can fix it, paging is kept for what cannot wait, a daily digest carries the rest, and escalation catches the page nobody answered.",
+        "ua": "Від того, як влаштовані сповіщення, залежить, чи хтось узагалі щось зробить. Маршрутизація за власником і severity доводить кожен finding до тих, хто може його виправити, терміновий виклик лишається для того, що не може чекати, решту несе щоденний digest, а escalation ловить виклик, на який ніхто не відповів."
       },
       "analysis": {
         "A": {
-          "en": "A dedicated channel with 140 messages a night gets muted too; the volume is the problem, not the location."
+          "en": "A dedicated channel with 140 messages a night gets muted too; the volume is the problem, not the location.",
+          "ua": "Окремий канал зі 140 повідомленнями за ніч теж заглушать; проблема в обсязі, а не в місці."
         },
         "B": {
-          "en": "Without notifications, a severe finding waits until someone happens to look, which is how nine days passed."
+          "en": "Without notifications, a severe finding waits until someone happens to look, which is how nine days passed.",
+          "ua": "Без сповіщень серйозний finding чекає, поки хтось випадково гляне, а саме так і минуло дев'ять днів."
         },
         "D": {
-          "en": "A threshold tuned to message count cuts by volume, not severity, and can drop the one finding that matters."
+          "en": "A threshold tuned to message count cuts by volume, not severity, and can drop the one finding that matters.",
+          "ua": "Поріг, налаштований під кількість повідомлень, ріже за обсягом, а не за severity, і може викинути той один finding, який важить."
         }
       },
       "keyStatus": "unverified"

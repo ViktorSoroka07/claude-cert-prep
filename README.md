@@ -161,7 +161,9 @@ What holds it together:
 | CCDV-P | Purcell practice set | 70 | Matthew Purcell, CC BY-NC 4.0 | yes |
 | CCDV-P | Gap set | 41 | Written for this project for the task groups the other sets cover thinly | yes |
 | CCDV-P | Community field guide, reworked | 70 | A LinkedIn field guide with no licence stated; options and explanations rewritten here | no |
-| CCAR-F | Quiz pages | 61 | Pages the author built to host live CCAR-F quizzes; where their questions first came from is not recorded; options and explanations reworked here. English and Ukrainian | no |
+| CCAR-F | Quiz pages | 61 | Pages the author built to host live CCAR-F quizzes; where their questions first came from is not recorded; options and explanations reworked here | no |
+
+The questions are in English; every explanation is in English and Ukrainian.
 
 ## Known limits
 
@@ -188,4 +190,6 @@ copy them, change them, build on them.
 The Purcell practice set is not. Its questions, in `banks/ccdv-p/purcell.json` and
 wherever the page shows them (the screenshot above included), are Matthew Purcell's under
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): credit him, say what
-you changed, and do not use them commercially.
+you changed, and do not use them commercially. The Ukrainian explanations in
+`banks/ccdv-p/purcell.ua.json` are a translation made here, not his, and carry the same
+licence.
