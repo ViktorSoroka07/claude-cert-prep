@@ -93,7 +93,7 @@ benchmark.
 With Claude Code's Explanatory output style on, Claude leaves short Insight notes while it
 works, and most scroll past unread. `work-digest` collects a week of them from all your
 projects and brings back three that would help in a different one: the point, where you met
-it, where else it applies, and a page to read. Say "expand 2" to go deeper. It reminds and
+it, where else it applies, and a page to read when there is a good one. Say "expand 2" to go deeper. It reminds and
 never tests, and a lesson it has shown does not come back.
 
 A script reads Claude Code's session files on your machine and changes none of them. Claude

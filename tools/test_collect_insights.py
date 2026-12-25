@@ -40,7 +40,8 @@ class CollectInsights(unittest.TestCase):
     def collect(self, *args):
         return subprocess.run(
             [sys.executable, str(COLLECT), "--projects", str(self.projects), "--digests", str(self.digests),
-             "--now", NOW, *args], capture_output=True, text=True, timeout=60)
+             "--now", NOW, *args], capture_output=True, encoding="utf-8", timeout=60,
+            env={**os.environ, "PYTHONIOENCODING": "cp1252"})
 
     def test_lists_the_lesson_without_the_reply_around_it(self):
         self.add_session("a", row("Let the dough rest before shaping it."))
@@ -90,6 +91,10 @@ class CollectInsights(unittest.TestCase):
         out = self.collect("--limit", "1").stdout
         self.assertIn("Heat the oven", out)
         self.assertNotIn("oven_temp", out)
+
+    def test_prints_any_script_where_the_console_encoding_cannot(self):
+        self.add_session("a", row("Тісто має відпочити."))
+        self.assertIn("Тісто має відпочити.", self.collect().stdout)
 
     def test_says_how_much_it_read_when_there_is_no_insight(self):
         self.add_session("a", {"type": "assistant", "message": {"content": []}})

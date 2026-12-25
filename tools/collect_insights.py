@@ -38,8 +38,8 @@ def session_blocks(path, projects):
             for part in row["message"]["content"]:
                 if part["type"] == "text":
                     for text in filter(None, map(str.strip, BLOCK.findall(part["text"]))):
-                        yield {"at": row["timestamp"], "project": project, "folder": Path(row["cwd"]).name,
-                               "text": text}
+                        at = row["timestamp"].replace("Z", "+00:00")
+                        yield {"at": at, "project": project, "folder": Path(row["cwd"]).name, "text": text}
 
 
 def lesson_id(text):
@@ -69,6 +69,7 @@ def main():
     parser.add_argument("--digests", type=Path, default=Path.home() / ".local/state/learning-skills/digests")
     parser.add_argument("--now", type=datetime.fromisoformat, default=datetime.now(timezone.utc))
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
 
     if not args.projects.is_dir():
         sys.exit(f"no session files: {args.projects} is not a folder")
